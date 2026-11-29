@@ -11,13 +11,24 @@
 |---|---|
 | 앱 이름 | 교환가자 |
 | 패키지 / 번들 ID | `com.gyohwangaja.app` |
-| 버전 | 1.0.0 (Android versionCode 1 · iOS Build 1) |
+| 버전 | 1.0.0 (Android versionCode 2 · iOS Build: GitHub Actions 실행 번호) |
 | 카테고리 | 교육 (Education) |
 | 개인정보처리방침 URL | https://gyohwan-gaja-application-development.vercel.app/privacy |
 | 이용약관 URL | https://gyohwan-gaja-application-development.vercel.app/terms |
 | 지원 URL / 웹사이트 | https://gyohwan-gaja.vercel.app |
 | 지원 이메일 | gyohwan.info@gmail.com |
-| 가격 | 무료 · 광고 없음 · **앱 내 결제·외부 결제 모두 없음** |
+| 가격 | 무료 · 광고 없음 · **앱 내 구매 1개: AI 질문 리셋 토큰 (소모성)** |
+
+### 앱 내 구매 상품 (두 스토어 같은 ID)
+
+| 항목 | 값 |
+|---|---|
+| 상품 ID (Product ID) | `aitoken_1` |
+| 종류 | iOS: 소모성(Consumable) · Play: 인앱 상품(일회성, 소모성) |
+| 가격 | ₩900에 가장 가까운 가격대 (스토어 가격표에 900이 없으면 1,000 또는 1,100) |
+| 표시 이름 | AI 질문 리셋 토큰 / AI Question Reset Token |
+| 설명 | AI 상담사의 오늘 질문 수를 다시 20개로 채워요. / Refills today's AI counselor questions to 20. |
+| 심사용 스크린샷 (iOS) | AI 상담 화면에서 20개를 다 쓴 뒤 나오는 "리셋 토큰 구매" 카드 |
 
 ---
 
@@ -116,14 +127,18 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | 파일 및 문서 (수료 증빙) | 예 | 선택 (멘토 신청자만, 심사 후 즉시 폐기) | 앱 기능 (멘토 심사) |
 | 기기 또는 기타 ID (푸시 알림 토큰) | 예 | 선택 (알림을 켠 경우) | 앱 기능 (알림) |
 | 앱 활동 → 기타 앱 활동 (멘토링 신청: 날짜·시간, 방식, 지역, 메모) | 예 | 선택 | 앱 기능 |
+| 앱 활동 → 기타 사용자 생성 콘텐츠 (AI 상담 질문) | 예 | 선택 | 앱 기능 (AI 답변). Anthropic에 처리 위탁, 저장하지 않음 |
+| 금융 정보 → 구매 내역 (AI 토큰 구매 거래 번호) | 예 | 선택 (구매한 경우) | 앱 기능 (토큰 지급). RevenueCat에 처리 위탁 |
 
-위치, 연락처, 건강, 웹 기록 등은 **수집하지 않음**. 결제 정보는 수집하지 않음(앱에 결제 기능 없음).
+위치, 연락처, 건강, 웹 기록 등은 **수집하지 않음**. 카드 등 결제 정보는 수집하지 않음(결제는 Google Play가 처리).
 
-**콘텐츠 등급 설문 (IARC):** 폭력·성적·약물·도박 콘텐츠 없음. "사용자 간 상호작용/콘텐츠 공유" → 예 (커뮤니티, 멘토 후기). 위치 공유 없음. 디지털 구매 없음.
+**콘텐츠 등급 설문 (IARC):** 폭력·성적·약물·도박 콘텐츠 없음. "사용자 간 상호작용/콘텐츠 공유" → 예 (커뮤니티, 멘토 후기). 위치 공유 없음. **디지털 구매: 예** (AI 질문 리셋 토큰).
 
 **타깃 연령:** 18세 이상 (대학생 대상). 가입은 만 14세 이상 가능하지만 주 사용자는 대학생이라 18+로 선택하면 가족 정책 요구사항이 적용되지 않아요.
 
 **광고 포함 여부:** 아니요 · **정부 앱:** 아니요 · **금융 기능:** 없음 · **건강 앱:** 아니요
+
+**AI 생성 콘텐츠:** 앱 콘텐츠 → "AI 기반 앱" 질문이 나오면 **예**. 답변 신고 버튼(답변 신고 → 관리자 대시보드)이 있음.
 
 ---
 
@@ -142,6 +157,8 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | User Content → Photos or Videos | 프로필 사진, 채팅으로 보낸 사진·동영상 (선택) |
 | User Content → Other User Content (messages) | 커뮤니티 그룹 채팅, 멘토 1:1 채팅 |
 | Other Data → Other Data Types | 본교·학과·학년·파견교·일정, 멘토링 신청(날짜·방식·지역·메모) |
+| User Content → Other User Content (AI) | AI 상담 질문 (답변 생성에만 사용) |
+| Purchases → Purchase History | AI 토큰 구매 거래 번호 |
 
 **연령 등급:** 4+ (모든 항목 "없음"). 사용자 생성 콘텐츠가 있으므로 신고 기능(게시글 신고 → 관리자 대시보드)과 운영자 삭제 기능이 있음을 심사 메모에 적어 둠.
 
@@ -164,10 +181,13 @@ How to review:
 - Community tab: "All boards" (전체 게시판) plus a board per host university. Every post can be reported (신고) and any writer can be hidden on the device (이 사람의 글 모두 숨기기); reports go to our moderation dashboard, where the operator deletes posts.
 - Mentors tab: verified mentors (university email + manual transcript review) can be messaged 1:1. The three "Sample profiles" are clearly labeled examples and cannot be messaged.
 - Mentoring sessions: a student requests a session (date, time, in person or video call) from a mentor's profile; the mentor accepts it in Me → My mentoring (내 멘토링). Sessions are real-time, one-to-one services between two people, delivered in person or over a video call outside the app.
-  **No payments of any kind.** The app has no in-app purchase, no payment screen and no link or button to pay anywhere, in or outside the app, and nothing in the app is unlocked by paying: chat, community, checklists and mentor profiles are free for everyone.
+  **Mentoring involves no payments.** The app has no payment screen and no link or button to pay a mentor anywhere, in or outside the app: chat, community, checklists and mentor profiles are free for everyone.
   Mentor profiles show, as information, whether that mentor's sessions are free or paid. A session is always a real-time, one-to-one meeting between two people, in person or by video call outside the app (the only formats offered). If a mentor charges, the two people settle it themselves; the app does not process, request or take any part of that money. This is a person-to-person, real-time service consumed outside the app (App Review Guidelines 3.1.3(d) and 3.1.3(e)).
   The app says in every chat and in Terms §4: "교환가자는 연결만 제공하며, 개별 멘토링 및 금전 거래의 책임은 당사자에게 있습니다." (Gyohwan-gaja only connects people; each mentoring session and any money involved are the two people's own responsibility.)
   The verified mentor shown in the list (이준민) is our own demo mentor, so the reviewer can open the profile, chat 1:1 and send a request.
+- AI counselor (Home → "AI 상담사에게 물어보기", also pinned at the top of Chats): answers questions about the student's host school, checklist and visas using Anthropic's Claude. The app sends Claude the same verified school data it shows, and Claude may search only official government and university sites. Every answer has a report button (답변 신고 → our moderation dashboard) and the screen says AI can be wrong and to confirm on the official page.
+  20 questions a day are free. The only in-app purchase is a consumable "AI Question Reset Token" (aitoken_1) that refills today's 20 questions; it is sold through Apple In-App Purchase only (no other payment method or external link). A token can also be earned by inviting a friend (Me → 친구 초대하고 AI 토큰 받기).
+  To see the purchase button: ask 20 questions in the AI screen, or tell us and we will set the demo account to 20 used questions before review.
 - Chats tab: a group chat per joined school community and 1:1 chats with mentors, stored on our server. In any chat, tap a person's photo → 신고하기 (Report: sent to our moderation dashboard with their recent messages) or 차단하기 (Block: hides their messages). The operator can remove accounts from the dashboard.
 - Me tab → 회원 탈퇴 (Delete account): permanently deletes the account after a password check.
 - Me tab → 알림 (Notifications): deadline reminders scheduled on the device, and push for mentor review results.

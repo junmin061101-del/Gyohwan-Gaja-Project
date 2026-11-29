@@ -17,6 +17,7 @@ export default async function handler(req, res) {
   await deleteProof(id);
   await redis('DEL', 'user:' + id);
   await redis('DEL', 'push:' + id);
+  await redis('DEL', 'aitok:' + id, 'aiinvn:' + id);  // AI reset tokens and invite count (bought tokens are not refundable here; stores handle refunds)
   await deletePostsOf(id);
   await redis('DEL', 'myrooms:' + id);
   await redis('DEL', 'mybk:' + id);  // the other side keeps the booking (masked name); fee records stay in admin:fees for tax law

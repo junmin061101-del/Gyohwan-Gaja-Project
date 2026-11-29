@@ -2,6 +2,7 @@
 // POST {name?, profile?:{home, major, year}, plan?:{host, progId, dep, ret, done}} → updates the user's own data only.
 // The user is always taken from the session cookie, never from an id in the request.
 import { paidSessions } from './sessions.js';
+import { rewardInviter } from './ai.js';
 import { guard, send, body, configured, currentUser, redis, refreshSession, saveUser, publicUser, cleanText, allow, uid, savePushToken, removePushToken, pushHealth } from './_lib.js';
 
 const PROGS = new Set(['exS', 'exF', 'exY', 'visit', 'ss', 'ws']);
@@ -32,6 +33,7 @@ export default async function handler(req, res) {
   if (b.name !== undefined) user.name = cleanText(b.name, 40) || user.name;
   if (p) user.profile = { home: cleanText(p.home, 80), major: cleanText(p.major, 60), year: cleanText(p.year, 20) };
   if (b.plan !== undefined) user.plan = cleanPlan(b.plan);
+  if (b.plan !== undefined && user.plan) await rewardInviter(user);  // an invited student who set up a plan has really joined: the inviter gets a token
   // joined school communities: [{k:'CC|University', st:'soon'|'now'|'done'}], at most 20
   const before = new Set((user.communities || []).map(c => c.k));
   if (Array.isArray(b.communities)) user.communities = b.communities.filter(c => c && typeof c.k === 'string' && /^[A-Z]{2}\|[^|<>]{2,200}$/.test(c.k))
