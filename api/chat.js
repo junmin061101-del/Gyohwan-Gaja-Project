@@ -14,7 +14,7 @@
 // POST /api/chat {action:'vote', room, id, choice:[i]} → my choice in a poll ([] withdraws it) · {action:'closePoll', room, id} (its maker)
 // POST /api/chat {action:'report', room, who, reason, text} → reports someone in the room to the operations team
 //      (their last few messages in the room are attached so the team can check)
-// POST /api/chat {action:'send', room, text, file? | files?} → posts a message (files = up to 30 photos shown together) (1:1 rooms also send a push to the other member);
+// POST /api/chat {action:'send', room, text, file? | files?} → posts a message (files = up to 10 photos shown together) (1:1 rooms also send a push to the other member);
 //      file = {url, kind:'image'|'video', w, h, name} of a photo or video uploaded to Blob through /api/upload
 import { guard, body, send, currentUser, cleanText, redis, allow, uid, hmac, getJSON, setJSON, scanKeys, sendPush } from './_lib.js';
 
@@ -215,7 +215,7 @@ export default async function handler(req, res) {
     const room = await roomFor(String(b.room || ''), user);
     if (!room) return send(res, 404, { error: 'room_not_found' });
     const text = cleanText(b.text, 1000), file = b.file ? cleanFile(b.file, room.id) : null;
-    const files = Array.isArray(b.files) ? b.files.slice(0, 30).map(f => cleanFile(f, room.id)) : null;  // several photos in one message
+    const files = Array.isArray(b.files) ? b.files.slice(0, 10).map(f => cleanFile(f, room.id)) : null;  // several photos in one message
     if ((b.file && !file) || (files && (!files.length || files.some(f => !f || f.kind !== 'image')))) return send(res, 400, { error: 'bad_file' });
     if (!text && !file && !files) return send(res, 400, { error: 'empty_message' });
     const asMentor = user.mentor?.status === 'approved' && !!user.mentor.profile;  // verified mentors use their full name in every chat

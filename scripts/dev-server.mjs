@@ -55,11 +55,12 @@ http.createServer(async (req, res) => {
   if (u.pathname === '/__claude/v1/messages') {
     const b = JSON.parse(raw), last = b.messages[b.messages.length - 1];
     const fromTool = Array.isArray(last.content) && last.content.some(c => c.type === 'tool_result');
-    const q = typeof b.messages[0].content === 'string' ? b.messages[0].content : '';
+    const c0 = b.messages[0].content, q = typeof c0 === 'string' ? c0 : c0.filter(x => x.type === 'text').map(x => x.text).join(' ');
+    const imgs = typeof c0 === 'string' ? 0 : c0.filter(x => x.type === 'image').length;  // pictures sent with the question
     const base = { id: 'msg_dev', type: 'message', role: 'assistant', model: b.model, usage: { input_tokens: 10, output_tokens: 10 } };
     if (!fromTool && /체크리스트|비자|준비/.test(q)) return json({ ...base, stop_reason: 'tool_use', content: [{ type: 'text', text: '' }, { type: 'tool_use', id: 'toolu_dev' + Date.now(), name: 'get_my_plan', input: {} }] });
     const got = fromTool ? last.content.map(c => String(c.content)).join(' ').slice(0, 160) : '';
-    return json({ ...base, stop_reason: 'end_turn', content: [{ type: 'text', text: `(테스트 답변) **질문 잘 받았어요.**\n- 앱 정보: ${got || '없음'}\n- [공식 안내](https://travel.state.gov)` }] });
+    return json({ ...base, stop_reason: 'end_turn', content: [{ type: 'text', text: `(테스트 답변) **질문 잘 받았어요.**${imgs ? `\n- 받은 이미지: ${imgs}장` : ''}\n- 앱 정보: ${got || '없음'}\n- [공식 안내](https://travel.state.gov)` }] });
   }
   if (u.pathname === '/__rc/buy') { const { user } = JSON.parse(raw); const k = 'rc:' + user, l = J(k) || []; l.push({ id: 'tx' + Date.now(), store_transaction_id: 'tx' + Date.now(), store: 'app_store', is_sandbox: true }); db.set(k, JSON.stringify(l)); return json({ ok: true }); }
   if (u.pathname.startsWith('/__rc/v1/subscribers/')) { const user = decodeURIComponent(u.pathname.split('/')[4]); return json({ subscriber: { non_subscriptions: { aitoken_1: J('rc:' + user) || [] } } }); }

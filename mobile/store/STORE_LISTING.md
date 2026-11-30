@@ -128,6 +128,8 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | 기기 또는 기타 ID (푸시 알림 토큰) | 예 | 선택 (알림을 켠 경우) | 앱 기능 (알림) |
 | 앱 활동 → 기타 앱 활동 (멘토링 신청: 날짜·시간, 방식, 지역, 메모) | 예 | 선택 | 앱 기능 |
 | 앱 활동 → 기타 사용자 생성 콘텐츠 (AI 상담 질문) | 예 | 선택 | 앱 기능 (AI 답변). Anthropic에 처리 위탁, 저장하지 않음 |
+| 사진 및 동영상 → 사진·동영상 (AI에 보낸 사진, 동영상 장면) | 예 | 선택 | 앱 기능 (AI 답변). 답변 후 바로 삭제 |
+| 오디오 → 음성 | **아니요** (음성 질문은 휴대폰 음성 인식이 글자로 바꾸며, 음성은 서버로 보내지 않음) | | |
 | 금융 정보 → 구매 내역 (AI 토큰 구매 거래 번호) | 예 | 선택 (구매한 경우) | 앱 기능 (토큰 지급). RevenueCat에 처리 위탁 |
 
 위치, 연락처, 건강, 웹 기록 등은 **수집하지 않음**. 카드 등 결제 정보는 수집하지 않음(결제는 Google Play가 처리).
@@ -158,6 +160,8 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | User Content → Other User Content (messages) | 커뮤니티 그룹 채팅, 멘토 1:1 채팅 |
 | Other Data → Other Data Types | 본교·학과·학년·파견교·일정, 멘토링 신청(날짜·방식·지역·메모) |
 | User Content → Other User Content (AI) | AI 상담 질문 (답변 생성에만 사용) |
+| User Content → Photos or Videos (AI) | AI에 보낸 사진·동영상 장면 (답변 후 삭제) |
+| Audio Data | 수집 안 함 (음성은 기기의 Apple 음성 인식이 글자로 바꿈) |
 | Purchases → Purchase History | AI 토큰 구매 거래 번호 |
 
 **연령 등급:** 4+ (모든 항목 "없음"). 사용자 생성 콘텐츠가 있으므로 신고 기능(게시글 신고 → 관리자 대시보드)과 운영자 삭제 기능이 있음을 심사 메모에 적어 둠.

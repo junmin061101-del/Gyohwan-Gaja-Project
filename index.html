@@ -501,6 +501,12 @@ p{margin:0}
 @keyframes aib{0%,60%,100%{opacity:.3}30%{opacity:1}}
 .aisugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.aisugg .chip{white-space:normal;text-align:left;height:auto;padding:8px 12px}
 .ailimit{margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:var(--surface);font-size:12px;color:var(--ink-2);text-align:center}.ailimit.out{background:var(--card);box-shadow:var(--card-shadow);font-size:14px;color:var(--ink);padding:14px}
+.aimedia{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px 0;background:var(--bg)}.aimedia small{flex-basis:100%;font-size:11px;color:var(--ink-3)}
+.aimt{position:relative;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--track);display:grid;place-items:center;font-size:10px;color:var(--ink-3)}.aimt img{width:100%;height:100%;object-fit:cover}.aimt.vid b{position:absolute;left:4px;bottom:3px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000}
+.aimx{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:18px;padding:0}
+.aimq{display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap;max-width:240px}.aimq img{width:56px;height:56px;border-radius:10px;object-fit:cover}.aimq b{align-self:center;font-size:12px;color:var(--ink-2)}
+.chatbar .mic{flex:none;color:var(--ink-2)}.chatbar .mic.on{color:#fff;background:#EF4444;border-radius:50%;animation:micp 1.2s infinite}@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
+.sprod .sico.tk{background:none}.sprice{flex:none;font-weight:800;color:var(--ink)}.tkrow{display:inline-flex;align-items:center;gap:6px}.mtk{display:grid;place-items:center;width:20px}.tkbtn{display:inline-flex;align-items:center;gap:6px}
 .alrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.almeter{height:6px;margin-top:8px;border-radius:3px;background:var(--track);overflow:hidden}.almeter i{display:block;height:100%;background:var(--primary);border-radius:3px}.almeter.hi i{background:#F59E0B}
 .scard{padding:18px;border-radius:18px;background:var(--card);box-shadow:var(--card-shadow);font-size:14px;color:var(--ink-2)}.scard b{color:var(--ink);font-size:16px}
 .sprod{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--card-shadow);text-align:left;color:var(--ink)}.sprod .t{flex:1;min-width:0}.sprod b{display:block;font-size:15px}.sprod small{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}.sprod .sico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary-ink)}.sprod.free .sico{background:#FFF1DB;color:#B25E00}
@@ -1347,6 +1353,8 @@ const I={
   clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
   flag:'<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   send:'<path d="M4 12h16M14 6l6 6-6 6"/>',
+  mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/>',
+  token:'<circle cx="12" cy="12" r="9"/><path d="M15.6 9.2A4.2 4.2 0 1 0 16.2 13"/><path d="M16.4 6.6v3h-3"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z"/>',
   heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
   mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
@@ -3143,7 +3151,7 @@ function visaHTML(){ const h=host(), mine=h&&VISA_C.find(c=>c.cc===h.cc), C=VISA
    Claude asks the app for school data through tools; the app answers them below from the same data it shows. */
 const AI={st:null,msgs:[],busy:false,at:0};
 try{AI.msgs=JSON.parse(localStorage.getItem('gg_ai')||'[]').slice(-40)}catch(e){}
-const aiSave=()=>{try{localStorage.setItem('gg_ai',JSON.stringify(AI.msgs.slice(-40)))}catch(e){}};
+const aiSave=()=>{try{localStorage.setItem('gg_ai',JSON.stringify(AI.msgs.slice(-40).map(m=>m.media?{...m,media:{...m.media,thumbs:[]}}:m)))}catch(e){}};
 function aiLoad(force){ if(!AUTH.user||(!force&&AI.at&&Date.now()-AI.at<30000)) return; AI.at=Date.now();
   api('ai').then(j=>{AI.st=j; if(S.screen==='ai'||S.screen==='app'&&S.tab==='me') render(true)}).catch(()=>{}) }
 const aiLeft=()=>AI.st?Math.max(0,AI.st.limit-AI.st.used):0;
@@ -3177,12 +3185,78 @@ const AITOOLS={
       upcoming:list.filter(i=>!S.done.has(i.id)).slice(0,10).map(i=>({step:plainT(i.title),category:i.cat,due:iso(i.date)}))} },
 };
 const aiPlanLine=()=>{const h=host(),p=prog(); return h?`${h.name} (${h.country}) · ${p.type} ${p.term} · 출국 ${iso(depDate())} · 귀국 ${iso(retDate())}`:''};
-async function aiAsk(q){
-  if(AI.busy||!q) return; if(!AUTH.user) return toast(KX('Log in to ask the AI counselor','로그인하고 AI 상담사에게 물어보세요'));
-  const m={q,a:'',sources:[],at:new Date().toISOString(),busy:true}; AI.msgs.push(m); AI.busy=true; render(true);
-  const hist=AI.msgs.slice(0,-1).filter(x=>x.a&&!x.err).slice(-4).map(x=>({q:x.q,a:x.a.slice(0,600)}));
+/* ---------------- AI attachments and voice ----------------
+   Photos: up to 10 per question, originals up to 20 MB, sent as JPEG at most 1568 px (the size Claude reads best).
+   Video: one per question, up to 3 minutes and 50 MB; the app picks 8 still frames (Claude reads images, not video).
+   Everything goes to ai/<student tag>/ in Blob and is deleted by the server once the answer is ready. */
+const AIM={photos:[],video:null,busy:false};  // photos: [{blob,url,w,h}] · video: {frames:[blob], secs, thumb}
+const PHOTO_MAX_MB=20, VIDEO_MAX_MB=50, VIDEO_MAX_SEC=180, AI_PHOTOS=10, AI_FRAMES=8;
+function aiMediaClear(){ AIM.photos.forEach(p=>URL.revokeObjectURL(p.url)); if(AIM.video) URL.revokeObjectURL(AIM.video.thumb); AIM.photos=[]; AIM.video=null }
+function videoFrames(file,n,max){ return new Promise((ok,no)=>{ const v=document.createElement('video'), u=URL.createObjectURL(file); v.muted=true; v.playsInline=true; v.preload='auto';
+  const fail=()=>{URL.revokeObjectURL(u); no(new Error('video'))}; v.onerror=fail; const to=setTimeout(fail,20000);
+  v.onloadedmetadata=async()=>{ const secs=v.duration||0;
+    if(!secs||!isFinite(secs)){ clearTimeout(to); URL.revokeObjectURL(u); return no(new Error('video')) }
+    if(secs>VIDEO_MAX_SEC){ clearTimeout(to); URL.revokeObjectURL(u); return ok({tooLong:true,secs}) }
+    const k=Math.min(1,max/Math.max(v.videoWidth,v.videoHeight)), w=Math.round(v.videoWidth*k), h=Math.round(v.videoHeight*k), c=document.createElement('canvas'); c.width=w; c.height=h; const g=c.getContext('2d'), frames=[];
+    try{ for(let i=0;i<n;i++){ await new Promise((r,x)=>{v.onseeked=r; v.onerror=x; v.currentTime=Math.min(secs-0.05,(i+0.5)*secs/n)}); g.drawImage(v,0,0,w,h); frames.push(await new Promise(r=>c.toBlob(r,'image/jpeg',.8))) } }
+    catch(e){ clearTimeout(to); URL.revokeObjectURL(u); return no(e) }
+    clearTimeout(to); URL.revokeObjectURL(u); ok({frames:frames.filter(Boolean),secs,thumb:URL.createObjectURL(frames[0])}) };
+  v.src=u }) }
+async function aiPicked(list){ const fs=[...list], imgs=fs.filter(f=>/^image\//.test(f.type)), vids=fs.filter(f=>/^video\//.test(f.type));
+  if(fs.length>imgs.length+vids.length) toast(KX('You can add photos and videos.','사진과 동영상만 넣을 수 있어요.'));
+  if(vids.length&&(imgs.length||AIM.photos.length)) return toast(KX('Send photos and a video in separate questions.','사진과 동영상은 따로 물어봐 주세요.'));
+  if(vids.length){ const f=vids[0]; if(vids.length>1) toast(KX('One video per question.','동영상은 질문 하나에 1개만 넣을 수 있어요.'));
+    if(f.size>VIDEO_MAX_MB*1048576) return toast(KX(`Videos must be ${VIDEO_MAX_MB} MB or smaller.`,`동영상은 ${VIDEO_MAX_MB}MB 이하만 넣을 수 있어요.`));
+    AIM.busy=true; render(true);
+    try{ const r=await videoFrames(f,AI_FRAMES,1024); if(r.tooLong) toast(KX(`Videos can be up to ${VIDEO_MAX_SEC/60} minutes.`,`동영상은 ${VIDEO_MAX_SEC/60}분 이하만 넣을 수 있어요.`)); else { aiMediaClear(); AIM.video=r } }
+    catch(e){ toast(KX('This video could not be read. Try an MP4 or MOV file.','동영상을 읽지 못했어요. MP4나 MOV 파일로 다시 시도해 주세요.')) }
+    AIM.busy=false; return render(true) }
+  if(AIM.video) return toast(KX('Send photos and a video in separate questions.','사진과 동영상은 따로 물어봐 주세요.'));
+  const big=imgs.filter(f=>f.size>PHOTO_MAX_MB*1048576), okImgs=imgs.filter(f=>f.size<=PHOTO_MAX_MB*1048576);
+  if(big.length) toast(KX(`Photos must be ${PHOTO_MAX_MB} MB or smaller.`,`사진은 한 장에 ${PHOTO_MAX_MB}MB 이하만 넣을 수 있어요.`));
+  const room=AI_PHOTOS-AIM.photos.length; if(okImgs.length>room) toast(KX(`Up to ${AI_PHOTOS} photos per question.`,`사진은 한 번에 ${AI_PHOTOS}장까지 넣을 수 있어요.`));
+  AIM.busy=true; render(true);
+  try{ for(const f of okImgs.slice(0,Math.max(0,room))){ const x=await toJPEG(f,1568); AIM.photos.push({...x,url:URL.createObjectURL(x.blob)}) } }
+  catch(e){ toast(KX('A photo could not be read. Try other photos.','읽지 못한 사진이 있어요. 다른 사진을 골라 주세요.')) }
+  AIM.busy=false; render(true) }
+function aiMediaHTML(){ if(!AIM.photos.length&&!AIM.video&&!AIM.busy) return '';
+  const x=i=>`<button class="aimx" data-act="aiMediaDel" data-v="${i}" aria-label="${KX('Remove','빼기')}">×</button>`;
+  return `<div class="aimedia">${AIM.photos.map((p,i)=>`<span class="aimt"><img src="${p.url}" alt="">${x(i)}</span>`).join('')}${AIM.video?`<span class="aimt vid"><img src="${AIM.video.thumb}" alt=""><b>${Math.floor(AIM.video.secs/60)}:${String(Math.round(AIM.video.secs%60)).padStart(2,'0')}</b>${x('v')}</span>`:''}${AIM.busy?`<span class="aimt load">${KX('Preparing…','준비 중…')}</span>`:''}
+    <small>${AIM.video?KX('Video · 8 scenes are sent','동영상 · 장면 8개를 보내요'):KX(`Photos ${AIM.photos.length}/${AI_PHOTOS}`,`사진 ${AIM.photos.length}/${AI_PHOTOS}`)}</small></div>` }
+async function aiUpload(blob){ await loadBlobLib(); const path=AI.st.folder+'image.jpg';
+  const tok=await api('upload',{type:'blob.generate-client-token',payload:{pathname:path,callbackUrl:SITE+'/api/upload',clientPayload:JSON.stringify({room:'ai'}),multipart:false}});
+  return (await window.GGBlob.put(path,blob,{access:'public',token:tok.clientToken,contentType:'image/jpeg'})).url }
+async function aiUploadAll(){ const P=AIM.photos.map(p=>p.blob), F=AIM.video?AIM.video.frames:[], out=[];
+  const all=[...P,...F]; for(let i=0;i<all.length;i+=4) out.push(...await Promise.all(all.slice(i,i+4).map(aiUpload)));
+  return {photos:out.slice(0,P.length),frames:out.slice(P.length),videoSecs:AIM.video?AIM.video.secs:0} }
+// voice: the phone's own speech recognizer (app), or the browser's (web); the words appear in the box, and the question goes when you stop
+const VOICE={on:false,text:'',subs:[],rec:null};
+const voiceLang=()=>LANG==='ko'?'ko-KR':'en-US';
+async function voiceToggle(){ if(VOICE.on) return voiceStop();
+  if(!AUTH.user) return toast(KX('Log in to ask the AI counselor','로그인하고 AI 상담사에게 물어보세요'));
+  if(AI.st&&!aiLeft()) return openStore();
+  const P=PLUG('VoiceInput'), Web=window.SpeechRecognition||window.webkitSpeechRecognition;
+  VOICE.text=''; const box=()=>$('#aiInput'), show=t=>{VOICE.text=t; const i=box(); if(i) i.value=t};
   try{
-    let j=await api('ai',{action:'ask',question:q,history:hist,plan:aiPlanLine()});
+    if(P){ VOICE.subs=[await P.addListener('partial',d=>show(d.text||'')), await P.addListener('end',()=>voiceDone())]; await P.start({language:voiceLang()}) }
+    else if(Web){ const r=new Web(); r.lang=voiceLang(); r.interimResults=true; r.continuous=false;
+      r.onresult=e=>show([...e.results].map(x=>x[0].transcript).join('')); r.onend=()=>voiceDone(); r.onerror=e=>{ if(e.error==='not-allowed') toast(KX('Allow the microphone to talk to the AI.','마이크를 허용해야 음성으로 물어볼 수 있어요.')) };
+      VOICE.rec=r; r.start() }
+    else return toast(KX('Voice input is not supported here. Try the app.','여기서는 음성 입력을 쓸 수 없어요. 앱에서 이용해 주세요.'));
+    VOICE.on=true; render(true); const i=box(); if(i) i.placeholder=KX('Listening… tap the mic again to send','듣고 있어요… 마이크를 다시 누르면 보내요')
+  }catch(e){ VOICE.subs.forEach(s=>s.remove&&s.remove()); VOICE.subs=[]; toast(e&&/denied/.test(e.code||e.message||'')?KX('Allow the microphone and speech recognition in Settings.','설정에서 마이크와 음성 인식을 허용해 주세요.'):KX('Could not start voice input.','음성 입력을 시작하지 못했어요.')) } }
+function voiceStop(){ const P=PLUG('VoiceInput'); if(P) P.stop().catch(()=>{}); else if(VOICE.rec) VOICE.rec.stop(); setTimeout(()=>{ if(VOICE.on) voiceDone() },2500) }
+function voiceDone(){ if(!VOICE.on) return; VOICE.on=false; VOICE.subs.forEach(s=>s.remove&&s.remove()); VOICE.subs=[]; VOICE.rec=null;
+  const t=VOICE.text.trim(); render(true); if(t){ const i=$('#aiInput'); if(i) i.value=''; aiAsk(t) } }
+async function aiAsk(q){
+  const hasMedia=AIM.photos.length||AIM.video;
+  if(AI.busy||(!q&&!hasMedia)||AIM.busy) return; if(!AUTH.user) return toast(KX('Log in to ask the AI counselor','로그인하고 AI 상담사에게 물어보세요'));
+  const media=hasMedia?{photos:AIM.photos.length,video:AIM.video?Math.round(AIM.video.secs):0,thumbs:[...AIM.photos.map(p=>p.url),...(AIM.video?[AIM.video.thumb]:[])]}:null;
+  const m={q,a:'',sources:[],at:new Date().toISOString(),busy:true,media}; AI.msgs.push(m); AI.busy=true; render(true);
+  const hist=AI.msgs.slice(0,-1).filter(x=>x.a&&!x.err).slice(-4).map(x=>({q:(x.q||'')+(x.media?(x.media.video?' (동영상 첨부)':` (사진 ${x.media.photos}장 첨부)`):''),a:x.a.slice(0,600)}));
+  try{
+    let up={}; if(hasMedia){ if(!AI.st||!AI.st.folder) await new Promise(r=>{aiLoad(true); setTimeout(r,900)}); up=await aiUploadAll(); AIM.photos=[]; AIM.video=null }
+    let j=await api('ai',{action:'ask',question:q,history:hist,plan:aiPlanLine(),...up});
     for(let i=0;j.calls&&i<8;i++){
       const results=j.calls.map(c=>{ try{ const f=AITOOLS[c.name]; if(!f) return {id:c.id,content:'Unknown tool',error:true}; return {id:c.id,content:JSON.stringify(f(c.input||{})).slice(0,24000)} }catch(e){ return {id:c.id,content:'Tool failed: '+e.message,error:true} } });
       j=await api('ai',{action:'tool',turn:j.turn,results});
@@ -3209,19 +3283,22 @@ const aiPct=()=>AI.st?Math.min(100,Math.round(AI.st.used/AI.st.limit*100)):0;
 function aiLimitHTML(){ const st=AI.st; if(!st) return ''; const pct=aiPct(), full=pct>=100;
   return `<div class="ailimit${full?' out':''}"><div class="alrow"><span>${full?KX('Today’s free limit is used up','오늘 무료 한도를 다 썼어요'):KX(`Today’s free limit · ${pct}% used`,`오늘 무료 한도 ${pct}% 사용`)}</span>${st.tokens?`<span>${KX('Tokens','토큰')} <b>${st.tokens}</b></span>`:''}</div>
     <div class="almeter${pct>=80?' hi':''}"><i style="width:${pct}%"></i></div>
-    ${full?`<button class="btn sm" data-act="aiStore" style="margin-top:12px">${KX('Go to the token store','토큰 스토어로 가기')}</button>`:''}</div>` }
+    ${full?`<button class="btn sm tkbtn" data-act="aiStore" style="margin-top:12px">${tokenBadge(18)}${KX(`Reset token ${TOKEN_PRICE} · store`,`리셋 토큰 900원 · 스토어로 가기`)}</button>`:''}</div>` }
 function aiScreen(){ aiLoad();
   const empty=!AI.msgs.length;
   const intro=`<div class="chat-info">${ic('spark',18)}<span><b>${KX('AI counselor','AI 상담사')}</b><br><small>${KX('Ask about your host school, programs, checklist and visas. Answers use the app’s verified data and official government sites.','파견교·프로그램·체크리스트·비자에 대해 물어보세요. 앱의 검증된 정보와 정부 공식 사이트를 근거로 답해요.')}</small><br><small>${KX('AI can make mistakes. Always confirm on the official page before you submit anything.','AI는 틀릴 수 있어요. 제출 전에는 꼭 공식 페이지에서 확인하세요.')}</small></span></div>`;
   const ava=`<span class="ava ai">${ic('spark',16)}</span>`;
-  const msgs=AI.msgs.map((m,i)=>`<div class="msg me first"><div class="mrow"><div class="mb"><p>${esc(m.q)}</p></div></div></div>
+  const mediaChip=md=>md?(md.thumbs&&md.thumbs.length?`<span class="aimq">${md.thumbs.slice(0,4).map(u=>`<img src="${u}" alt="">`).join('')}${md.thumbs.length>4?`<b>+${md.thumbs.length-4}</b>`:''}</span>`:`<p class="aimchip">${md.video?KX('Video','동영상')+` ${Math.floor(md.video/60)}:${String(md.video%60).padStart(2,'0')}`:KX(`${md.photos} photos`,`사진 ${md.photos}장`)}</p>`):'';
+  const msgs=AI.msgs.map((m,i)=>`<div class="msg me first"><div class="mrow"><div class="mb">${mediaChip(m.media)}${m.q?`<p>${esc(m.q)}</p>`:''}</div></div></div>
     <div class="msg them first"><span class="mav">${ava}</span><span class="mname">${KX('AI counselor','AI 상담사')}</span><div class="mrow"><div class="mb">${m.busy?`<p class="aitype"><i></i><i></i><i></i></p>`:`<div class="aians${m.err?' err':''}">${aiMd(m.a)}${(m.sources||[]).length?`<div class="aisrc">${m.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${ic('ext',12)}${esc(String(s.title||s.url).slice(0,50))}</a>`).join('')}</div>`:''}${m.err?'':`<button class="aiflag" data-act="aiFlag" data-v="${i}">${ic('flag',12)}${KX('Wrong answer?','답변 신고')}</button>`}</div>`}</div></div></div>`).join('');
   const sugg=empty?`<div class="aisugg">${AI_SUGGEST().map(s=>`<button class="chip sm" data-act="aiSuggest" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'';
   const login=!AUTH.user?`<div class="empty-state">${ic('spark',28)}<b>${KX('Log in to use the AI counselor','로그인하고 AI 상담사를 써 보세요')}</b><div class="empty-acts"><button class="btn sm" data-go="login">${KX('Log in','로그인')}</button></div></div>`:'';
   return `${bar(KX('AI counselor','AI 상담사'),'back',AI.msgs.length?`<button class="iconbtn" data-act="aiClear" aria-label="${KX('Clear','지우기')}">${ic('trash',20)}</button>`:'')}
     <div class="scroll pad chat" id="chatScroll" data-notr>${intro}<div class="cspacer"></div>${login}${msgs}${sugg}${aiLimitHTML()}</div>
-    <div class="cta chatbar" data-notr><input class="input" id="aiInput" placeholder="${KX('Ask about exchange, summer school or visas','교환·서머스쿨·비자 무엇이든 물어보세요')}" maxlength="1000" autocomplete="off" ${AUTH.user&&!AI.busy?'':'disabled'} aria-label="${KX('Question','질문')}"><button class="btn sm" data-act="aiSend" ${AI.busy?'disabled':''} aria-label="${KX('Send','보내기')}">${ic('send',18)}</button></div>` }
-function aiSend(){ const i=$('#aiInput'), q=i&&i.value.trim(); if(!q) return; if(AI.st&&!aiLeft()) return openStore(); i.value=''; aiAsk(q) }
+    ${aiMediaHTML()}<div class="cta chatbar" data-notr><button class="iconbtn attach" data-act="aiAttach" aria-label="${KX('Add photos or a video','사진·동영상 넣기')}" ${AUTH.user&&!AI.busy?'':'disabled'}>${ic('plus',24)}</button><input type="file" id="aiFile" accept="image/*,video/mp4,video/quicktime,video/webm" multiple hidden>
+      <input class="input" id="aiInput" placeholder="${VOICE.on?KX('Listening… tap the mic again to send','듣고 있어요… 마이크를 다시 누르면 보내요'):KX('Ask about exchange, summer school or visas','교환·서머스쿨·비자 무엇이든 물어보세요')}" maxlength="1000" autocomplete="off" ${AUTH.user&&!AI.busy?'':'disabled'} aria-label="${KX('Question','질문')}">
+      <button class="iconbtn mic${VOICE.on?' on':''}" data-act="aiMic" aria-label="${KX('Ask by voice','음성으로 묻기')}" ${AUTH.user&&!AI.busy?'':'disabled'}>${ic('mic',22)}</button><button class="btn sm" data-act="aiSend" ${AI.busy||AIM.busy?'disabled':''} aria-label="${KX('Send','보내기')}">${ic('send',18)}</button></div>` }
+function aiSend(){ const i=$('#aiInput'), q=i&&i.value.trim(); if(!q&&!AIM.photos.length&&!AIM.video) return; if(AI.st&&!aiLeft()) return openStore(); i.value=''; aiAsk(q) }
 
 /* reset tokens: spend one, buy one in the store (RevenueCat), or invite a friend */
 async function aiReset(){ try{ AI.st=await api('ai',{action:'reset'}); toast(KX('Today’s free limit is full again','오늘 무료 한도가 다시 채워졌어요')) }catch(e){ toast(e.code==='no_tokens'?KX('You have no reset tokens','리셋 토큰이 없어요'):trText(errMsg(e))) } render(true) }
@@ -3232,6 +3309,8 @@ function rcSetup(){ const P=PLUG('Purchases'), st=AI.st; if(!P||!st||!st.rc) ret
   return RC_READY||(RC_READY=P.configure({apiKey:key,appUserID:st.rc.user}).catch(e=>{RC_READY=null; throw e})) }
 /* token store (screen 'store'): reset tokens are sold only through Apple / Google in-app purchase (RevenueCat) */
 const STORE={products:null,err:'',busy:false};
+const TOKEN_PRICE='₩900';  // shown on the web; the app shows the store's own price for the student's country
+const tokenBadge=(px=40)=>`<svg class="tokenb" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#tkg)"/><circle cx="32" cy="32" r="23.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/><path d="M40.6 26.4a10 10 0 1 0 1.3 9.2" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M42.4 19.6v7.4H35" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 function openStore(){ go('store'); aiLoad(true); storeLoad() }
 async function storeLoad(){ const P=PLUG('Purchases'); if(!P){ STORE.products=[]; return }
   if(!AI.st) await new Promise(r=>{aiLoad(true); setTimeout(r,800)});
@@ -3247,15 +3326,15 @@ async function aiBuy(id){ const P=PLUG('Purchases'); if(!P) return toast(KX('Buy
   STORE.busy=false; await aiClaim(true) }
 function storeScreen(){ const st=AI.st, pct=aiPct(), full=st&&pct>=100, P=PLUG('Purchases');
   if(st&&STORE.products===null) setTimeout(storeLoad,0);
-  const prods=(STORE.products||[]).map(p=>`<div class="sprod"><span class="sico">${ic('spark',22)}</span><span class="t"><b>${esc(KX(`${TOKENS_OF[p.identifier]||1} reset token`,`리셋 토큰 ${TOKENS_OF[p.identifier]||1}개`))}</b><small>${KX('Refills today’s free limit to 100% once','오늘 무료 한도를 한 번 100%로 다시 채워요')}</small></span>
-    <button class="btn sm" data-act="aiBuy" data-v="${esc(p.identifier)}" ${STORE.busy?'disabled':''}>${esc(p.priceString||'')}</button></div>`).join('');
+  const prods=(STORE.products||[]).map(p=>`<div class="sprod"><span class="sico tk">${tokenBadge(40)}</span><span class="t"><b>${esc(KX(`${TOKENS_OF[p.identifier]||1} reset token`,`리셋 토큰 ${TOKENS_OF[p.identifier]||1}개`))}</b><small>${KX('Refills today’s free limit to 100% once','오늘 무료 한도를 한 번 100%로 다시 채워요')}</small></span>
+    <button class="btn sm" data-act="aiBuy" data-v="${esc(p.identifier)}" ${STORE.busy?'disabled':''}>${esc(p.priceString||TOKEN_PRICE)}</button></div>`).join('');
   return `${bar(KX('Token store','토큰 스토어'))}<div class="scroll pad" data-notr>
     <div class="scard"><div class="alrow"><span>${KX('Today’s free limit','오늘 무료 한도')}</span><b>${full?KX('Used up','다 씀'):pct+'%'}</b></div><div class="almeter${pct>=80?' hi':''}"><i style="width:${pct}%"></i></div>
-      <div class="alrow" style="margin-top:14px"><span>${KX('My reset tokens','내 리셋 토큰')}</span><b>${st?st.tokens:'–'}</b></div>
+      <div class="alrow" style="margin-top:14px"><span class="tkrow">${tokenBadge(22)}${KX('My reset tokens','내 리셋 토큰')}</span><b>${st?st.tokens:'–'}</b></div>
       ${st&&st.tokens?`<button class="btn" data-act="aiReset" style="margin-top:12px">${KX('Use 1 token · refill today to 100%','토큰 1개 쓰고 오늘 한도 다시 채우기')}</button>`:''}</div>
     <div class="list-head" style="margin-top:22px"><h3>${KX('Buy tokens','토큰 구매')}</h3></div>
     ${P?(STORE.products===null?`<p class="loadmsg">${KX('Loading the store…','스토어를 불러오는 중…')}</p>`:prods||`<p class="empty">${esc(STORE.err||KX('No tokens on sale right now.','지금은 판매 중인 토큰이 없어요.'))}</p>`)
-      :`<div class="sprod"><span class="sico">${ic('spark',22)}</span><span class="t"><b>${KX('1 reset token','리셋 토큰 1개')}</b><small>${KX('Buy it in the iPhone or Android app.','아이폰·안드로이드 앱에서 구매할 수 있어요.')}</small></span></div>`}
+      :`<div class="sprod"><span class="sico tk">${tokenBadge(40)}</span><span class="t"><b>${KX('1 reset token','리셋 토큰 1개')}</b><small>${KX('Refills today’s free limit to 100% once · buy it in the iPhone or Android app','오늘 무료 한도를 한 번 100%로 다시 채워요 · 아이폰·안드로이드 앱에서 구매')}</small></span><span class="sprice">${TOKEN_PRICE}</span></div>`}
     <button class="sprod free" data-act="aiInvite"><span class="sico">${ic('share',22)}</span><span class="t"><b>${KX('Invite a friend · 1 token free','친구 초대하면 토큰 1개 무료')}</b><small>${KX('When a friend joins with your code and sets up a school','내 코드로 가입한 친구가 파견교를 설정하면 받아요')}</small></span>${ic('chev',18)}</button>
     <p class="vnote" style="margin-top:16px">${KX('The free limit refills every day at midnight (Korea time). Payment and refunds are handled by the App Store or Google Play; unused tokens can be refunded within 7 days.','무료 한도는 매일 자정(한국 시간)에 다시 채워져요. 결제와 환불은 App Store·Google Play가 처리하며, 쓰지 않은 토큰은 구매 후 7일 안에 환불을 요청할 수 있어요.')} <a href="/terms" data-doc="terms">${KX('Terms','이용약관')}</a></p></div>` }
 // the server asks RevenueCat which store purchases are new and adds one token for each, once
@@ -3488,7 +3567,7 @@ function meTab(){
       ${AUTH.user?`<button data-act="pwSheet">${ic('shield',20)}<span class="t">Change password</span>${ic('chev',18)}</button>`:''}
       ${NATIVE?`<button data-act="noteToggle">${ic('bell',20)}<span class="t">Notifications<br><small>${NOTE.on()?'On · deadline reminders and review results':'Off'}</small></span>${ic('chev',18)}</button>`:''}
       ${AUTH.user?(aiLoad(),`<button data-act="aiOpen">${ic('spark',20)}<span class="t" data-notr>${KX('AI counselor','AI 상담사')}<br><small>${AI.st?KX(`Today’s limit ${aiPct()}% used · ${AI.st.tokens} tokens`,`오늘 한도 ${aiPct()}% 사용 · 토큰 ${AI.st.tokens}개`):KX('Free every day','매일 무료')}</small></span>${ic('chev',18)}</button>
-      <button data-act="aiStore">${ic('gift',20)}<span class="t" data-notr>${KX('Token store','토큰 스토어')}<br><small>${KX('Reset tokens for the AI counselor','AI 상담 한도를 다시 채우는 토큰')}</small></span>${ic('chev',18)}</button>
+      <button data-act="aiStore"><span class="mtk">${tokenBadge(22)}</span><span class="t" data-notr>${KX('Token store','토큰 스토어')}<br><small>${KX(`Reset token ${TOKEN_PRICE} · refills the AI limit`,`리셋 토큰 1개 900원 · AI 한도 다시 채우기`)}</small></span>${ic('chev',18)}</button>
       <button data-act="aiInvite">${ic('share',20)}<span class="t" data-notr>${KX('Invite friends, get AI tokens','친구 초대하고 AI 토큰 받기')}<br><small>${AI.st?KX(`My code ${AI.st.code} · ${AI.st.invited} joined`,`내 코드 ${AI.st.code} · ${AI.st.invited}명 가입`):''}</small></span>${ic('chev',18)}</button>`):`<button data-act="shareApp">${ic('share',20)}<span class="t">Invite friends</span>${ic('chev',18)}</button>`}
       ${AUTH.user?`<button data-act="delSheet">${ic('trash',20)}<span class="t">Delete account</span>${ic('chev',18)}</button>`:''}
       ${AUTH.user?`<button data-act="logout">${ic('back',20)}<span class="t">Log out</span></button>`:`<button data-go="splash">${ic('back',20)}<span class="t">Back to start</span></button>`}
@@ -3627,14 +3706,20 @@ function openEmailSheet(err){ const u=AUTH.user||{}, two=EM.step===2;
 `}
   ${errLine(err)}</div>
   <div class="cta" data-notr><button class="btn" data-act="${two?'emVerify':'emSend'}">${two?KX('Verify','인증하기'):KX('Send code','코드 받기')}</button></div>`) }
-function openPwSheet(err){const sheet=$('#sheet');
-  sheet.innerHTML=`<div class="grab"></div><div class="scroll">
-    <h2 class="ob-title" style="font-size:22px;margin-top:6px">Change password</h2>
-    <div class="field" style="margin-top:14px"><label for="pwCur">Current password</label><input class="input" id="pwCur" type="password" autocomplete="current-password" maxlength="72"></div>
-    <div class="field"><label for="pwNew">New password</label><input class="input" id="pwNew" type="password" autocomplete="new-password" maxlength="72"></div>
-    <p class="hint">8 or more characters with at least one letter and one number.</p>${err?`<p class="aerr" role="alert">${esc(err)}</p>`:''}</div>
-    <div class="cta"><button class="btn" data-act="pwSave">Save</button></div>`;
-  translate(sheet); sheet.classList.add('on'); $('#scrim').classList.add('on'); setTimeout(()=>{const i=$('#pwCur'); i&&i.focus()},50)}
+// changing the password: a code goes to the account's email first (server/auth/password.js)
+const PW={sent:false};
+const maskEmail=e=>{const [u,d]=String(e||'').split('@'); return u&&d?u.slice(0,2)+'*'.repeat(Math.max(1,u.length-2))+'@'+d:''};
+function openPwSheet(err){const sheet=$('#sheet'), em=AUTH.user&&AUTH.user.email;
+  if(!em){ EM.step=1; EM.email=''; EM.must=true; return openEmailSheet(KX('Add and verify an email first. Password changes are confirmed by email.','먼저 이메일을 등록해 주세요. 비밀번호 변경은 이메일 인증 후에 할 수 있어요.')) }
+  sheet.innerHTML=`<div class="grab"></div><div class="scroll" data-notr>
+    <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Change password','비밀번호 변경')}</h2>
+    <p class="ob-sub" style="margin-top:8px">${PW.sent?KX(`We sent a 6-digit code to ${esc(maskEmail(em))}. It works for 10 minutes.`,`${esc(maskEmail(em))}(으)로 6자리 코드를 보냈어요. 10분 동안 쓸 수 있어요.`):KX(`First confirm it is you: we send a code to ${esc(maskEmail(em))}.`,`본인 확인을 위해 ${esc(maskEmail(em))}(으)로 인증 코드를 보내요.`)}</p>
+    ${PW.sent?`<div class="field" style="margin-top:14px"><label for="pwCode">${KX('6-digit code','6자리 코드')}</label><input class="input" id="pwCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <div class="field"><label for="pwNew">${KX('New password','새 비밀번호')}</label><input class="input" id="pwNew" type="password" autocomplete="new-password" maxlength="72"><small class="ftip">${KX('8 or more characters with at least one letter and one number.','8자 이상, 영문과 숫자를 하나 이상 넣어 주세요.')}</small></div>
+    <button class="linkbtn" data-act="pwCode">${KX('Send the code again','코드 다시 받기')}</button>`:''}
+    ${err?`<p class="aerr" role="alert">${esc(err)}</p>`:''}</div>
+    <div class="cta" data-notr><button class="btn" data-act="${PW.sent?'pwSave':'pwCode'}">${PW.sent?KX('Change password','비밀번호 변경'):KX('Send code','인증 코드 받기')}</button></div>`;
+  sheet.classList.add('on'); $('#scrim').classList.add('on'); setTimeout(()=>{const i=$('#pwCode'); i&&i.focus()},50)}
 function openDepSheet(){
   const sug=depOf(prog(),host()); const sheet=$('#sheet');
   sheet.innerHTML=`<div class="grab"></div>
@@ -3775,11 +3860,12 @@ async function uploadBlob(rid,blob,kind,ext,type,onPct){ const R=ROOMS[rid], pat
   const tok=await api('upload',{type:'blob.generate-client-token',payload:{pathname:path,callbackUrl:SITE+'/api/upload',clientPayload:JSON.stringify({room:rid}),multipart}});
   return window.GGBlob.put(path,blob,{access:'public',token:tok.clientToken,contentType:type,multipart,onUploadProgress:e=>onPct&&onPct(e.percentage||0)}) }
 const upFail=e=>toast(ERR[e.code]&&e.code!=='network'?errMsg(e):KX('Upload failed. Check your connection and try again.','업로드에 실패했어요. 연결을 확인하고 다시 시도해 주세요.'));
-// what the student picked: photos go together in one message (up to 30, like KakaoTalk), each video on its own
-function sendPicked(list){ const fs=[...list], imgs=fs.filter(f=>/^image\//.test(f.type)), vids=fs.filter(f=>/^video\//.test(f.type));
-  if(fs.length>imgs.length+vids.length) toast(KX('You can send photos and videos.','사진과 동영상만 보낼 수 있어요.'));
-  if(imgs.length>30) toast(KX('Up to 30 photos at a time. Sending the first 30.','사진은 한 번에 30장까지 보낼 수 있어요. 앞의 30장만 보낼게요.'));
-  if(imgs.length===1) sendFile(imgs[0]); else if(imgs.length) sendPhotos(imgs.slice(0,30));
+// what the student picked: photos go together in one message (up to 10, originals up to 20 MB each), each video on its own (50 MB)
+function sendPicked(list){ const fs=[...list], all=fs.filter(f=>/^image\//.test(f.type)), vids=fs.filter(f=>/^video\//.test(f.type)), imgs=all.filter(f=>f.size<=PHOTO_MAX_MB*1048576);
+  if(fs.length>all.length+vids.length) toast(KX('You can send photos and videos.','사진과 동영상만 보낼 수 있어요.'));
+  if(all.length>imgs.length) toast(KX(`Photos must be ${PHOTO_MAX_MB} MB or smaller.`,`사진은 한 장에 ${PHOTO_MAX_MB}MB 이하만 보낼 수 있어요.`));
+  if(imgs.length>10) toast(KX('Up to 10 photos at a time. Sending the first 10.','사진은 한 번에 10장까지 보낼 수 있어요. 앞의 10장만 보낼게요.'));
+  if(imgs.length===1) sendFile(imgs[0]); else if(imgs.length) sendPhotos(imgs.slice(0,10));
   vids.forEach(v=>sendFile(v)) }
 async function sendPhotos(list){ const rid=S.room, R=ROOMS[rid]; if(!rid||!R) return;
   if(!R.folder) return toast(KX('Wait a moment and try again.','잠시 후 다시 시도해 주세요.'));
@@ -3796,6 +3882,7 @@ async function sendFile(f){ const rid=S.room, R=ROOMS[rid]; if(!f||!rid||!R) ret
   if(!isV&&!isI) return toast(KX('You can send photos and videos.','사진과 동영상만 보낼 수 있어요.'));
   if(isV&&!['video/mp4','video/quicktime','video/webm'].includes(f.type)) return toast(KX('Videos must be MP4, MOV or WebM.','동영상은 MP4, MOV, WebM 파일만 보낼 수 있어요.'));
   if(isV&&f.size>50*1024*1024) return toast(KX('Videos must be 50 MB or smaller.','동영상은 50MB 이하만 보낼 수 있어요.'));
+  if(isI&&f.size>PHOTO_MAX_MB*1048576) return toast(KX(`Photos must be ${PHOTO_MAX_MB} MB or smaller.`,`사진은 한 장에 ${PHOTO_MAX_MB}MB 이하만 보낼 수 있어요.`));
   if(!R.folder) return toast(KX('Wait a moment and try again.','잠시 후 다시 시도해 주세요.'));
   let blob=f,w=0,h=0;
   try{ if(isI) ({blob,w,h}=await toJPEG(f,2048)); else ({w,h}=await videoSize(f)) }catch(e){ return toast(KX('This photo could not be read. Try another one.','사진을 읽지 못했어요. 다른 사진을 골라 주세요.')) }
@@ -3988,6 +4075,9 @@ document.addEventListener('click',e=>{
     case 'visaCC': S.visaCC=v; render(true); break;
     case 'aiOpen': go('ai'); aiLoad(true); break;
     case 'aiSend': aiSend(); break;
+    case 'aiAttach': {const f=$('#aiFile'); f&&f.click(); break}
+    case 'aiMic': voiceToggle(); break;
+    case 'aiMediaDel': {if(v==='v'){ if(AIM.video) URL.revokeObjectURL(AIM.video.thumb); AIM.video=null } else { const p=AIM.photos.splice(+v,1)[0]; p&&URL.revokeObjectURL(p.url) } render(true); break}
     case 'aiSuggest': aiAsk(v); break;
     case 'aiClear': if(confirm(KX('Clear this conversation?','대화를 지울까요?'))){AI.msgs=[]; aiSave(); render()} break;
     case 'aiReset': aiReset(); break;
@@ -4116,7 +4206,8 @@ document.addEventListener('click',e=>{
     case 'resetDep': S.depOverride=null; S.retOverride=null; savePlan(); closeSheet(); render(true); toast('Using the suggested travel dates'); break;
     case 'bcat': S.bcat=S.bcat===v?'All':v; render(true); break;
     case 'changeProg': S.pick=host(); S.region=regGroup(host().region); go('school'); break;
-    case 'pwSheet': openPwSheet(); break;
+    case 'pwSheet': PW.sent=false; openPwSheet(); break;
+    case 'pwCode': api('auth/password',{action:'code'}).then(()=>{PW.sent=true; openPwSheet()}).catch(e=>openPwSheet(trText(errMsg(e)))); break;
     case 'rcFindIdOpen': RC.email=''; openFindIdSheet(); break;
     case 'rcFindId': {const e=($('#fiEmail')||{}).value||''; RC.email=e.trim(); rcRun(async()=>{await api('auth/recover',{action:'findId',email:RC.email}); openFindIdSheet('',true)},openFindIdSheet); break}
     case 'rcResetOpen': RC.step=1; RC.id=String(($('#auId')||{}).value||RC.id||'').trim(); openResetSheet(); break;
@@ -4139,7 +4230,7 @@ document.addEventListener('click',e=>{
     case 'noteOn': closeSheet(); notifyEnable().then(ok=>{toast(ok?'Notifications are on':'Notifications are blocked. Turn them on in your phone settings.'); render(true)}); break;
     case 'noteLater': NOTE.set(false); closeSheet(); break;
     case 'noteToggle': if(NOTE.on()){ notifyDisable().then(()=>{toast('Notifications are off'); render(true)}) } else { notifyEnable().then(ok=>{toast(ok?'Notifications are on':'Notifications are blocked. Turn them on in your phone settings.'); render(true)}) } break;
-    case 'pwSave': {const cur=$('#pwCur').value, nx=$('#pwNew').value; api('auth/password',{current:cur,next:nx}).then(()=>{closeSheet(); toast('Password changed')}).catch(e=>openPwSheet(trText(errMsg(e)))); break}
+    case 'pwSave': {const c=($('#pwCode')||{}).value||'', nx=($('#pwNew')||{}).value||''; api('auth/password',{code:c.trim(),next:nx}).then(()=>{PW.sent=false; closeSheet(); toast('Password changed')}).catch(e=>openPwSheet(trText(errMsg(e))+(e.left?` (${e.left})`:''))); break}
     case 'editProfile': S.editProfile=true; S.homeQ=''; go('profile'); break;
     case 'saveProfile': {S.editProfile=false; const P=S.profile; P.major=String(P.major||'').trim();
       if(AUTH.user) api('me',{profile:{home:P.univ,major:P.major,year:P.year}}).then(j=>{AUTH.user=j.user}).catch(()=>toast('Could not reach the server. Check your connection.'));
@@ -4184,6 +4275,7 @@ document.addEventListener('input',e=>{
 });
 function updStay(a,b,c,h){const x=$('#'+a),y=$('#'+b),z=$('#'+c); if(x&&y&&z&&x.value&&y.value){z.innerHTML=stayInfoHTML(h,D(x.value),D(y.value)); translate(z)}}
 document.addEventListener('change',e=>{
+  if(e.target.id==='aiFile'){ const fs=[...(e.target.files||[])]; e.target.value=''; if(fs.length) aiPicked(fs); return }
   if(e.target.id==='chatFile'){ const fs=[...(e.target.files||[])]; e.target.value=''; if(fs.length) sendPicked(fs); return }
   if(e.target.type==='date'&&e.target.value){const dv=e.target.parentElement.querySelector('.dv'); if(dv) dv.textContent=fmtY(D(e.target.value))}
   if(e.target.id==='depInput'&&e.target.value){S.pickDep=e.target.value; if(!S.pickRet){const r=$('#retInput'); if(r){r.value=iso(addDays(D(S.pickDep),STAY[S.pickProg])); r.parentElement.querySelector('.dv').textContent=fmtY(D(r.value))}} updStay('depInput','retInput','stayInfo',S.pick||host())}
@@ -4192,7 +4284,7 @@ document.addEventListener('change',e=>{
   if(e.target.id==='apFile'&&e.target.files[0]){S.apply.fileObj=e.target.files[0]; S.apply.file=e.target.files[0].name; render(true)}
   if(e.target.dataset&&e.target.dataset.custom){const inp=$('#'+e.target.dataset.custom); if(inp){inp.classList.toggle('hide',e.target.value!=='__custom'); if(e.target.value==='__custom') inp.focus()}}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet(); if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&e.target.closest('#sheet')&&/^(fi|rs|em)/.test(e.target.id)){e.preventDefault(); const b=$('#sheet .cta .btn'); if(b&&!b.disabled) b.click(); return}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet(); if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&e.target.closest('#sheet')&&/^(fi|rs|em|pw)/.test(e.target.id)){e.preventDefault(); const b=$('#sheet .cta .btn'); if(b&&!b.disabled) b.click(); return}
   if(e.key==='Enter'&&S.screen==='login'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){const b=document.querySelector('.cta .btn'); if(b&&!b.disabled) b.click()} if(e.key==='Enter'&&e.target.id==='qInput') document.querySelector('[data-act="ask"]').click(); if(e.key==='Enter'&&!e.isComposing&&e.target.id==='chatInput'){e.preventDefault(); sendMsg()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='aiInput'){e.preventDefault(); aiSend()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='cMsg'){e.preventDefault(); document.querySelector('[data-act="csend"]').click()}});
 
 render();

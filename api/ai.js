@@ -5,7 +5,8 @@
 // For the newest visa rules and fees it may also search official government and university sites.
 //
 // GET  /api/ai                                   → { used, limit, tokens, code, invited, rc }  (my credits)
-// POST /api/ai {action:'ask', question, history, plan}   → { answer, sources } or { turn, calls } (tools to run)
+// POST /api/ai {action:'ask', question, history, plan, photos?, frames?, videoSecs?} → { answer, sources } or { turn, calls } (tools to run)
+//   photos: up to 10 JPEG URLs, frames: up to 8 stills from one video; both uploaded first to ai/<student tag>/ via /api/upload
 // POST /api/ai {action:'tool', turn, results:[{id, content}]} → same as ask, after the app ran the tools
 // POST /api/ai {action:'reset'}                  → spends one reset token: today's 25 questions start over
 // POST /api/ai {action:'purchased'}              → checks the stores (through RevenueCat) and adds bought tokens
@@ -13,7 +14,16 @@
 // POST /api/ai {action:'reportAnswer', question, answer} → flags a wrong or harmful answer for the operations team
 import Anthropic from '@anthropic-ai/sdk';
 import crypto from 'node:crypto';
+import { del } from '@vercel/blob';
 import { guard, body, send, currentUser, cleanText, redis, allow, uid, hmac, getJSON, setJSON, saveUser, sendPush } from './_lib.js';
+import { aiFolderOf } from './upload.js';
+
+// pictures with a question: up to 10 photos, or one video sent as up to 8 still frames (Claude reads images, not video)
+const MAX_PHOTOS = 10, MAX_FRAMES = 8;
+const mediaOf = (b, me) => { const ok = u => typeof u === 'string' && /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\//.test(u) && new URL(u).pathname.slice(1).startsWith(aiFolderOf(me));
+  const photos = (Array.isArray(b.photos) ? b.photos : []).filter(ok).slice(0, MAX_PHOTOS), frames = (Array.isArray(b.frames) ? b.frames : []).filter(ok).slice(0, MAX_FRAMES);
+  return { photos, frames, secs: Math.max(0, Math.min(600, Number(b.videoSecs) || 0)) }; };
+const dropMedia = async urls => { if (urls?.length && process.env.BLOB_READ_WRITE_TOKEN) await del(urls).catch(() => 0); };
 
 const MODEL = 'claude-haiku-5-5';
 export const FREE_PER_DAY = 25;
@@ -49,7 +59,9 @@ Rules:
 - You give general guidance, not legal or immigration advice; for a refused visa or a special case, suggest the embassy or the school's international office.
 - 교환가자 does not sell or process payments. Mentoring sessions are arranged between the student and the mentor; do not discuss or help with payment.
 - Stay on studying abroad (applications, visas, housing, insurance, money, courses, life there). Politely decline unrelated requests.
-- Do not ask for passport numbers or other sensitive personal data.`;
+- Do not ask for passport numbers or other sensitive personal data.
+- The student may attach photos (forms, notices, screenshots, documents) or stills from a video. Use only what matters for the question; never repeat passport, ID, visa or account numbers that appear in them. If a picture is unreadable or unrelated, say so briefly.
+- Questions may come from voice input, so allow for small transcription mistakes.`;
 
 const TOOLS = [
   { name: 'search_universities', description: 'Find universities on the platform by name (English or Korean), short name or country. Returns up to 8 matches with country and the programs the app supports for each.',
@@ -102,6 +114,7 @@ async function answerOrCalls(res, state, turnId) {
     return send(res, 200, { turn: turnId, calls: r.calls });
   }
   await redis('DEL', 'aiturn:' + turnId);
+  await dropMedia(state.media);  // the pictures are only needed while Claude answers
   return send(res, 200, { answer: r.answer, sources: r.sources });
 }
 function apiFailure(res, e) {
@@ -116,7 +129,7 @@ async function status(user) {
   const me = uid(user), code = inviteCode(me);
   await redis('SET', 'invite:' + code, me);
   const [used, tokens, invited] = await Promise.all([redis('GET', usedKey(me)), redis('GET', 'aitok:' + me), redis('GET', 'aiinvn:' + me)]);
-  return { used: Number(used) || 0, limit: FREE_PER_DAY, tokens: Number(tokens) || 0, code, invited: Number(invited) || 0, ai: aiConfigured(),
+  return { folder: aiFolderOf(me), used: Number(used) || 0, limit: FREE_PER_DAY, tokens: Number(tokens) || 0, code, invited: Number(invited) || 0, ai: aiConfigured(),
     canEnterInvite: !user.invitedBy && Date.now() - Date.parse(user.created || 0) < 7 * 86400e3,
     rc: { user: rcUser(me), ios: process.env.RC_IOS_KEY || '', android: process.env.RC_ANDROID_KEY || '', products: Object.keys(PRODUCTS) } };
 }
@@ -142,7 +155,8 @@ export default async function handler(req, res) {
   if (b.action === 'ask') {
     if (!aiConfigured()) return send(res, 503, { error: 'ai_not_configured' });
     if (!(await allow('ai:' + me, 60, 3600))) return send(res, 429, { error: 'too_many_requests' });
-    const question = cleanText(b.question, 1000);
+    const M = mediaOf(b, me), urls = [...M.photos, ...M.frames];
+    const question = cleanText(b.question, 1000) || (urls.length ? (M.frames.length ? '이 동영상을 보고 도와줘.' : '이 사진을 보고 도와줘.') : '');
     if (!question) return send(res, 400, { error: 'empty_message' });
     const used = await redis('INCR', usedKey(me));
     await redis('EXPIRE', usedKey(me), 3 * 86400);
@@ -153,16 +167,23 @@ export default async function handler(req, res) {
     const plan = cleanText(b.plan, 1200);
     const text = [plan && `[학생의 현재 계획]\n${plan}`, history && `[이전 대화]\n${history}`, `[질문]\n${question}`].filter(Boolean).join('\n\n');
     const turnId = crypto.randomBytes(12).toString('hex');
-    const state = { u: me, rounds: 0, messages: [{ role: 'user', content: text }] };
+    const img = url => ({ type: 'image', source: { type: 'url', url } });
+    const content = urls.length ? [
+      ...M.photos.map(img),
+      ...(M.frames.length ? [{ type: 'text', text: `[아래 ${M.frames.length}장은 학생이 보낸 동영상${M.secs ? `(${Math.round(M.secs)}초)` : ''}에서 시간 순서대로 고른 장면이에요]` }, ...M.frames.map(img)] : []),
+      { type: 'text', text: (M.photos.length ? `[학생이 사진 ${M.photos.length}장을 함께 보냈어요]\n\n` : '') + text },
+    ] : text;
+    for (const u of urls) await redis('LPUSH', 'files:' + me, u);  // if anything is left behind, it goes with the account
+    const state = { u: me, rounds: 0, media: urls, messages: [{ role: 'user', content }] };
     try { return await answerOrCalls(res, state, turnId); }
-    catch (e) { await redis('DECR', usedKey(me)); return apiFailure(res, e); }  // a failed question does not count
+    catch (e) { await redis('DECR', usedKey(me)); await dropMedia(urls); return apiFailure(res, e); }  // a failed question does not count
   }
 
   if (b.action === 'tool') {
     const turnId = /^[a-f0-9]{24}$/.test(String(b.turn || '')) ? b.turn : '';
     const state = turnId ? await getJSON('aiturn:' + turnId) : null;
     if (!state || state.u !== me) return send(res, 404, { error: 'turn_expired' });
-    if (state.rounds > MAX_ROUNDS) { await redis('DEL', 'aiturn:' + turnId); return send(res, 200, { answer: '질문이 너무 복잡해서 여기서 멈출게요. 조금 더 구체적으로 나눠서 물어봐 주세요.', sources: [] }); }
+    if (state.rounds > MAX_ROUNDS) { await redis('DEL', 'aiturn:' + turnId); await dropMedia(state.media); return send(res, 200, { answer: '질문이 너무 복잡해서 여기서 멈출게요. 조금 더 구체적으로 나눠서 물어봐 주세요.', sources: [] }); }
     const last = state.messages[state.messages.length - 1], pending = (last?.content || []).filter(x => x.type === 'tool_use').map(x => x.id);
     const results = Array.isArray(b.results) ? b.results : [];
     if (!pending.length || pending.some(id => !results.find(r => r && r.id === id))) return send(res, 400, { error: 'bad_request' });
