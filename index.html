@@ -501,6 +501,9 @@ p{margin:0}
 @keyframes aib{0%,60%,100%{opacity:.3}30%{opacity:1}}
 .aisugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.aisugg .chip{white-space:normal;text-align:left;height:auto;padding:8px 12px}
 .ailimit{margin:12px 0 4px;padding:10px 12px;border-radius:14px;background:var(--surface);font-size:12px;color:var(--ink-2);text-align:center}.ailimit.out{background:var(--card);box-shadow:var(--card-shadow);font-size:14px;color:var(--ink);padding:14px}
+.alrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.almeter{height:6px;margin-top:8px;border-radius:3px;background:var(--track);overflow:hidden}.almeter i{display:block;height:100%;background:var(--primary);border-radius:3px}.almeter.hi i{background:#F59E0B}
+.scard{padding:18px;border-radius:18px;background:var(--card);box-shadow:var(--card-shadow);font-size:14px;color:var(--ink-2)}.scard b{color:var(--ink);font-size:16px}
+.sprod{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border:0;border-radius:18px;background:var(--card);box-shadow:var(--card-shadow);text-align:left;color:var(--ink)}.sprod .t{flex:1;min-width:0}.sprod b{display:block;font-size:15px}.sprod small{display:block;font-size:12px;color:var(--ink-2);margin-top:2px}.sprod .sico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--primary-soft);color:var(--primary-ink)}.sprod.free .sico{background:#FFF1DB;color:#B25E00}
 .ailimit .aiacts{display:flex;flex-direction:column;gap:8px;margin-top:12px}.ailimit small{display:block;margin-top:8px;color:var(--ink-3)}
 .invcode{margin-top:18px;padding:18px;border-radius:16px;background:var(--surface);text-align:center}.invcode small{display:block;font-size:12px;color:var(--ink-2)}.invcode b{display:block;font-size:30px;letter-spacing:.18em;margin-top:4px;font-variant-numeric:tabular-nums}
 .vcard{margin-top:10px;padding:4px 16px 14px;border-radius:18px;background:var(--card);box-shadow:var(--card-shadow)}
@@ -512,6 +515,7 @@ p{margin:0}
 .vhead{margin:14px 0 2px;font-size:14px;color:var(--ink-2)}.vhead b{color:var(--ink);font-size:16px}.vhead span{font-size:12px;color:var(--ink-3)}
 .vmiss{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface);font-size:13px;color:var(--ink-2)}
 .vnote{margin:12px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
+.inrow{display:flex;gap:8px}.inrow .input{flex:1;min-width:0}.inrow .btn{flex:none;white-space:nowrap}
 .forgot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;color:var(--ink-3)}.forgot .linkbtn{width:auto;padding:6px 2px;font-size:14px;color:var(--ink-2)}
 .chat-info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--primary-soft);font-size:13px;color:var(--ink-2);line-height:1.5;margin-bottom:6px}
 .chat-info b{color:var(--ink)}.chat-info .ic{color:var(--primary-ink);flex:none;margin-top:1px}
@@ -1473,14 +1477,14 @@ async function api(path,data){
   let j={}; try{j=await r.json()}catch(e){}
   if(NATIVE&&j&&j.token) TOKEN.set(j.token);
   if(NATIVE&&r.status===401&&j.error==='login_required') TOKEN.set('');
-  if(!r.ok) throw Object.assign(new Error(j.error||'error'),{code:j.error||(r.status===404?'not_configured':'network'),left:j.left});
+  if(!r.ok) throw Object.assign(new Error(j.error||'error'),{code:j.error||(r.status===404?'not_configured':'network'),left:j.left,minutes:j.minutes});
   return j;
 }
 const mStat=()=>{const m=AUTH.user&&AUTH.user.mentor; return !m?'none':m.profile?'published':m.status};
 const ERR={not_awaiting_student:'This session is not waiting for your amount check.',bad_poll:'Write a question and at least two different options.',poll_closed:'This poll is closed.',poll_not_found:'This poll could not be found.',bad_price:'Enter 0 (free) or a whole number from 5,000 to 1,000,000 won.',pick_mode:'Choose in person or video call.',pick_time:'Choose a date and time.',bad_time:'Choose a time at least 1 hour from now and within 6 months.',request_pending:'You already have a request waiting with this mentor.',session_not_found:'This session could not be found.',cannot_cancel:'This session can no longer be cancelled.',not_started:'You can mark it done after the session starts.',already_reported:'You already reported this session.',session_required:'Only students who completed a session with this mentor can review.',not_awaiting_fee:'This session is not waiting for a fee payment.',not_requested:'This request was already handled.',report_empty:'Tell us what happened.',in_progress:'Still processing. Try again in a moment.',payment_failed:'The card payment did not go through.',link_expired:'This payment link has expired.',mentor_only:'Only the mentor can do this.',student_only:'Only the student can do this.',not_confirmed:'This session is not confirmed yet.',bad_email:'Enter a valid email address.',wait_a_minute:'Please wait a minute before asking for another code.',too_many_requests:'Too many tries. Please try again later.',
   weak_password:'Use 8 or more characters with at least one letter and one number.',consent_required:'Please agree to the Terms and Privacy Policy.',name_required:'Enter your name.',
   code_expired:'The code has expired. Ask for a new one.',too_many_attempts:'Too many wrong codes. Ask for a new one.',code_wrong:'That code is not right.',
-  invalid_login:'The ID or password is not right.',login_required:'Please log in first.',not_university_email:'Use a university email ending in .ac.kr or .edu.',
+  invalid_login:'The ID or password is not right.',email_required:'Enter your email.',email_code_needed:'Tap Get code and enter the 6-digit code from your email.',email_limit:'This email is already used by 3 accounts.',login_required:'Please log in first.',not_university_email:'Use a university email ending in .ac.kr or .edu.',
   verify_university_email_first:'Verify your university email first.',file_too_large:'The file must be 3 MB or smaller.',pdf_jpg_png_only:'Upload a PDF, JPG or PNG file.',
   review_not_approved:'You can publish after the review is approved.',profile_incomplete:'Fill in your school, major, where, when and how long you went, free or paid, what you offer, the session length, number of sessions and format.',bad_rating:'Choose a star rating.',review_too_short:'Write at least 10 characters.',own_profile:'You cannot review your own profile.',unknown_mentor:'This mentor could not be found.',
   already_approved:'Your review is already approved.',bad_sessions:'Sessions must be a whole number from 1 to 20.',not_configured:'Accounts are not connected yet. You can keep browsing without one.',network:'Could not reach the server. Check your connection.',wrong_password:'The current password is not right.',bad_username:'Use 4–20 lowercase letters, numbers or _, starting with a letter.',username_taken:'This ID is already taken. Try another.',mail_failed:'We could not send the email. Please try again in a moment.'};
@@ -1542,7 +1546,7 @@ Object.assign(KO,{
 "8 or more characters with at least one letter and one number.":"8자 이상, 영문과 숫자를 하나 이상 넣어 주세요.",
 "Forgot your password? Ask the team at gyohwan.info@gmail.com and we will reset it.":"비밀번호를 잊으셨나요? gyohwan.info@gmail.com으로 문의하면 초기화해 드려요.",
 "Use 4–20 lowercase letters, numbers or _, starting with a letter.":"아이디는 영문 소문자로 시작하는 4~20자(영문 소문자, 숫자, _)로 정해 주세요.","This ID is already taken. Try another.":"이미 쓰고 있는 아이디예요. 다른 아이디를 입력하세요.",
-"The ID or password is not right.":"아이디 또는 비밀번호가 맞지 않아요.","Use 8 or more characters with at least one letter and one number.":"비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.",
+"The ID or password is not right.":"아이디 또는 비밀번호가 맞지 않아요.","Enter your email.":"이메일을 입력해 주세요.","Tap Get code and enter the 6-digit code from your email.":"코드 받기를 누르고 이메일로 받은 6자리 코드를 입력해 주세요.","This email is already used by 3 accounts.":"이 이메일로는 이미 계정 3개가 가입돼 있어요.","Use 8 or more characters with at least one letter and one number.":"비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.",
 "Your university email":"학교 이메일","We send your review result here":"심사 결과를 이 주소로 보내드려요","We send a 6-digit code to your school address to confirm it is you":"학교 메일로 6자리 인증번호를 보내 본인인지 확인해요","Host transcript or certificate · PDF, JPG or PNG up to 3 MB · destroyed after the review":"파견교 성적표 또는 수료증 · PDF, JPG, PNG 3MB 이하 · 심사 후 폐기","Next":"다음",
 });
 Object.assign(KO,{
@@ -2608,8 +2612,11 @@ const SCREENS={
     const pw=`<div class="field"><label for="auPw">Password</label><input class="input" id="auPw" type="password" autocomplete="${su?'new-password':'current-password'}" maxlength="72">${tip('8 or more characters with at least one letter and one number.')}</div>`;
     const body=su?id+pw+`
         <div class="field"><label for="auName">Name</label><input class="input" id="auName" autocomplete="name" maxlength="40" value="${esc(A.name||'')}"></div>
-        <div class="field"><label for="auEmail" data-notr>${KX('Email (optional)','이메일 (선택)')}</label><input class="input" id="auEmail" type="email" autocomplete="email" autocapitalize="none" maxlength="254" value="${esc(A.email||'')}"><small class="ftip" data-notr>${KX('Used only to find your ID or password. We send a code to confirm it.','아이디·비밀번호를 잊었을 때만 써요. 가입 후 인증 코드를 보내 드려요.')}</small></div>
+        <div class="field" data-notr><label for="auEmail">${KX('Email','이메일')}</label><div class="inrow"><input class="input" id="auEmail" type="email" autocomplete="email" autocapitalize="none" maxlength="254" value="${esc(A.email||'')}"><button class="btn sm ghost" data-act="authEmailCode" type="button">${A.codeSent?KX('Resend','다시 받기'):KX('Get code','코드 받기')}</button></div>
+          ${A.codeSent?`<input class="input" id="auCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="${KX('6-digit code from your email','이메일로 받은 6자리 코드')}" style="margin-top:8px" value="${esc(A.code||'')}">`:''}
+          <small class="ftip">${A.codeSent?KX(`We sent a code to ${esc(A.email)}. Check spam too.`,`${esc(A.email)}(으)로 코드를 보냈어요. 스팸함도 확인하세요.`):KX('Needed to find your ID or password later.','아이디·비밀번호를 잊었을 때 찾는 데 써요.')}</small></div>
         <div class="field"><label for="auInvite" data-notr>${KX('Invite code (optional)','초대 코드 (선택)')}</label><input class="input" id="auInvite" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" value="${esc(A.invite||INVITE_IN||'')}"></div>
+        <label class="agree" data-notr><input type="checkbox" id="auMkt" ${A.mkt?'checked':''}><span>${KX('(Optional) Send me event and benefit news by app notification and email','(선택) 이벤트·혜택 소식을 앱 알림과 이메일로 받을게요')}</span></label>
         <label class="agree"><input type="checkbox" id="auAgree"><span>I am 14 or older and agree to the <a href="/terms" data-doc="terms">Terms of Service</a> and <a href="/privacy" data-doc="privacy">Privacy Policy</a>, including storage on servers outside Korea.</span></label>`
       :id+pw+`<div class="forgot" data-notr><button class="linkbtn" data-act="rcFindIdOpen">${KX('Find my ID','아이디 찾기')}</button><span aria-hidden="true">·</span><button class="linkbtn" data-act="rcResetOpen">${KX('Reset password','비밀번호 찾기')}</button></div>`;
     return `${bar('')}
@@ -2694,6 +2701,7 @@ const SCREENS={
   },
   sessions(){return sessionsScreen()},
   ai(){return aiScreen()},
+  store(){return storeScreen()},
   app(){return ({home:homeTab,community:communityTab,mentor:mentorTab,chat:chatsTab,perks:perksTab,me:meTab}[S.tab]||homeTab)()},
 
   detail(){
@@ -3131,7 +3139,7 @@ function visaHTML(){ const h=host(), mine=h&&VISA_C.find(c=>c.cc===h.cc), C=VISA
     <p class="vnote">${KX('Posts are each writer’s own experience at the time. Rules change, so check the official site before you apply.','후기는 작성자 개인의 경험이고 작성 당시 기준이에요. 규정은 바뀔 수 있으니 신청 전에 공식 사이트에서 확인하세요.')}</p></div>` }
 
 /* ---------------- AI counselor (api/ai.js · Claude Haiku 5.5) ----------------
-   20 free questions a day; a reset token (bought for ₩900 in the store, or earned by inviting a friend) starts the day over.
+   25 free questions a day (shown as a percentage of the limit); a reset token (bought for ₩900 in the store, or earned by inviting a friend) starts the day over.
    Claude asks the app for school data through tools; the app answers them below from the same data it shows. */
 const AI={st:null,msgs:[],busy:false,at:0};
 try{AI.msgs=JSON.parse(localStorage.getItem('gg_ai')||'[]').slice(-40)}catch(e){}
@@ -3182,9 +3190,11 @@ async function aiAsk(q){
     m.a=j.answer||KX('No answer. Please try again.','답변을 받지 못했어요. 다시 시도해 주세요.'); m.sources=j.sources||[];
     if(AI.st) AI.st.used++;
   }catch(e){ m.err=e.code||'error';
-    m.a=e.code==='limit_reached'?KX('You used today’s 20 free questions.','오늘의 무료 질문 20개를 모두 썼어요.'):e.code==='ai_not_configured'||e.code==='ai_unavailable'?KX('The AI counselor is being prepared. Please try again later.','AI 상담사를 준비하고 있어요. 잠시 후 다시 시도해 주세요.'):e.code==='ai_busy'||e.code==='too_many_requests'?KX('Too many questions right now. Try again in a minute.','지금 질문이 많아요. 1분 뒤에 다시 시도해 주세요.'):KX('Could not get an answer. Check your connection and try again.','답변을 받지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
-    if(e.code==='limit_reached') aiLoad(true) }
+    m.a=e.code==='limit_reached'?KX('You have used 100% of today’s free limit. Taking you to the token store.','오늘 무료 한도를 100% 다 썼어요. 토큰 스토어로 안내할게요.'):e.code==='ai_not_configured'||e.code==='ai_unavailable'?KX('The AI counselor is being prepared. Please try again later.','AI 상담사를 준비하고 있어요. 잠시 후 다시 시도해 주세요.'):e.code==='ai_busy'||e.code==='too_many_requests'?KX('Too many questions right now. Try again in a minute.','지금 질문이 많아요. 1분 뒤에 다시 시도해 주세요.'):KX('Could not get an answer. Check your connection and try again.','답변을 받지 못했어요. 연결을 확인하고 다시 시도해 주세요.');
+    if(e.code==='limit_reached'){ if(AI.st) AI.st.used=AI.st.limit; aiLoad(true) } }
   finally{ m.busy=false; AI.busy=false; aiSave(); render(true) }
+  // the limit is now used up (this answer used the last free question, or the server said so): move on to the store
+  if(AI.st&&!aiLeft()&&S.screen==='ai') setTimeout(()=>{ if(S.screen==='ai') openStore() },1400)
 }
 // answers use a little markdown: **bold**, "- " lists and [text](https://…) links
 function aiMd(t){ const inl=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,(x,a,u)=>`<a href="${u}" target="_blank" rel="noopener">${a}</a>`).replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g,(x,p,u)=>`${p}<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/,'').slice(0,40)}</a>`);
@@ -3194,11 +3204,12 @@ function aiMd(t){ const inl=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').re
     if(!l) continue; const hd=l.match(/^#{1,4}\s+(.*)/); out.push(hd?`<b class="aih">${inl(hd[1])}</b>`:`<span class="aip">${inl(l)}</span>`) }
   return out.map(x=>Array.isArray(x)?`<ul>${x.map(i=>`<li>${i}</li>`).join('')}</ul>`:x).join('') }
 const AI_SUGGEST=()=>{const h=host(); return [KX(`What visa do I need for ${h.short}?`,`${h.short} 가려면 어떤 비자가 필요해?`),KX('What should I do first on my checklist?','지금 체크리스트에서 제일 먼저 할 일이 뭐야?'),KX('How do I book a U.S. visa interview?','미국 비자 인터뷰 예약은 어떻게 해?'),KX('Do I need a visa for a Schengen summer school?','유럽 서머스쿨도 비자가 필요해?')]};
-function aiLimitHTML(){ const st=AI.st; if(!st) return '';
-  const left=aiLeft(), tok=st.tokens;
-  return `<div class="ailimit${left?'':' out'}"><span>${left?KX(`${left} of ${st.limit} free questions left today`,`오늘 남은 무료 질문 ${left} / ${st.limit}`):KX('Today’s free questions are used up','오늘의 무료 질문을 모두 썼어요')}${tok?` · ${KX('Reset tokens','리셋 토큰')} <b>${tok}</b>`:''}</span>
-    ${left?'':`<div class="aiacts">${tok?`<button class="btn sm" data-act="aiReset">${KX('Use 1 token · start over','토큰 1개로 다시 20개')}</button>`:''}${NATIVE?`<button class="btn sm${tok?' ghost':''}" data-act="aiBuy">${KX('Buy a reset token','리셋 토큰 구매')}</button>`:''}<button class="btn sm ghost" data-act="aiInvite">${KX('Invite a friend · get 1 free','친구 초대하고 1개 받기')}</button></div>
-      ${NATIVE?'':`<small>${KX('Tokens can be bought in the iPhone and Android app.','토큰 구매는 아이폰·안드로이드 앱에서 할 수 있어요.')}</small>`}`}</div>` }
+const aiPct=()=>AI.st?Math.min(100,Math.round(AI.st.used/AI.st.limit*100)):0;
+// how much of today's free limit is used, as a percentage (no question counts); full → the store
+function aiLimitHTML(){ const st=AI.st; if(!st) return ''; const pct=aiPct(), full=pct>=100;
+  return `<div class="ailimit${full?' out':''}"><div class="alrow"><span>${full?KX('Today’s free limit is used up','오늘 무료 한도를 다 썼어요'):KX(`Today’s free limit · ${pct}% used`,`오늘 무료 한도 ${pct}% 사용`)}</span>${st.tokens?`<span>${KX('Tokens','토큰')} <b>${st.tokens}</b></span>`:''}</div>
+    <div class="almeter${pct>=80?' hi':''}"><i style="width:${pct}%"></i></div>
+    ${full?`<button class="btn sm" data-act="aiStore" style="margin-top:12px">${KX('Go to the token store','토큰 스토어로 가기')}</button>`:''}</div>` }
 function aiScreen(){ aiLoad();
   const empty=!AI.msgs.length;
   const intro=`<div class="chat-info">${ic('spark',18)}<span><b>${KX('AI counselor','AI 상담사')}</b><br><small>${KX('Ask about your host school, programs, checklist and visas. Answers use the app’s verified data and official government sites.','파견교·프로그램·체크리스트·비자에 대해 물어보세요. 앱의 검증된 정보와 정부 공식 사이트를 근거로 답해요.')}</small><br><small>${KX('AI can make mistakes. Always confirm on the official page before you submit anything.','AI는 틀릴 수 있어요. 제출 전에는 꼭 공식 페이지에서 확인하세요.')}</small></span></div>`;
@@ -3210,29 +3221,49 @@ function aiScreen(){ aiLoad();
   return `${bar(KX('AI counselor','AI 상담사'),'back',AI.msgs.length?`<button class="iconbtn" data-act="aiClear" aria-label="${KX('Clear','지우기')}">${ic('trash',20)}</button>`:'')}
     <div class="scroll pad chat" id="chatScroll" data-notr>${intro}<div class="cspacer"></div>${login}${msgs}${sugg}${aiLimitHTML()}</div>
     <div class="cta chatbar" data-notr><input class="input" id="aiInput" placeholder="${KX('Ask about exchange, summer school or visas','교환·서머스쿨·비자 무엇이든 물어보세요')}" maxlength="1000" autocomplete="off" ${AUTH.user&&!AI.busy?'':'disabled'} aria-label="${KX('Question','질문')}"><button class="btn sm" data-act="aiSend" ${AI.busy?'disabled':''} aria-label="${KX('Send','보내기')}">${ic('send',18)}</button></div>` }
-function aiSend(){ const i=$('#aiInput'), q=i&&i.value.trim(); if(!q) return; if(AI.st&&!aiLeft()) { toast(KX('Today’s free questions are used up','오늘의 무료 질문을 모두 썼어요')); return } i.value=''; aiAsk(q) }
+function aiSend(){ const i=$('#aiInput'), q=i&&i.value.trim(); if(!q) return; if(AI.st&&!aiLeft()) return openStore(); i.value=''; aiAsk(q) }
 
 /* reset tokens: spend one, buy one in the store (RevenueCat), or invite a friend */
-async function aiReset(){ try{ AI.st=await api('ai',{action:'reset'}); toast(KX('20 more questions for today','오늘 질문 20개가 다시 채워졌어요')) }catch(e){ toast(e.code==='no_tokens'?KX('You have no reset tokens','리셋 토큰이 없어요'):trText(errMsg(e))) } render(true) }
+async function aiReset(){ try{ AI.st=await api('ai',{action:'reset'}); toast(KX('Today’s free limit is full again','오늘 무료 한도가 다시 채워졌어요')) }catch(e){ toast(e.code==='no_tokens'?KX('You have no reset tokens','리셋 토큰이 없어요'):trText(errMsg(e))) } render(true) }
 let RC_READY=null;
 function rcSetup(){ const P=PLUG('Purchases'), st=AI.st; if(!P||!st||!st.rc) return Promise.reject(new Error('unavailable'));
   const key=(window.Capacitor.getPlatform&&window.Capacitor.getPlatform()==='ios')?st.rc.ios:st.rc.android;
   if(!key) return Promise.reject(new Error('unavailable'));
   return RC_READY||(RC_READY=P.configure({apiKey:key,appUserID:st.rc.user}).catch(e=>{RC_READY=null; throw e})) }
-async function aiBuy(){ const P=PLUG('Purchases'); if(!P) return toast(KX('Buy tokens in the iPhone or Android app','토큰 구매는 앱에서 할 수 있어요'));
+/* token store (screen 'store'): reset tokens are sold only through Apple / Google in-app purchase (RevenueCat) */
+const STORE={products:null,err:'',busy:false};
+function openStore(){ go('store'); aiLoad(true); storeLoad() }
+async function storeLoad(){ const P=PLUG('Purchases'); if(!P){ STORE.products=[]; return }
   if(!AI.st) await new Promise(r=>{aiLoad(true); setTimeout(r,800)});
-  try{ await rcSetup();
-    const {products}=await P.getProducts({productIdentifiers:[AI.st.rc.product],type:'NON_SUBSCRIPTION'});
-    if(!products||!products.length) return toast(KX('The token is not on sale yet','아직 토큰을 판매하지 않아요'));
-    await P.purchaseStoreProduct({product:products[0]});
-  }catch(e){ if(e&&(e.userCancelled||e.code==='1'||/cancel/i.test(e.message||''))) return; return toast(KX('The purchase did not go through','결제가 완료되지 않았어요')) }
-  await aiClaim(true) }
+  try{ await rcSetup(); const {products}=await P.getProducts({productIdentifiers:AI.st.rc.products,type:'NON_SUBSCRIPTION'}); STORE.products=products||[]; STORE.err='' }
+  catch(e){ STORE.products=[]; STORE.err=KX('The store could not be opened. Try again later.','스토어를 열지 못했어요. 잠시 후 다시 시도해 주세요.') }
+  if(S.screen==='store') render(true) }
+const TOKENS_OF={aitoken_1:1};
+async function aiBuy(id){ const P=PLUG('Purchases'); if(!P) return toast(KX('Buy tokens in the iPhone or Android app','토큰 구매는 앱에서 할 수 있어요'));
+  const prod=(STORE.products||[]).find(p=>p.identifier===id); if(!prod||STORE.busy) return;
+  STORE.busy=true; render(true);
+  try{ await P.purchaseStoreProduct({product:prod}) }
+  catch(e){ STORE.busy=false; render(true); if(e&&(e.userCancelled||e.code==='1'||/cancel/i.test(e.message||''))) return; return toast(KX('The purchase did not go through','결제가 완료되지 않았어요')) }
+  STORE.busy=false; await aiClaim(true) }
+function storeScreen(){ const st=AI.st, pct=aiPct(), full=st&&pct>=100, P=PLUG('Purchases');
+  if(st&&STORE.products===null) setTimeout(storeLoad,0);
+  const prods=(STORE.products||[]).map(p=>`<div class="sprod"><span class="sico">${ic('spark',22)}</span><span class="t"><b>${esc(KX(`${TOKENS_OF[p.identifier]||1} reset token`,`리셋 토큰 ${TOKENS_OF[p.identifier]||1}개`))}</b><small>${KX('Refills today’s free limit to 100% once','오늘 무료 한도를 한 번 100%로 다시 채워요')}</small></span>
+    <button class="btn sm" data-act="aiBuy" data-v="${esc(p.identifier)}" ${STORE.busy?'disabled':''}>${esc(p.priceString||'')}</button></div>`).join('');
+  return `${bar(KX('Token store','토큰 스토어'))}<div class="scroll pad" data-notr>
+    <div class="scard"><div class="alrow"><span>${KX('Today’s free limit','오늘 무료 한도')}</span><b>${full?KX('Used up','다 씀'):pct+'%'}</b></div><div class="almeter${pct>=80?' hi':''}"><i style="width:${pct}%"></i></div>
+      <div class="alrow" style="margin-top:14px"><span>${KX('My reset tokens','내 리셋 토큰')}</span><b>${st?st.tokens:'–'}</b></div>
+      ${st&&st.tokens?`<button class="btn" data-act="aiReset" style="margin-top:12px">${KX('Use 1 token · refill today to 100%','토큰 1개 쓰고 오늘 한도 다시 채우기')}</button>`:''}</div>
+    <div class="list-head" style="margin-top:22px"><h3>${KX('Buy tokens','토큰 구매')}</h3></div>
+    ${P?(STORE.products===null?`<p class="loadmsg">${KX('Loading the store…','스토어를 불러오는 중…')}</p>`:prods||`<p class="empty">${esc(STORE.err||KX('No tokens on sale right now.','지금은 판매 중인 토큰이 없어요.'))}</p>`)
+      :`<div class="sprod"><span class="sico">${ic('spark',22)}</span><span class="t"><b>${KX('1 reset token','리셋 토큰 1개')}</b><small>${KX('Buy it in the iPhone or Android app.','아이폰·안드로이드 앱에서 구매할 수 있어요.')}</small></span></div>`}
+    <button class="sprod free" data-act="aiInvite"><span class="sico">${ic('share',22)}</span><span class="t"><b>${KX('Invite a friend · 1 token free','친구 초대하면 토큰 1개 무료')}</b><small>${KX('When a friend joins with your code and sets up a school','내 코드로 가입한 친구가 파견교를 설정하면 받아요')}</small></span>${ic('chev',18)}</button>
+    <p class="vnote" style="margin-top:16px">${KX('The free limit refills every day at midnight (Korea time). Payment and refunds are handled by the App Store or Google Play; unused tokens can be refunded within 7 days.','무료 한도는 매일 자정(한국 시간)에 다시 채워져요. 결제와 환불은 App Store·Google Play가 처리하며, 쓰지 않은 토큰은 구매 후 7일 안에 환불을 요청할 수 있어요.')} <a href="/terms" data-doc="terms">${KX('Terms','이용약관')}</a></p></div>` }
 // the server asks RevenueCat which store purchases are new and adds one token for each, once
 async function aiClaim(loud){ try{ const j=await api('ai',{action:'purchased'}); AI.st=j; if(j.added) toast(KX(`${j.added} token added`,`토큰 ${j.added}개가 들어왔어요`)); else if(loud) toast(KX('We could not find the purchase yet. Try again in a minute.','아직 결제가 확인되지 않았어요. 1분 뒤 다시 시도해 주세요.')) }catch(e){ if(loud) toast(trText(errMsg(e))) } render(true) }
 function aiInviteSheet(err){ const st=AI.st, sheet=$('#sheet'); if(!st){ aiLoad(true); return toast(KX('Loading…','불러오는 중…')) }
   sheet.innerHTML=`<div class="grab"></div><div class="scroll" data-notr>
     <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Invite friends, get tokens','친구 초대하고 토큰 받기')}</h2>
-    <p class="ob-sub" style="margin-top:8px">${KX('When a friend signs up with your code and sets up their school, you get 1 reset token (20 more AI questions).','친구가 내 초대 코드로 가입하고 파견교를 설정하면 리셋 토큰 1개(AI 질문 20개)를 받아요.')}</p>
+    <p class="ob-sub" style="margin-top:8px">${KX('When a friend signs up with your code and sets up their school, you get 1 reset token (refills a day’s AI limit).','친구가 내 초대 코드로 가입하고 파견교를 설정하면 리셋 토큰 1개(하루 AI 한도 다시 채우기)를 받아요.')}</p>
     <div class="invcode"><small>${KX('My invite code','내 초대 코드')}</small><b>${esc(st.code)}</b></div>
     <p class="hint">${KX(`Friends who joined: ${st.invited}`,`지금까지 초대한 친구: ${st.invited}명`)}</p>
     ${st.canEnterInvite?`<div class="field" style="margin-top:16px"><label for="invIn">${KX('Got a code from a friend?','친구에게 받은 코드가 있나요?')}</label><div style="display:flex;gap:8px"><input class="input" id="invIn" maxlength="6" autocapitalize="characters" autocomplete="off" placeholder="ABC234" style="text-transform:uppercase"><button class="btn sm" data-act="aiInviteUse">${KX('Enter','입력')}</button></div><small class="ftip">${KX('Only within 7 days of signing up.','가입 후 7일 안에만 입력할 수 있어요.')}</small></div>`:''}
@@ -3453,9 +3484,11 @@ function meTab(){
       <button data-act="doc" data-v="privacy">${ic('shield',20)}<span class="t">Privacy Policy</span>${ic('chev',18)}</button>
       <button data-act="doc" data-v="terms">${ic('doc',20)}<span class="t">Terms of Service</span>${ic('chev',18)}</button>
       ${AUTH.user?`<button data-act="emSheet">${ic('shield',20)}<span class="t" data-notr>${KX('Email for ID and password help','아이디·비밀번호 찾기용 이메일')}<br><small>${AUTH.user.email?esc(AUTH.user.email):KX('Not added · add one so you can recover your account','미등록 · 등록해 두면 잊어버려도 찾을 수 있어요')}</small></span>${AUTH.user.email?'':'<span class="pill warn" style="margin-left:auto">'+KX('Add','등록')+'</span>'}${ic('chev',18)}</button>`:''}
+      ${AUTH.user?`<button data-act="mktToggle">${ic('bell',20)}<span class="t" data-notr>${KX('Event and benefit news','이벤트·혜택 소식 받기')}<br><small>${AUTH.user.marketing?KX('Agreed','동의함'):KX('Not agreed','동의 안 함')}${AUTH.user.marketingAt?' · '+esc(fmtY(new Date(AUTH.user.marketingAt))):''}</small></span><span class="pill ${AUTH.user.marketing?'ok':'cat'}" style="margin-left:auto">${AUTH.user.marketing?'ON':'OFF'}</span></button>`:''}
       ${AUTH.user?`<button data-act="pwSheet">${ic('shield',20)}<span class="t">Change password</span>${ic('chev',18)}</button>`:''}
       ${NATIVE?`<button data-act="noteToggle">${ic('bell',20)}<span class="t">Notifications<br><small>${NOTE.on()?'On · deadline reminders and review results':'Off'}</small></span>${ic('chev',18)}</button>`:''}
-      ${AUTH.user?(aiLoad(),`<button data-act="aiOpen">${ic('spark',20)}<span class="t" data-notr>${KX('AI counselor','AI 상담사')}<br><small>${AI.st?KX(`${aiLeft()} questions left today · ${AI.st.tokens} reset tokens`,`오늘 남은 질문 ${aiLeft()}개 · 리셋 토큰 ${AI.st.tokens}개`):KX('20 free questions a day','하루 20개 무료')}</small></span>${ic('chev',18)}</button>
+      ${AUTH.user?(aiLoad(),`<button data-act="aiOpen">${ic('spark',20)}<span class="t" data-notr>${KX('AI counselor','AI 상담사')}<br><small>${AI.st?KX(`Today’s limit ${aiPct()}% used · ${AI.st.tokens} tokens`,`오늘 한도 ${aiPct()}% 사용 · 토큰 ${AI.st.tokens}개`):KX('Free every day','매일 무료')}</small></span>${ic('chev',18)}</button>
+      <button data-act="aiStore">${ic('gift',20)}<span class="t" data-notr>${KX('Token store','토큰 스토어')}<br><small>${KX('Reset tokens for the AI counselor','AI 상담 한도를 다시 채우는 토큰')}</small></span>${ic('chev',18)}</button>
       <button data-act="aiInvite">${ic('share',20)}<span class="t" data-notr>${KX('Invite friends, get AI tokens','친구 초대하고 AI 토큰 받기')}<br><small>${AI.st?KX(`My code ${AI.st.code} · ${AI.st.invited} joined`,`내 코드 ${AI.st.code} · ${AI.st.invited}명 가입`):''}</small></span>${ic('chev',18)}</button>`):`<button data-act="shareApp">${ic('share',20)}<span class="t">Invite friends</span>${ic('chev',18)}</button>`}
       ${AUTH.user?`<button data-act="delSheet">${ic('trash',20)}<span class="t">Delete account</span>${ic('chev',18)}</button>`:''}
       ${AUTH.user?`<button data-act="logout">${ic('back',20)}<span class="t">Log out</span></button>`:`<button data-go="splash">${ic('back',20)}<span class="t">Back to start</span></button>`}
@@ -3584,13 +3617,14 @@ const EM={step:1,email:''};
 function openEmailSheet(err){ const u=AUTH.user||{}, two=EM.step===2;
   sheetOpen(`<div class="grab"></div><div class="scroll" data-notr>
   <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Email for finding your ID and password','아이디·비밀번호 찾기용 이메일')}</h2>
+  ${EM.must&&!u.email?`<p class="pnote" style="margin-top:10px">${ic('flag',14)}<span>${KX('An email is now required for every account. Add one so you can recover your ID or password.','이제 모든 계정에 이메일 등록이 필요해요. 등록해 두면 아이디·비밀번호를 잊어도 찾을 수 있어요.')}</span></p>`:''}
   <p class="ob-sub" style="margin-top:8px">${KX('If you forget your ID or password, we send help to this email. It is not shown to anyone.','아이디나 비밀번호를 잊었을 때 이 이메일로 찾을 수 있어요. 다른 사람에게는 보이지 않아요.')}</p>
   ${u.email&&!two?`<p class="pnote" style="margin-top:12px">${ic('check',14)}<span>${KX('Registered','등록됨')}: <b>${esc(u.email)}</b></span></p>`:''}
   ${two?`<p class="hint" style="margin-top:12px">${KX(`We sent a 6-digit code to ${esc(EM.email)}.`,`${esc(EM.email)}(으)로 6자리 코드를 보냈어요.`)}</p>
     <div class="field" style="margin-top:8px"><label for="emCode">${KX('6-digit code','6자리 코드')}</label><input class="input" id="emCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
     <button class="linkbtn" data-act="emBack">${KX('Use a different email','다른 이메일 입력')}</button>`
   :`<div class="field" style="margin-top:14px"><label for="emEmail">${u.email?KX('Change email','이메일 변경'):KX('Email','이메일')}</label><input class="input" id="emEmail" type="email" autocomplete="email" autocapitalize="none" value="${esc(EM.email)}"></div>
-    ${u.email?`<button class="linkbtn" data-act="emRemove">${KX('Remove this email','등록한 이메일 삭제')}</button>`:''}`}
+`}
   ${errLine(err)}</div>
   <div class="cta" data-notr><button class="btn" data-act="${two?'emVerify':'emSend'}">${two?KX('Verify','인증하기'):KX('Send code','코드 받기')}</button></div>`) }
 function openPwSheet(err){const sheet=$('#sheet');
@@ -3780,7 +3814,14 @@ function sendMsg(){
     .catch(e=>{R.msgs=R.msgs.filter(m=>m!==temp); paintRoom(rid); i.value=t; toast(errMsg(e))}) }
 // read every field first: re-rendering for the busy state would otherwise wipe what the student typed
 const formSnap=()=>{const F={}; view.querySelectorAll('input[id],textarea[id],select[id]').forEach(el=>{F[el.id]=el.type==='checkbox'?el.checked:el.type==='file'?null:el.value}); return F};
-async function authRun(fn){const F=formSnap(); S.auth.busy=true; S.auth.err=''; render(true); try{await fn(F)}catch(e){S.auth.err=trText(errMsg(e))+(e.left?` (${e.left})`:'')} S.auth.busy=false; if(S.screen==='login') render(true)}
+async function authRun(fn){const F=formSnap(); S.auth.busy=true; S.auth.err=''; render(true);
+  try{await fn(F)}catch(e){
+    S.auth.err=e.code==='locked'?KX(`Too many wrong passwords. Try again in ${e.minutes||60} min, or reset your password.`,`비밀번호를 5번 틀려서 ${e.minutes||60}분 동안 로그인할 수 없어요. 비밀번호 찾기로 바로 재설정할 수도 있어요.`)
+      :e.code==='reset_required'?KX('This ID is locked after 15 wrong passwords. Reset your password to log in.','비밀번호를 15번 틀려서 계정이 잠겼어요. 비밀번호를 재설정해야 로그인할 수 있어요.')
+      :e.code==='invalid_login'&&e.left?trText(errMsg(e))+' '+KX(`(${e.left} more wrong tries lock it for 1 hour)`,`(${e.left}번 더 틀리면 1시간 잠겨요)`)
+      :trText(errMsg(e))+(e.left?` (${e.left})`:'');
+    if(e.code==='reset_required'){ RC.step=1; RC.id=S.auth.id; setTimeout(()=>openResetSheet(S.auth.err),50) } }
+  S.auth.busy=false; if(S.screen==='login'){ render(true); const p=$('#auPw'), g=$('#auAgree'); if(p&&F.auPw) p.value=F.auPw; if(g) g.checked=!!F.auAgree } }
 async function apRun(fn,where='top'){const F=formSnap(); S.apply.busy=true; S.apply.err=''; S.apply.errAt=where; render(true); try{await fn(F)}catch(e){S.apply.err=trText(errMsg(e))+(e.left?` (${e.left})`:'')} S.apply.busy=false; render(true)}
 // bring back what the student set up last time: home university, host, program, dates and finished tasks
 function restoreUser(u){const p=u.profile||{}; S.joined=new Set(); restoreComm(u.communities&&u.communities.length?u.communities:(()=>{try{return JSON.parse(localStorage.getItem('gg_comm')||'[]')}catch(e){return []}})()); if(p.home) S.profile.univ=p.home; if(p.major) S.profile.major=p.major; if(p.year) S.profile.year=p.year;
@@ -3790,7 +3831,7 @@ function restoreUser(u){const p=u.profile||{}; S.joined=new Set(); restoreComm(u
 let planT; function savePlan(){ scheduleReminders(); if(!AUTH.user) return; clearTimeout(planT); planT=setTimeout(()=>{const h=host();
   api('me',{plan:{host:[h.name,h.cc,h.url],progId:S.progId,dep:S.depOverride,ret:S.retOverride,done:[...S.done]}}).then(j=>{AUTH.user=j.user}).catch(()=>{})},600)}
 const hintIn=v=>{try{v?localStorage.setItem('gg_in','1'):localStorage.removeItem('gg_in')}catch(e){}};
-function signedIn(u){AUTH.user=u; if(NATIVE&&NOTE.on()) setTimeout(pushRegister,500); hintIn(true); S.auth={mode:'login',id:'',name:'',busy:false,err:''}; const had=restoreUser(u); toast('Signed in'); NAV.replaceNext=true; if(had){S.screen='app';S.tab='home';S.detail=null;render()} else go('profile')}
+function signedIn(u){AUTH.user=u; if(!u.email) setTimeout(()=>{EM.step=1; EM.email=''; EM.must=true; openEmailSheet()},900); if(NATIVE&&NOTE.on()) setTimeout(pushRegister,500); hintIn(true); S.auth={mode:'login',id:'',name:'',busy:false,err:''}; const had=restoreUser(u); toast('Signed in'); NAV.replaceNext=true; if(had){S.screen='app';S.tab='home';S.detail=null;render()} else go('profile')}
 // read the mentor form: preset choice or the student's own value
 function mentorForm(F){const g=id=>String(F[id]||'').trim(), pickV=id=>F[id+'Sel']==='__custom'?g(id):String(F[id+'Sel']||'');
   const raw=pickV('mfN'), n=Number(raw);
@@ -3843,7 +3884,7 @@ const NAV={key:'',d:0,pop:false,prev:'',floor:null,sid:Math.random().toString(36
    (start, login, school, program), so a finished setup can't be undone by pressing back. */
 const SETUP=new Set(['boot','splash','lang','login','profile','school','program','building']);
 const atFloor=()=>NAV.floor!==null&&NAV.d<=NAV.floor;
-const PARENT={ai:{screen:'app'},detail:{screen:'app'},chat:{screen:'app',tab:'chat'},mentorApply:{screen:'app',tab:'me'},doc:{screen:'app',tab:'me'},program:{screen:'school'},school:{screen:'profile'},profile:{screen:'login'},login:{screen:'splash'}};
+const PARENT={store:{screen:'ai'},ai:{screen:'app'},detail:{screen:'app'},chat:{screen:'app',tab:'chat'},mentorApply:{screen:'app',tab:'me'},doc:{screen:'app',tab:'me'},program:{screen:'school'},school:{screen:'profile'},profile:{screen:'login'},login:{screen:'splash'}};
 const parentOf=()=>PARENT[S.screen]||(S.screen==='app'&&S.tab!=='home'?{screen:'app',tab:'home'}:null);
 const canBack=()=>!!parentOf()||NAV.d>0&&!atFloor();
 function navSync(){
@@ -3950,7 +3991,8 @@ document.addEventListener('click',e=>{
     case 'aiSuggest': aiAsk(v); break;
     case 'aiClear': if(confirm(KX('Clear this conversation?','대화를 지울까요?'))){AI.msgs=[]; aiSave(); render()} break;
     case 'aiReset': aiReset(); break;
-    case 'aiBuy': aiBuy(); break;
+    case 'aiBuy': aiBuy(v); break;
+    case 'aiStore': openStore(); break;
     case 'aiInvite': aiInviteSheet(); break;
     case 'aiInviteShare': aiInviteShare(); break;
     case 'aiInviteUse': aiInviteUse(); break;
@@ -4081,11 +4123,12 @@ document.addEventListener('click',e=>{
     case 'rcBack': RC.step=1; openResetSheet(); break;
     case 'rcResetCode': {RC.id=String(($('#rsId')||{}).value||'').trim().toLowerCase(); RC.email=String(($('#rsEmail')||{}).value||'').trim(); rcRun(async()=>{await api('auth/recover',{action:'resetCode',username:RC.id,email:RC.email}); RC.step=2; openResetSheet(); setTimeout(()=>{const i=$('#rsCode'); i&&i.focus()},50)},openResetSheet); break}
     case 'rcResetPw': {const code=($('#rsCode')||{}).value||'', pw=($('#rsPw')||{}).value||''; rcRun(async()=>{await api('auth/recover',{action:'resetPw',username:RC.id,code:code.trim(),password:pw}); closeSheet(); S.auth.mode='login'; S.auth.id=RC.id; S.auth.err=''; render(); toast(KX('Password changed. Log in with the new one.','비밀번호를 바꿨어요. 새 비밀번호로 로그인하세요.'))},openResetSheet); break}
-    case 'emSheet': EM.step=1; EM.email=''; openEmailSheet(); break;
+    case 'emSheet': EM.step=1; EM.email=''; EM.must=false; openEmailSheet(); break;
+    case 'mktToggle': {const on=!AUTH.user.marketing; api('me',{marketing:on}).then(j=>{AUTH.user=j.user; render(true); const d=new Date(), ds=`${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()}`;
+      toast(on?KX(`Agreed to event news on ${ds}`,`${ds} 이벤트·혜택 소식 수신에 동의했어요`):KX(`Withdrawn on ${ds}`,`${ds} 수신 동의를 철회했어요`))}).catch(e=>toast(trText(errMsg(e)))); break}
     case 'emBack': EM.step=1; openEmailSheet(); break;
     case 'emSend': {EM.email=String(($('#emEmail')||{}).value||'').trim(); api('auth/recover',{action:'emailCode',email:EM.email}).then(()=>{EM.step=2; openEmailSheet(); setTimeout(()=>{const i=$('#emCode'); i&&i.focus()},50)}).catch(e=>openEmailSheet(trText(errMsg(e)))); break}
     case 'emVerify': {const c=String(($('#emCode')||{}).value||'').trim(); api('auth/recover',{action:'emailVerify',code:c}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast(KX('Email added','이메일을 등록했어요'))}).catch(e=>openEmailSheet(trText(errMsg(e))+(e.left?` (${e.left})`:''))); break}
-    case 'emRemove': if(confirm(KX('Remove this email? You will not be able to recover your ID or password by email.','이메일을 삭제할까요? 삭제하면 이메일로 아이디·비밀번호를 찾을 수 없어요.'))) api('auth/recover',{action:'emailRemove'}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast(KX('Email removed','이메일을 삭제했어요'))}).catch(e=>openEmailSheet(trText(errMsg(e)))); break;
     case 'delSheet': openDelSheet(); break;
     case 'avaSheet': openAvaSheet(); break;
     case 'avaRemove': api('avatar',{remove:true}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast('Profile photo removed')}).catch(e=>openAvaSheet(trText(errMsg(e)))); break;
@@ -4104,9 +4147,14 @@ document.addEventListener('click',e=>{
       toast('Saved'); S.screen='app'; S.tab='me'; render(); break}
     case 'authMode': S.auth={...S.auth,mode:v,busy:false,err:''}; render(); break;
     case 'authLogin': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); const j=await api('auth/login',{username:S.auth.id,password:F.auPw||''}); signedIn(j.user)}); break;
-    case 'authSignup': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); S.auth.name=String(F.auName||''); S.auth.invite=String(F.auInvite||'').trim().toUpperCase(); const em=String(F.auEmail||'').trim(); S.auth.email=em; if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw {code:'bad_email'};
-      const j=await api('auth/signup',{username:S.auth.id,password:F.auPw||'',name:S.auth.name,agree:!!F.auAgree,invite:S.auth.invite}); signedIn(j.user);
-      if(em){ EM.email=em; api('auth/recover',{action:'emailCode',email:em}).then(()=>{EM.step=2; setTimeout(()=>openEmailSheet(),400)}).catch(()=>{EM.step=1; setTimeout(()=>openEmailSheet(KX('We could not send the code. Try again here.','코드를 보내지 못했어요. 여기서 다시 시도해 주세요.')),400)}) }}); break;
+    case 'authSignup': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); S.auth.name=String(F.auName||''); S.auth.invite=String(F.auInvite||'').trim().toUpperCase(); S.auth.email=String(F.auEmail||'').trim(); S.auth.code=String(F.auCode||'').trim(); S.auth.mkt=!!F.auMkt;
+      if(!S.auth.email) throw {code:'email_required'}; if(!S.auth.codeSent||!S.auth.code) throw {code:'email_code_needed'};
+      const j=await api('auth/signup',{username:S.auth.id,password:F.auPw||'',name:S.auth.name,agree:!!F.auAgree,invite:S.auth.invite,email:S.auth.email,emailCode:S.auth.code,marketing:S.auth.mkt}); signedIn(j.user)}); break;
+    case 'authEmailCode': {const F=formSnap(); S.auth.id=String(F.auId||'').trim(); S.auth.name=String(F.auName||''); S.auth.email=String(F.auEmail||'').trim(); S.auth.mkt=!!F.auMkt; S.auth.err='';
+      // redrawing the form must not lose what was typed (password, agreement, invite code)
+      const keep=()=>{const pw=F.auPw||'', ag=!!F.auAgree, inv=F.auInvite||''; render(true); const p=$('#auPw'), g=$('#auAgree'), v=$('#auInvite'); if(p) p.value=pw; if(g) g.checked=ag; if(v&&inv) v.value=inv};
+      api('auth/recover',{action:'signupCode',email:S.auth.email}).then(()=>{S.auth.codeSent=true; keep(); toast(KX('Code sent','코드를 보냈어요')); setTimeout(()=>{const i=$('#auCode'); i&&i.focus()},50)})
+        .catch(e=>{S.auth.err=trText(errMsg(e)); keep()}); break}
     case 'logout': (NOTE.token?api('me',{push:{remove:NOTE.token}}).catch(()=>{}):Promise.resolve()).then(()=>{NOTE.token=''; return api('auth/logout',{})}).catch(()=>{}).then(()=>{TOKEN.set(''); AUTH.user=null; hintIn(false); S.auth={mode:'login',id:'',name:'',busy:false,err:''}; render(); toast('Logged out')}); break;
     case 'apSend': apRun(async F=>{const em=F.apEmail; if(em!==undefined) S.apply.email=String(em).trim(); await api('mentor/uni-code',{uniEmail:S.apply.email}); S.apply.sent=true; toast('We sent a code to your university email')}); break;
     case 'apVerify': apRun(async F=>{const j=await api('mentor/uni-verify',{code:String(F.apCode||'').trim()}); AUTH.user=j.user; S.apply.sent=false; toast('University email verified')}); break;

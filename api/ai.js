@@ -7,7 +7,7 @@
 // GET  /api/ai                                   → { used, limit, tokens, code, invited, rc }  (my credits)
 // POST /api/ai {action:'ask', question, history, plan}   → { answer, sources } or { turn, calls } (tools to run)
 // POST /api/ai {action:'tool', turn, results:[{id, content}]} → same as ask, after the app ran the tools
-// POST /api/ai {action:'reset'}                  → spends one reset token: today's 20 questions start over
+// POST /api/ai {action:'reset'}                  → spends one reset token: today's 25 questions start over
 // POST /api/ai {action:'purchased'}              → checks the stores (through RevenueCat) and adds bought tokens
 // POST /api/ai {action:'invite', code}           → enters a friend's invite code (new accounts, first 7 days)
 // POST /api/ai {action:'reportAnswer', question, answer} → flags a wrong or harmful answer for the operations team
@@ -16,8 +16,10 @@ import crypto from 'node:crypto';
 import { guard, body, send, currentUser, cleanText, redis, allow, uid, hmac, getJSON, setJSON, saveUser, sendPush } from './_lib.js';
 
 const MODEL = 'claude-haiku-5-5';
-export const FREE_PER_DAY = 20;
-const MAX_ROUNDS = 6, TOKEN_PRODUCT = 'aitoken_1', INVITE_CAP = 50;
+export const FREE_PER_DAY = 25;
+const MAX_ROUNDS = 6, INVITE_CAP = 50;
+// store products (consumable, same ID on both stores) → reset tokens each one gives; a product not created in the store simply does not show
+const PRODUCTS = { aitoken_1: 1 };
 const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const usedKey = u => `aiq:${u}:${kstDay()}`;
 export const inviteCode = id => { const h = hmac('invite|' + id); let c = ''; for (let i = 0; c.length < 6; i += 2) c += 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[parseInt(h.slice(i, i + 2), 16) % 32]; return c; };
@@ -116,7 +118,7 @@ async function status(user) {
   const [used, tokens, invited] = await Promise.all([redis('GET', usedKey(me)), redis('GET', 'aitok:' + me), redis('GET', 'aiinvn:' + me)]);
   return { used: Number(used) || 0, limit: FREE_PER_DAY, tokens: Number(tokens) || 0, code, invited: Number(invited) || 0, ai: aiConfigured(),
     canEnterInvite: !user.invitedBy && Date.now() - Date.parse(user.created || 0) < 7 * 86400e3,
-    rc: { user: rcUser(me), ios: process.env.RC_IOS_KEY || '', android: process.env.RC_ANDROID_KEY || '', product: TOKEN_PRODUCT } };
+    rc: { user: rcUser(me), ios: process.env.RC_IOS_KEY || '', android: process.env.RC_ANDROID_KEY || '', products: Object.keys(PRODUCTS) } };
 }
 // called when an invited student finishes setting up their plan: their inviter gets one reset token
 export async function rewardInviter(user) {
@@ -186,11 +188,11 @@ export default async function handler(req, res) {
     if (!r.ok) return send(res, 502, { error: 'purchase_check_failed' });
     const j = await r.json().catch(() => ({}));
     let added = 0;
-    for (const t of j?.subscriber?.non_subscriptions?.[TOKEN_PRODUCT] || []) {
+    for (const [product, n] of Object.entries(PRODUCTS)) for (const t of j?.subscriber?.non_subscriptions?.[product] || []) {
       const tx = String(t.store_transaction_id || t.id || '');
       if (!tx || !(await redis('SET', 'aibuy:' + tx, me, 'NX'))) continue;
-      await redis('INCR', 'aitok:' + me); added++;
-      await redis('LPUSH', 'admin:purchases', JSON.stringify({ at: new Date().toISOString(), u: me, tx, store: t.store || '', sandbox: !!t.is_sandbox }));
+      await redis('INCRBY', 'aitok:' + me, n); added += n;
+      await redis('LPUSH', 'admin:purchases', JSON.stringify({ at: new Date().toISOString(), u: me, tx, product, store: t.store || '', sandbox: !!t.is_sandbox }));
     }
     return send(res, 200, { ...(await status(user)), added });
   }

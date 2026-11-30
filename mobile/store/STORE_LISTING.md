@@ -27,8 +27,8 @@
 | 종류 | iOS: 소모성(Consumable) · Play: 인앱 상품(일회성, 소모성) |
 | 가격 | ₩900에 가장 가까운 가격대 (스토어 가격표에 900이 없으면 1,000 또는 1,100) |
 | 표시 이름 | AI 질문 리셋 토큰 / AI Question Reset Token |
-| 설명 | AI 상담사의 오늘 질문 수를 다시 20개로 채워요. / Refills today's AI counselor questions to 20. |
-| 심사용 스크린샷 (iOS) | AI 상담 화면에서 20개를 다 쓴 뒤 나오는 "리셋 토큰 구매" 카드 |
+| 설명 | AI 상담사의 오늘 무료 한도를 다시 100%로 채워요. / Refills today's AI counselor limit to 100%. |
+| 심사용 스크린샷 (iOS) | 나 → 토큰 스토어 화면 (상품과 가격이 보이는 화면) |
 
 ---
 
@@ -118,7 +118,7 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 |---|---|---|---|
 | 개인 정보 → 이름 | 예 | 필수 (가입) | 계정 관리, 앱 기능 |
 | 개인 정보 → 사용자 ID (아이디) | 예 | 필수 | 계정 관리 |
-| 개인 정보 → 이메일 주소 (아이디·비밀번호 찾기용 이메일, 멘토의 학교 이메일) | 예 | 선택 | 계정 관리 (아이디·비밀번호 찾기), 앱 기능 (멘토 인증) |
+| 개인 정보 → 이메일 주소 (가입 이메일, 멘토의 학교 이메일) | 예 | 필수 (가입) | 계정 관리 (아이디·비밀번호 찾기), 앱 기능 (멘토 인증), 마케팅 (수신 동의한 경우만) |
 | 개인 정보 → 기타 정보 (본교, 학과, 학년, 파견교·일정) | 예 | 선택 | 앱 기능 (맞춤 체크리스트) |
 | 앱 활동 → 기타 사용자 생성 콘텐츠 (게시글, 후기, 신고 내용) | 예 | 선택 | 앱 기능 |
 | 메시지 → 기타 인앱 메시지 (커뮤니티 그룹 채팅, 멘토 1:1 채팅) | 예 | 선택 | 앱 기능 |
@@ -150,7 +150,7 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | Apple 항목 | 비고 |
 |---|---|
 | Contact Info → Name | 가입 이름 |
-| Contact Info → Email Address | 아이디·비밀번호 찾기용 이메일, 멘토 신청자의 학교 이메일 (모두 선택) |
+| Contact Info → Email Address | 가입 이메일(필수, 계정 복구), 멘토 신청자의 학교 이메일. 목적: App Functionality, 수신 동의한 경우 Developer’s Advertising or Marketing |
 | Identifiers → User ID | 아이디 |
 | Identifiers → Device ID | 푸시 알림 토큰 (알림을 켠 경우) |
 | User Content → Other User Content | 게시글, 후기, 신고 내용, 수료 증빙 파일(심사 후 폐기) |
@@ -186,8 +186,8 @@ How to review:
   The app says in every chat and in Terms §4: "교환가자는 연결만 제공하며, 개별 멘토링 및 금전 거래의 책임은 당사자에게 있습니다." (Gyohwan-gaja only connects people; each mentoring session and any money involved are the two people's own responsibility.)
   The verified mentor shown in the list (이준민) is our own demo mentor, so the reviewer can open the profile, chat 1:1 and send a request.
 - AI counselor (Home → "AI 상담사에게 물어보기", also pinned at the top of Chats): answers questions about the student's host school, checklist and visas using Anthropic's Claude. The app sends Claude the same verified school data it shows, and Claude may search only official government and university sites. Every answer has a report button (답변 신고 → our moderation dashboard) and the screen says AI can be wrong and to confirm on the official page.
-  20 questions a day are free. The only in-app purchase is a consumable "AI Question Reset Token" (aitoken_1) that refills today's 20 questions; it is sold through Apple In-App Purchase only (no other payment method or external link). A token can also be earned by inviting a friend (Me → 친구 초대하고 AI 토큰 받기).
-  To see the purchase button: ask 20 questions in the AI screen, or tell us and we will set the demo account to 20 used questions before review.
+  25 questions a day are free; the app shows how much of today's limit is used as a percentage. The only in-app purchase is a consumable "AI Question Reset Token" (aitoken_1) that refills today's limit; it is sold through Apple In-App Purchase only (no other payment method or external link). A token can also be earned by inviting a friend (Me → 친구 초대하고 AI 토큰 받기).
+  To see the purchase: Me (나) → 토큰 스토어 (Token store). When the day's limit is used up, the AI screen also moves to the store by itself.
 - Chats tab: a group chat per joined school community and 1:1 chats with mentors, stored on our server. In any chat, tap a person's photo → 신고하기 (Report: sent to our moderation dashboard with their recent messages) or 차단하기 (Block: hides their messages). The operator can remove accounts from the dashboard.
 - Me tab → 회원 탈퇴 (Delete account): permanently deletes the account after a password check.
 - Me tab → 알림 (Notifications): deadline reminders scheduled on the device, and push for mentor review results.

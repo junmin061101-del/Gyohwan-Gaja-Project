@@ -81,6 +81,7 @@ td small{display:block;color:var(--ink-3);font-size:12px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media (max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.app{grid-template-columns:1fr}.app dl{grid-template-columns:84px 1fr}header h1{font-size:19px}}
 .bcast{display:grid;gap:8px;max-width:560px}.bcast .btn{justify-self:start}
+.adck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--ink-2);line-height:1.5}
 .urow{display:flex;align-items:center;gap:10px}.urow .av{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--surface,#F2F4F6);font-weight:700;font-size:13px}
 </style>
 </head>
@@ -92,7 +93,7 @@ td small{display:block;color:var(--ink-3);font-size:12px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const A={view:'loading',tab:'queue',data:null,email:'',sent:false,busy:false,err:'',q:'',f:'all',reason:{}};
-const ERR={admin_not_configured:'관리자 이메일(ADMIN_EMAIL 또는 REVIEW_EMAIL)이 설정되지 않았어요.',not_configured:'서버 환경변수가 아직 설정되지 않았어요.',code_wrong:'코드가 맞지 않아요.',code_expired:'코드가 만료됐어요. 다시 받아 주세요.',too_many_attempts:'잘못된 코드를 너무 많이 입력했어요. 다시 받아 주세요.',too_many_requests:'요청이 너무 많아요. 잠시 후 다시 시도하세요.',not_pending:'이미 처리된 신청이에요.',not_approved:'승인된 멘토가 아니에요.',confirm_mismatch:'입력한 아이디가 달라서 취소했어요.',user_not_found:'회원을 찾을 수 없어요.',wait_a_minute:'30초 뒤에 다시 요청하세요.',bad_email:'이메일 주소를 확인하세요.',mail_failed:'메일 발송에 실패했어요. Resend의 보내는 주소(MAIL_FROM) 도메인 인증을 확인하세요. 원인은 Vercel → Logs에 남아 있어요.',network:'서버에 연결할 수 없어요.'};
+const ERR={admin_not_configured:'관리자 이메일(ADMIN_EMAIL 또는 REVIEW_EMAIL)이 설정되지 않았어요.',not_configured:'서버 환경변수가 아직 설정되지 않았어요.',code_wrong:'코드가 맞지 않아요.',code_expired:'코드가 만료됐어요. 다시 받아 주세요.',too_many_attempts:'잘못된 코드를 너무 많이 입력했어요. 다시 받아 주세요.',too_many_requests:'요청이 너무 많아요. 잠시 후 다시 시도하세요.',not_pending:'이미 처리된 신청이에요.',not_approved:'승인된 멘토가 아니에요.',confirm_mismatch:'입력한 아이디가 달라서 취소했어요.',user_not_found:'회원을 찾을 수 없어요.',wait_a_minute:'30초 뒤에 다시 요청하세요.',bad_email:'이메일 주소를 확인하세요.',mail_failed:'메일 발송에 실패했어요. Resend의 보내는 주소(MAIL_FROM) 도메인 인증을 확인하세요. 원인은 Vercel → Logs에 남아 있어요.',network:'서버에 연결할 수 없어요.',ad_night:'광고성 알림은 밤 9시부터 아침 8시까지 보낼 수 없어요.'};
 async function api(path,data){
   const o=data===undefined?{credentials:'same-origin'}:{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)};
   let r; try{r=await fetch('/api/admin/'+path,o)}catch(e){throw {code:'network'}}
@@ -147,6 +148,7 @@ function overviewHTML(){const s=A.data.stats, U=A.data.users;
   <h2>공지 알림 보내기 <span>${s.pushOn?`앱에서 알림을 켠 회원 ${s.pushUsers||0}명`:'Firebase 서비스 계정(FIREBASE_SERVICE_ACCOUNT)을 Vercel에 넣으면 사용할 수 있어요'}</span></h2>
   <div class="bcast"><input class="input" id="bcTitle" maxlength="60" placeholder="제목 (예: 2027 봄학기 비자 안내)" ${s.pushOn?'':'disabled'}>
     <textarea class="input" id="bcText" maxlength="200" rows="3" placeholder="내용 (200자 이내)" ${s.pushOn?'':'disabled'}></textarea>
+    <label class="adck"><input type="checkbox" id="bcAd" ${s.pushOn?'':'disabled'}> 광고성 알림 (이벤트·혜택·제휴 홍보) · 수신 동의한 회원에게만, 제목에 (광고)가 붙고 밤 9시~아침 8시에는 못 보내요</label>
     <button class="btn sm" data-act="broadcast" ${s.pushOn?'':'disabled'}>앱 알림 보내기</button></div>`}
 
 function queueHTML(){const U=A.data.users;
@@ -243,8 +245,9 @@ document.addEventListener('click',e=>{
     return act(async()=>{await api('action',{type:'delete_avatar',key:em}); await load(); toast('프로필 사진을 삭제했어요')})}
   if(t==='broadcast'){const title=document.getElementById('bcTitle').value.trim(), text=document.getElementById('bcText').value.trim();
     if(!title||!text) return toast('제목과 내용을 모두 입력하세요');
-    if(!confirm(`앱 알림을 켠 회원 모두에게 보낼까요?\n\n${title}\n${text}`)) return;
-    return act(async()=>{const j=await api('action',{type:'broadcast',title,text}); await load(); toast(`${j.users}명에게 보냈어요 (기기 ${j.sent}대)`)})}
+    const ad=document.getElementById('bcAd').checked;
+    if(!confirm(`${ad?'광고 수신에 동의하고 앱 알림을 켠 회원':'앱 알림을 켠 회원 모두'}에게 보낼까요?\n\n${ad&&!title.startsWith('(광고)')?'(광고) ':''}${title}\n${text}`)) return;
+    return act(async()=>{const j=await api('action',{type:'broadcast',title,text,ad}); await load(); toast(`${j.users}명에게 보냈어요 (기기 ${j.sent}대)`)})}
   if(t==='delreview'){ if(!confirm('이 후기를 삭제할까요? 되돌릴 수 없어요.')) return;
     return act(async()=>{await api('action',{type:'delete_review',mentor:b.dataset.m,key:em}); await load(); toast('후기를 삭제했어요')})}
 });

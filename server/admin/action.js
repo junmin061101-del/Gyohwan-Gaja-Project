@@ -48,12 +48,20 @@ export default async function handler(req, res) {
   }
   // announcement push to everyone who turned notifications on in the app
   if (type === 'broadcast') {
-    const title = cleanText(b.title, 60), text = cleanText(b.text, 200);
+    const ad = b.ad === true, text = cleanText(b.text, 200);
+    let title = cleanText(b.title, 60);
     if (!title || !text) return send(res, 400, { error: 'bad_request' });
+    // advertising (events, benefits): only to people who agreed, never 21:00–08:00 KST, and the title starts with (광고)
+    const kstHour = (new Date().getUTCHours() + 9) % 24;
+    if (ad && (kstHour >= 21 || kstHour < 8)) return send(res, 409, { error: 'ad_night' });
+    if (ad && !title.startsWith('(광고)')) title = ('(광고) ' + title).slice(0, 66);
     if (!pushConfigured()) return send(res, 503, { error: 'push_not_configured' });
     let users = 0, sent = 0;
-    for (const k of (await scanKeys('push:*')).slice(0, 2000)) { const n = await sendPush(k.slice(5), title, text, { go: 'home' }).catch(() => 0); users++; sent += n; }
-    await adminLog(type, `${sent}대 발송`, title);
+    for (const k of (await scanKeys('push:*')).slice(0, 2000)) {
+      if (ad) { const u = await getJSON('user:' + k.slice(5)); if (!u?.consent?.marketing?.on) continue; }
+      const n = await sendPush(k.slice(5), title, text, { go: 'home' }).catch(() => 0); users++; sent += n;
+    }
+    await adminLog(type, `${sent}대 발송${ad ? ' · 광고성' : ''}`, title);
     return send(res, 200, { ok: true, users, sent });
   }
   const user = email ? await getJSON('user:' + email) : null;
@@ -67,6 +75,7 @@ export default async function handler(req, res) {
   } else if (type === 'reset_password') {
     const temp = 'gg' + crypto.randomInt(10 ** 7, 10 ** 8);
     user.pw = hashPassword(temp);
+    delete user.pwFails; delete user.pwLocked; await redis('DEL', 'pwlock:' + email);
     await saveUser(user);
     await adminLog(type, email);
     return send(res, 200, { ok: true, temp });

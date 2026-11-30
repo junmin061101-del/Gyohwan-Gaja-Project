@@ -31,6 +31,8 @@ export default async function handler(req, res) {
   if (!(await allow(`me:${uid(user)}`, 600, 3600))) return send(res, 429, { error: 'too_many_requests' });
   const b = body(req), p = b.profile;
   if (b.name !== undefined) user.name = cleanText(b.name, 40) || user.name;
+  // event and benefit news (optional consent); the date is shown back to the student as the law asks
+  if (typeof b.marketing === 'boolean') user.consent = { ...(user.consent || {}), marketing: { on: b.marketing, at: new Date().toISOString() } };
   if (p) user.profile = { home: cleanText(p.home, 80), major: cleanText(p.major, 60), year: cleanText(p.year, 20) };
   if (b.plan !== undefined) user.plan = cleanPlan(b.plan);
   if (b.plan !== undefined && user.plan) await rewardInviter(user);  // an invited student who set up a plan has really joined: the inviter gets a token
@@ -48,7 +50,7 @@ export default async function handler(req, res) {
   const tok = v => typeof v === 'string' && /^[\w:.-]{20,4096}$/.test(v) ? v : '';
   if (b.push && tok(b.push.add) && ['android', 'ios'].includes(b.push.platform)) await savePushToken(uid(user), b.push.add, b.push.platform);
   if (b.push && tok(b.push.remove)) await removePushToken(uid(user), b.push.remove);
-  if (b.push && !b.name && !p && b.plan === undefined && !b.communities) return send(res, 200, { ok: true });
+  if (b.push && !b.name && !p && b.plan === undefined && !b.communities && typeof b.marketing !== 'boolean') return send(res, 200, { ok: true });
   await saveUser(user);
   send(res, 200, { user: publicUser(user) });
 }

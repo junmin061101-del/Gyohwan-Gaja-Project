@@ -17,8 +17,10 @@ function cmd([c, ...x]) {
   if (C === 'GET') return alive(x[0]) ? db.get(x[0]) : null;
   if (C === 'SET') { const [k, v, ...o] = x; const O = o.map(String); if (O.includes('NX') && alive(k)) return null; db.set(k, String(v)); const i = O.indexOf('EX'); if (i >= 0) exp.set(k, Date.now() + Number(O[i + 1]) * 1000); else if (!O.includes('KEEPTTL')) exp.delete(k); return 'OK'; }
   if (C === 'DEL') { let n = 0; for (const k of x) { if (alive(k)) n++; db.delete(k); exp.delete(k); } return n; }
+  if (C === 'INCRBY') { const v = (alive(x[0]) ? Number(db.get(x[0])) : 0) + Number(x[1]); db.set(x[0], String(v)); return v; }
   if (C === 'INCR') { const v = (alive(x[0]) ? Number(db.get(x[0])) : 0) + 1; db.set(x[0], String(v)); return v; }
   if (C === 'DECR') { const v = (alive(x[0]) ? Number(db.get(x[0])) : 0) - 1; db.set(x[0], String(v)); return v; }
+  if (C === 'TTL') { if (!alive(x[0])) return -2; return exp.has(x[0]) ? Math.ceil((exp.get(x[0]) - Date.now()) / 1000) : -1; }
   if (C === 'EXPIRE') { if (!alive(x[0])) return 0; exp.set(x[0], Date.now() + Number(x[1]) * 1000); return 1; }
   if (C === 'MGET') return x.map(k => (alive(k) ? db.get(k) : null));
   if (C === 'HSET') { const h = J(x[0]) || {}; const n = x[1] in h ? 0 : 1; h[x[1]] = String(x[2]); db.set(x[0], JSON.stringify(h)); return n; }
