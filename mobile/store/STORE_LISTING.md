@@ -118,7 +118,7 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 |---|---|---|---|
 | 개인 정보 → 이름 | 예 | 필수 (가입) | 계정 관리, 앱 기능 |
 | 개인 정보 → 사용자 ID (아이디) | 예 | 필수 | 계정 관리 |
-| 개인 정보 → 이메일 주소 (학교 이메일) | 예 | 선택 (멘토 신청자만) | 앱 기능 (멘토 인증) |
+| 개인 정보 → 이메일 주소 (아이디·비밀번호 찾기용 이메일, 멘토의 학교 이메일) | 예 | 선택 | 계정 관리 (아이디·비밀번호 찾기), 앱 기능 (멘토 인증) |
 | 개인 정보 → 기타 정보 (본교, 학과, 학년, 파견교·일정) | 예 | 선택 | 앱 기능 (맞춤 체크리스트) |
 | 앱 활동 → 기타 사용자 생성 콘텐츠 (게시글, 후기, 신고 내용) | 예 | 선택 | 앱 기능 |
 | 메시지 → 기타 인앱 메시지 (커뮤니티 그룹 채팅, 멘토 1:1 채팅) | 예 | 선택 | 앱 기능 |
@@ -150,7 +150,7 @@ exchange,study abroad,summer school,visa,F-1,J-1,TOEFL,IELTS,JLPT,HSK,checklist,
 | Apple 항목 | 비고 |
 |---|---|
 | Contact Info → Name | 가입 이름 |
-| Contact Info → Email Address | 멘토 신청자의 학교 이메일 (선택) |
+| Contact Info → Email Address | 아이디·비밀번호 찾기용 이메일, 멘토 신청자의 학교 이메일 (모두 선택) |
 | Identifiers → User ID | 아이디 |
 | Identifiers → Device ID | 푸시 알림 토큰 (알림을 켠 경우) |
 | User Content → Other User Content | 게시글, 후기, 신고 내용, 수료 증빙 파일(심사 후 폐기) |

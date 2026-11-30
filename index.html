@@ -512,6 +512,7 @@ p{margin:0}
 .vhead{margin:14px 0 2px;font-size:14px;color:var(--ink-2)}.vhead b{color:var(--ink);font-size:16px}.vhead span{font-size:12px;color:var(--ink-3)}
 .vmiss{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface);font-size:13px;color:var(--ink-2)}
 .vnote{margin:12px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
+.forgot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;color:var(--ink-3)}.forgot .linkbtn{width:auto;padding:6px 2px;font-size:14px;color:var(--ink-2)}
 .chat-info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--primary-soft);font-size:13px;color:var(--ink-2);line-height:1.5;margin-bottom:6px}
 .chat-info b{color:var(--ink)}.chat-info .ic{color:var(--primary-ink);flex:none;margin-top:1px}
 .msg{max-width:80%;display:flex;flex-direction:column;gap:3px}
@@ -2607,9 +2608,10 @@ const SCREENS={
     const pw=`<div class="field"><label for="auPw">Password</label><input class="input" id="auPw" type="password" autocomplete="${su?'new-password':'current-password'}" maxlength="72">${tip('8 or more characters with at least one letter and one number.')}</div>`;
     const body=su?id+pw+`
         <div class="field"><label for="auName">Name</label><input class="input" id="auName" autocomplete="name" maxlength="40" value="${esc(A.name||'')}"></div>
+        <div class="field"><label for="auEmail" data-notr>${KX('Email (optional)','이메일 (선택)')}</label><input class="input" id="auEmail" type="email" autocomplete="email" autocapitalize="none" maxlength="254" value="${esc(A.email||'')}"><small class="ftip" data-notr>${KX('Used only to find your ID or password. We send a code to confirm it.','아이디·비밀번호를 잊었을 때만 써요. 가입 후 인증 코드를 보내 드려요.')}</small></div>
         <div class="field"><label for="auInvite" data-notr>${KX('Invite code (optional)','초대 코드 (선택)')}</label><input class="input" id="auInvite" maxlength="6" autocapitalize="characters" autocomplete="off" spellcheck="false" style="text-transform:uppercase" value="${esc(A.invite||INVITE_IN||'')}"></div>
         <label class="agree"><input type="checkbox" id="auAgree"><span>I am 14 or older and agree to the <a href="/terms" data-doc="terms">Terms of Service</a> and <a href="/privacy" data-doc="privacy">Privacy Policy</a>, including storage on servers outside Korea.</span></label>`
-      :id+pw+`<p class="hint">Forgot your password? Ask the team at gyohwan.info@gmail.com and we will reset it.</p>`;
+      :id+pw+`<div class="forgot" data-notr><button class="linkbtn" data-act="rcFindIdOpen">${KX('Find my ID','아이디 찾기')}</button><span aria-hidden="true">·</span><button class="linkbtn" data-act="rcResetOpen">${KX('Reset password','비밀번호 찾기')}</button></div>`;
     return `${bar('')}
     <div class="scroll pad">
       <h2 class="ob-title">${su?'Create your account':'Welcome back'}</h2>
@@ -3450,6 +3452,7 @@ function meTab(){
       <button data-act="openLang">${ic('globe',20)}<span class="t">Language<br><small>${LANG==='ko'?'한국어':'English'}</small></span>${ic('chev',18)}</button>
       <button data-act="doc" data-v="privacy">${ic('shield',20)}<span class="t">Privacy Policy</span>${ic('chev',18)}</button>
       <button data-act="doc" data-v="terms">${ic('doc',20)}<span class="t">Terms of Service</span>${ic('chev',18)}</button>
+      ${AUTH.user?`<button data-act="emSheet">${ic('shield',20)}<span class="t" data-notr>${KX('Email for ID and password help','아이디·비밀번호 찾기용 이메일')}<br><small>${AUTH.user.email?esc(AUTH.user.email):KX('Not added · add one so you can recover your account','미등록 · 등록해 두면 잊어버려도 찾을 수 있어요')}</small></span>${AUTH.user.email?'':'<span class="pill warn" style="margin-left:auto">'+KX('Add','등록')+'</span>'}${ic('chev',18)}</button>`:''}
       ${AUTH.user?`<button data-act="pwSheet">${ic('shield',20)}<span class="t">Change password</span>${ic('chev',18)}</button>`:''}
       ${NATIVE?`<button data-act="noteToggle">${ic('bell',20)}<span class="t">Notifications<br><small>${NOTE.on()?'On · deadline reminders and review results':'Off'}</small></span>${ic('chev',18)}</button>`:''}
       ${AUTH.user?(aiLoad(),`<button data-act="aiOpen">${ic('spark',20)}<span class="t" data-notr>${KX('AI counselor','AI 상담사')}<br><small>${AI.st?KX(`${aiLeft()} questions left today · ${AI.st.tokens} reset tokens`,`오늘 남은 질문 ${aiLeft()}개 · 리셋 토큰 ${AI.st.tokens}개`):KX('20 free questions a day','하루 20개 무료')}</small></span>${ic('chev',18)}</button>
@@ -3549,6 +3552,47 @@ async function shareApp(){const url='https://gyohwan-gaja.vercel.app', title=LAN
   try{ const P=PLUG('Share'); if(P) return await P.share({title,text,url,dialogTitle:title});
     if(navigator.share) return await navigator.share({title,text,url});
     await navigator.clipboard.writeText(url); toast(LANG==='ko'?'링크를 복사했어요':'Link copied') }catch(e){} }
+/* ---------------- forgotten ID / password (server/auth/recover.js): works through an email the student verified ---------------- */
+const RC={step:1,id:'',email:'',err:'',busy:false};
+const sheetOpen=html=>{const sh=$('#sheet'); sh.innerHTML=html; sh.classList.add('on'); $('#scrim').classList.add('on')};
+const errLine=e=>e?`<p class="aerr" role="alert">${esc(e)}</p>`:'';
+const noEmailNote=()=>`<p class="hint">${KX('If you never added an email, write to gyohwan.info@gmail.com with your name and we will help.','이메일을 등록하지 않았다면 gyohwan.info@gmail.com으로 가입 이름과 함께 알려 주세요.')}</p>`;
+function openFindIdSheet(err,sent){ sheetOpen(`<div class="grab"></div><div class="scroll" data-notr>
+  <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Find my ID','아이디 찾기')}</h2>
+  <p class="ob-sub" style="margin-top:8px">${KX('Enter the email you added to your account. We email you every ID linked to it.','계정에 등록한 이메일을 입력하세요. 그 이메일에 연결된 아이디를 메일로 보내 드려요.')}</p>
+  <div class="field" style="margin-top:14px"><label for="fiEmail">${KX('Email','이메일')}</label><input class="input" id="fiEmail" type="email" autocomplete="email" autocapitalize="none" value="${esc(RC.email)}"></div>
+  ${sent?`<p class="pnote">${ic('check',14)}<span>${KX('If an account uses this email, the ID is on its way. Check your inbox and spam folder.','이 이메일로 등록된 계정이 있으면 아이디를 보냈어요. 받은편지함과 스팸함을 확인하세요.')}</span></p>`:''}
+  ${errLine(err)}${noEmailNote()}</div>
+  <div class="cta" data-notr><button class="btn" data-act="rcFindId">${KX(sent?'Send again':'Email my ID',sent?'다시 보내기':'아이디 받기')}</button></div>`) }
+function openResetSheet(err){ const two=RC.step===2;
+  sheetOpen(`<div class="grab"></div><div class="scroll" data-notr>
+  <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Reset password','비밀번호 찾기')}</h2>
+  ${two?`<p class="ob-sub" style="margin-top:8px">${KX(`If ${esc(RC.email)} belongs to ${esc(RC.id)}, a 6-digit code is on its way. It works for 10 minutes.`,`${esc(RC.email)}이(가) ${esc(RC.id)} 계정의 이메일이라면 6자리 코드를 보냈어요. 코드는 10분 동안 쓸 수 있어요.`)}</p>
+    <div class="field" style="margin-top:14px"><label for="rsCode">${KX('6-digit code','6자리 코드')}</label><input class="input" id="rsCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <div class="field"><label for="rsPw">${KX('New password','새 비밀번호')}</label><input class="input" id="rsPw" type="password" autocomplete="new-password" maxlength="72"><small class="ftip">${KX('8 or more characters with at least one letter and one number.','8자 이상, 영문과 숫자를 하나 이상 넣어 주세요.')}</small></div>
+    ${errLine(err)}<button class="linkbtn" data-act="rcBack">${KX('Use a different ID or email','아이디·이메일 다시 입력')}</button>`
+  :`<p class="ob-sub" style="margin-top:8px">${KX('Enter your ID and the email you added to your account. We send a code to set a new password.','아이디와 계정에 등록한 이메일을 입력하세요. 새 비밀번호를 정할 수 있는 코드를 보내 드려요.')}</p>
+    <div class="field" style="margin-top:14px"><label for="rsId">${KX('ID','아이디')}</label><input class="input" id="rsId" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" value="${esc(RC.id)}"></div>
+    <div class="field"><label for="rsEmail">${KX('Email','이메일')}</label><input class="input" id="rsEmail" type="email" autocomplete="email" autocapitalize="none" value="${esc(RC.email)}"><small class="ftip">${KX('Mentors can also use their verified university email.','멘토는 인증한 학교 이메일도 쓸 수 있어요.')}</small></div>
+    ${errLine(err)}${noEmailNote()}`}</div>
+  <div class="cta" data-notr><button class="btn" data-act="${two?'rcResetPw':'rcResetCode'}">${two?KX('Set new password','새 비밀번호 저장'):KX('Send code','코드 받기')}</button></div>`) }
+// one request at a time: the sheet's button is disabled while it runs, and the sheet is redrawn with the result
+async function rcRun(fn,again){ if(RC.busy) return; RC.busy=true; const btn=$('#sheet .cta .btn'); if(btn) btn.disabled=true;
+  try{ await fn() }catch(e){ RC.busy=false; again(trText(errMsg(e))+(e.left?` (${e.left})`:'')) } RC.busy=false }
+// the account's recovery email, from Me (or right after sign-up)
+const EM={step:1,email:''};
+function openEmailSheet(err){ const u=AUTH.user||{}, two=EM.step===2;
+  sheetOpen(`<div class="grab"></div><div class="scroll" data-notr>
+  <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Email for finding your ID and password','아이디·비밀번호 찾기용 이메일')}</h2>
+  <p class="ob-sub" style="margin-top:8px">${KX('If you forget your ID or password, we send help to this email. It is not shown to anyone.','아이디나 비밀번호를 잊었을 때 이 이메일로 찾을 수 있어요. 다른 사람에게는 보이지 않아요.')}</p>
+  ${u.email&&!two?`<p class="pnote" style="margin-top:12px">${ic('check',14)}<span>${KX('Registered','등록됨')}: <b>${esc(u.email)}</b></span></p>`:''}
+  ${two?`<p class="hint" style="margin-top:12px">${KX(`We sent a 6-digit code to ${esc(EM.email)}.`,`${esc(EM.email)}(으)로 6자리 코드를 보냈어요.`)}</p>
+    <div class="field" style="margin-top:8px"><label for="emCode">${KX('6-digit code','6자리 코드')}</label><input class="input" id="emCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></div>
+    <button class="linkbtn" data-act="emBack">${KX('Use a different email','다른 이메일 입력')}</button>`
+  :`<div class="field" style="margin-top:14px"><label for="emEmail">${u.email?KX('Change email','이메일 변경'):KX('Email','이메일')}</label><input class="input" id="emEmail" type="email" autocomplete="email" autocapitalize="none" value="${esc(EM.email)}"></div>
+    ${u.email?`<button class="linkbtn" data-act="emRemove">${KX('Remove this email','등록한 이메일 삭제')}</button>`:''}`}
+  ${errLine(err)}</div>
+  <div class="cta" data-notr><button class="btn" data-act="${two?'emVerify':'emSend'}">${two?KX('Verify','인증하기'):KX('Send code','코드 받기')}</button></div>`) }
 function openPwSheet(err){const sheet=$('#sheet');
   sheet.innerHTML=`<div class="grab"></div><div class="scroll">
     <h2 class="ob-title" style="font-size:22px;margin-top:6px">Change password</h2>
@@ -4031,6 +4075,17 @@ document.addEventListener('click',e=>{
     case 'bcat': S.bcat=S.bcat===v?'All':v; render(true); break;
     case 'changeProg': S.pick=host(); S.region=regGroup(host().region); go('school'); break;
     case 'pwSheet': openPwSheet(); break;
+    case 'rcFindIdOpen': RC.email=''; openFindIdSheet(); break;
+    case 'rcFindId': {const e=($('#fiEmail')||{}).value||''; RC.email=e.trim(); rcRun(async()=>{await api('auth/recover',{action:'findId',email:RC.email}); openFindIdSheet('',true)},openFindIdSheet); break}
+    case 'rcResetOpen': RC.step=1; RC.id=String(($('#auId')||{}).value||RC.id||'').trim(); openResetSheet(); break;
+    case 'rcBack': RC.step=1; openResetSheet(); break;
+    case 'rcResetCode': {RC.id=String(($('#rsId')||{}).value||'').trim().toLowerCase(); RC.email=String(($('#rsEmail')||{}).value||'').trim(); rcRun(async()=>{await api('auth/recover',{action:'resetCode',username:RC.id,email:RC.email}); RC.step=2; openResetSheet(); setTimeout(()=>{const i=$('#rsCode'); i&&i.focus()},50)},openResetSheet); break}
+    case 'rcResetPw': {const code=($('#rsCode')||{}).value||'', pw=($('#rsPw')||{}).value||''; rcRun(async()=>{await api('auth/recover',{action:'resetPw',username:RC.id,code:code.trim(),password:pw}); closeSheet(); S.auth.mode='login'; S.auth.id=RC.id; S.auth.err=''; render(); toast(KX('Password changed. Log in with the new one.','비밀번호를 바꿨어요. 새 비밀번호로 로그인하세요.'))},openResetSheet); break}
+    case 'emSheet': EM.step=1; EM.email=''; openEmailSheet(); break;
+    case 'emBack': EM.step=1; openEmailSheet(); break;
+    case 'emSend': {EM.email=String(($('#emEmail')||{}).value||'').trim(); api('auth/recover',{action:'emailCode',email:EM.email}).then(()=>{EM.step=2; openEmailSheet(); setTimeout(()=>{const i=$('#emCode'); i&&i.focus()},50)}).catch(e=>openEmailSheet(trText(errMsg(e)))); break}
+    case 'emVerify': {const c=String(($('#emCode')||{}).value||'').trim(); api('auth/recover',{action:'emailVerify',code:c}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast(KX('Email added','이메일을 등록했어요'))}).catch(e=>openEmailSheet(trText(errMsg(e))+(e.left?` (${e.left})`:''))); break}
+    case 'emRemove': if(confirm(KX('Remove this email? You will not be able to recover your ID or password by email.','이메일을 삭제할까요? 삭제하면 이메일로 아이디·비밀번호를 찾을 수 없어요.'))) api('auth/recover',{action:'emailRemove'}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast(KX('Email removed','이메일을 삭제했어요'))}).catch(e=>openEmailSheet(trText(errMsg(e)))); break;
     case 'delSheet': openDelSheet(); break;
     case 'avaSheet': openAvaSheet(); break;
     case 'avaRemove': api('avatar',{remove:true}).then(j=>{AUTH.user=j.user; closeSheet(); render(true); toast('Profile photo removed')}).catch(e=>openAvaSheet(trText(errMsg(e)))); break;
@@ -4049,7 +4104,9 @@ document.addEventListener('click',e=>{
       toast('Saved'); S.screen='app'; S.tab='me'; render(); break}
     case 'authMode': S.auth={...S.auth,mode:v,busy:false,err:''}; render(); break;
     case 'authLogin': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); const j=await api('auth/login',{username:S.auth.id,password:F.auPw||''}); signedIn(j.user)}); break;
-    case 'authSignup': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); S.auth.name=String(F.auName||''); S.auth.invite=String(F.auInvite||'').trim().toUpperCase(); const j=await api('auth/signup',{username:S.auth.id,password:F.auPw||'',name:S.auth.name,agree:!!F.auAgree,invite:S.auth.invite}); signedIn(j.user)}); break;
+    case 'authSignup': authRun(async F=>{S.auth.id=String(F.auId||'').trim(); S.auth.name=String(F.auName||''); S.auth.invite=String(F.auInvite||'').trim().toUpperCase(); const em=String(F.auEmail||'').trim(); S.auth.email=em; if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) throw {code:'bad_email'};
+      const j=await api('auth/signup',{username:S.auth.id,password:F.auPw||'',name:S.auth.name,agree:!!F.auAgree,invite:S.auth.invite}); signedIn(j.user);
+      if(em){ EM.email=em; api('auth/recover',{action:'emailCode',email:em}).then(()=>{EM.step=2; setTimeout(()=>openEmailSheet(),400)}).catch(()=>{EM.step=1; setTimeout(()=>openEmailSheet(KX('We could not send the code. Try again here.','코드를 보내지 못했어요. 여기서 다시 시도해 주세요.')),400)}) }}); break;
     case 'logout': (NOTE.token?api('me',{push:{remove:NOTE.token}}).catch(()=>{}):Promise.resolve()).then(()=>{NOTE.token=''; return api('auth/logout',{})}).catch(()=>{}).then(()=>{TOKEN.set(''); AUTH.user=null; hintIn(false); S.auth={mode:'login',id:'',name:'',busy:false,err:''}; render(); toast('Logged out')}); break;
     case 'apSend': apRun(async F=>{const em=F.apEmail; if(em!==undefined) S.apply.email=String(em).trim(); await api('mentor/uni-code',{uniEmail:S.apply.email}); S.apply.sent=true; toast('We sent a code to your university email')}); break;
     case 'apVerify': apRun(async F=>{const j=await api('mentor/uni-verify',{code:String(F.apCode||'').trim()}); AUTH.user=j.user; S.apply.sent=false; toast('University email verified')}); break;
@@ -4087,7 +4144,8 @@ document.addEventListener('change',e=>{
   if(e.target.id==='apFile'&&e.target.files[0]){S.apply.fileObj=e.target.files[0]; S.apply.file=e.target.files[0].name; render(true)}
   if(e.target.dataset&&e.target.dataset.custom){const inp=$('#'+e.target.dataset.custom); if(inp){inp.classList.toggle('hide',e.target.value!=='__custom'); if(e.target.value==='__custom') inp.focus()}}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet(); if(e.key==='Enter'&&S.screen==='login'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){const b=document.querySelector('.cta .btn'); if(b&&!b.disabled) b.click()} if(e.key==='Enter'&&e.target.id==='qInput') document.querySelector('[data-act="ask"]').click(); if(e.key==='Enter'&&!e.isComposing&&e.target.id==='chatInput'){e.preventDefault(); sendMsg()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='aiInput'){e.preventDefault(); aiSend()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='cMsg'){e.preventDefault(); document.querySelector('[data-act="csend"]').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet(); if(e.key==='Enter'&&!e.isComposing&&e.target.tagName==='INPUT'&&e.target.closest('#sheet')&&/^(fi|rs|em)/.test(e.target.id)){e.preventDefault(); const b=$('#sheet .cta .btn'); if(b&&!b.disabled) b.click(); return}
+  if(e.key==='Enter'&&S.screen==='login'&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){const b=document.querySelector('.cta .btn'); if(b&&!b.disabled) b.click()} if(e.key==='Enter'&&e.target.id==='qInput') document.querySelector('[data-act="ask"]').click(); if(e.key==='Enter'&&!e.isComposing&&e.target.id==='chatInput'){e.preventDefault(); sendMsg()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='aiInput'){e.preventDefault(); aiSend()} if(e.key==='Enter'&&!e.isComposing&&e.target.id==='cMsg'){e.preventDefault(); document.querySelector('[data-act="csend"]').click()}});
 
 render();
 loadData();

@@ -2,6 +2,7 @@
 // Removes the account, their reviews, any mentor proof file and their public mentor ID, then signs them out.
 import { deletePostsOf } from '../../api/posts.js';
 import { deleteFilesOf } from '../../api/upload.js';
+import { unlinkEmail } from './recover.js';
 import { guard, body, send, currentUser, checkPassword, redis, scanKeys, deleteProof, endSession, allow, uid, adminLog } from '../../api/_lib.js';
 
 export default async function handler(req, res) {
@@ -15,6 +16,7 @@ export default async function handler(req, res) {
   if (user.mentor?.profile?.key) await redis('DEL', 'mkey:' + user.mentor.profile.key);
   for (const k of await scanKeys('reviews:*')) await redis('HDEL', k, id);
   await deleteProof(id);
+  await unlinkEmail(user.email, id);
   await redis('DEL', 'user:' + id);
   await redis('DEL', 'push:' + id);
   await redis('DEL', 'aitok:' + id, 'aiinvn:' + id);  // AI reset tokens and invite count (bought tokens are not refundable here; stores handle refunds)
