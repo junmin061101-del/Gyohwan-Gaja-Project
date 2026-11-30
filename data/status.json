@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-29T02:01:14.811Z",
+ "checkedAt": "2026-11-30T02:36:56.790Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -107,6 +107,12 @@
    "s": "ok",
    "code": 200,
    "since": "2026-11-19"
+  },
+  "https://blog.naver.com/": {
+   "s": "ok",
+   "code": 200,
+   "final": "https://section.blog.naver.com/BlogHome.naver",
+   "since": "2026-11-30"
   },
   "https://cahss.ed.ac.uk/international-and-study-abroad/visiting-student-office/your-studies-in-edinburgh/enrol-on-courses/eligibility-enrolment": {
    "s": "ok",
@@ -293,6 +299,11 @@
    "code": 200,
    "since": "2026-11-25"
   },
+  "https://esta.cbp.dhs.gov/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://ethz.ch/content/dam/ethz/main/education/non-degree/mobilitaet/application/ww-in.pdf": {
    "s": "ok",
    "code": 200,
@@ -364,9 +375,9 @@
    "since": "2026-11-24"
   },
   "https://global.sjtu.edu.cn/en/study-sjtu/prospective/non-degree-programs/281": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-11-29"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
   },
   "https://global.temple.edu/isss": {
    "s": "ok",
@@ -465,6 +476,11 @@
    "final": "https://gyohwan-gaja.vercel.app/",
    "since": "2026-11-26"
   },
+  "https://gyohwan-gaja.vercel.app/?invite=": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://hdh.ucsd.edu/": {
    "s": "ok",
    "code": 200,
@@ -479,6 +495,12 @@
    "s": "ok",
    "code": 200,
    "since": "2026-11-26"
+  },
+  "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en": {
+   "s": "ok",
+   "code": 200,
+   "final": "https://home-affairs.ec.europa.eu/policies/schengen/schengen-area_en",
+   "since": "2026-11-30"
   },
   "https://housing.berkeley.edu/": {
    "s": "ok",
@@ -731,9 +753,9 @@
    "since": "2026-11-19"
   },
   "https://io.szu.edu.cn/media/upload/20260304/Introduction%20of%20SZU%20and%20the%20Exchange%20program_1.pdf": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-11-29"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
   },
   "https://is.tsinghua.edu.cn/": {
    "s": "ok",
@@ -1044,7 +1066,7 @@
   },
   "https://oima.pccu.edu.tw/wp-content/uploads/CCU-Factsheet-2025-2026-3.pdf": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
    "since": "2026-11-25"
   },
   "https://ois.usc.edu/": {
@@ -1749,6 +1771,11 @@
    "code": 200,
    "since": "2026-11-25"
   },
+  "https://www.boca.gov.tw/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://www.boca.gov.tw/mp-2.html": {
    "s": "ok",
    "code": 200,
@@ -1885,6 +1912,12 @@
    "code": 200,
    "since": "2026-11-19"
   },
+  "https://www.coree.campusfrance.org/ko": {
+   "s": "ok",
+   "code": 200,
+   "final": "https://www.coree.campusfrance.org/",
+   "since": "2026-11-30"
+  },
   "https://www.cps.gwu.edu/international-student-admissions": {
    "s": "ok",
    "code": 200,
@@ -1941,6 +1974,11 @@
    "final": "https://www.exteriores.gob.es/en/Paginas/index.aspx",
    "since": "2026-11-24"
   },
+  "https://www.fmjfee.com/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://www.fmjfee.com/i901fee/index.html": {
    "s": "ok",
    "code": 200,
@@ -1987,10 +2025,21 @@
    "code": 200,
    "since": "2026-11-19"
   },
+  "https://www.gov.uk/eta": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://www.gov.uk/evisa": {
    "s": "ok",
    "code": 200,
    "since": "2026-11-19"
+  },
+  "https://www.gov.uk/get-access-evisa": {
+   "s": "ok",
+   "code": 200,
+   "final": "https://www.gov.uk/evisa/set-up-ukvi-account",
+   "since": "2026-11-30"
   },
   "https://www.gov.uk/guidance/apply-for-an-electronic-travel-authorisation-eta": {
    "s": "ok",
@@ -2029,9 +2078,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-28"
+   "s": "down",
+   "code": 500,
+   "since": "2026-11-30"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2137,6 +2186,12 @@
    "code": 200,
    "since": "2026-11-19"
   },
+  "https://www.immigration.govt.nz/new-zealand-visas": {
+   "s": "ok",
+   "code": 200,
+   "final": "https://www.immigration.govt.nz/visas/",
+   "since": "2026-11-30"
+  },
   "https://www.imperial.ac.uk/media/study---restricted-images/apply/visiting-students/Guidance-for-prospective-exchange-students-applying-for-admission-in-2026-27.pdf": {
    "s": "ok",
    "code": 200,
@@ -2180,9 +2235,9 @@
    "since": "2026-11-19"
   },
   "https://www.istudy.sdu.edu.cn/PDF/jiaohuanshengjianzhangAY20252026.pdf": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-11-29"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
   },
   "https://www.jiu.ac.jp/files/user/cie/news/pdf/Exchange%20Students%202022-23_JIU%20Fact%20Sheet.pdf": {
    "s": "ok",
@@ -2857,6 +2912,16 @@
    "code": 200,
    "since": "2026-11-24"
   },
+  "https://www.studyaustralia.gov.au/ko/plan-your-move/your-guide-to-visas/student-visa-subclass-500": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
+  "https://www.studyinjapan.go.jp/ko/planning/immigration-procedures/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-11-30"
+  },
   "https://www.stw-ma.de/en/housing/": {
    "s": "ok",
    "code": 200,
@@ -3435,6 +3500,11 @@
    "s": "ok",
    "code": 200,
    "since": "2026-11-25"
+  },
+  "https://…": {
+   "s": "down",
+   "code": "ERR_INVALID_URL",
+   "since": "2026-11-30"
   }
  },
  "english": {
