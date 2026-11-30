@@ -504,7 +504,7 @@ p{margin:0}
 .aimedia{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 16px 0;background:var(--bg)}.aimedia small{flex-basis:100%;font-size:11px;color:var(--ink-3)}
 .aimt{position:relative;width:54px;height:54px;border-radius:10px;overflow:hidden;background:var(--track);display:grid;place-items:center;font-size:10px;color:var(--ink-3)}.aimt img{width:100%;height:100%;object-fit:cover}.aimt.vid b{position:absolute;left:4px;bottom:3px;font-size:10px;color:#fff;text-shadow:0 1px 2px #000}
 .aimx{position:absolute;top:2px;right:2px;width:18px;height:18px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:13px;line-height:18px;padding:0}
-.aimq{display:flex;gap:3px;justify-content:flex-end;flex-wrap:wrap;max-width:240px}.aimq img{width:56px;height:56px;border-radius:10px;object-fit:cover}.aimq b{align-self:center;font-size:12px;color:var(--ink-2)}
+.aimq{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap;max-width:250px}.aimq img{width:96px;height:96px;border-radius:12px;object-fit:cover;border:1px solid var(--line);background:#fff}.aimq.many img{width:58px;height:58px}.aimq b{align-self:center;font-size:12px;color:var(--ink-2)}
 .chatbar .mic{flex:none;color:var(--ink-2)}.chatbar .mic.on{color:#fff;background:#EF4444;border-radius:50%;animation:micp 1.2s infinite}@keyframes micp{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,.45)}50%{box-shadow:0 0 0 8px rgba(239,68,68,0)}}
 .sprod .sico.tk{background:none}.sprice{flex:none;font-weight:800;color:var(--ink)}.tkrow{display:inline-flex;align-items:center;gap:6px}.mtk{display:grid;place-items:center;width:20px}.tkbtn{display:inline-flex;align-items:center;gap:6px}
 .alrow{display:flex;justify-content:space-between;align-items:center;gap:10px}.almeter{height:6px;margin-top:8px;border-radius:3px;background:var(--track);overflow:hidden}.almeter i{display:block;height:100%;background:var(--primary);border-radius:3px}.almeter.hi i{background:#F59E0B}
@@ -3288,7 +3288,7 @@ function aiScreen(){ aiLoad();
   const empty=!AI.msgs.length;
   const intro=`<div class="chat-info">${ic('spark',18)}<span><b>${KX('AI counselor','AI 상담사')}</b><br><small>${KX('Ask about your host school, programs, checklist and visas. Answers use the app’s verified data and official government sites.','파견교·프로그램·체크리스트·비자에 대해 물어보세요. 앱의 검증된 정보와 정부 공식 사이트를 근거로 답해요.')}</small><br><small>${KX('AI can make mistakes. Always confirm on the official page before you submit anything.','AI는 틀릴 수 있어요. 제출 전에는 꼭 공식 페이지에서 확인하세요.')}</small></span></div>`;
   const ava=`<span class="ava ai">${ic('spark',16)}</span>`;
-  const mediaChip=md=>md?(md.thumbs&&md.thumbs.length?`<span class="aimq">${md.thumbs.slice(0,4).map(u=>`<img src="${u}" alt="">`).join('')}${md.thumbs.length>4?`<b>+${md.thumbs.length-4}</b>`:''}</span>`:`<p class="aimchip">${md.video?KX('Video','동영상')+` ${Math.floor(md.video/60)}:${String(md.video%60).padStart(2,'0')}`:KX(`${md.photos} photos`,`사진 ${md.photos}장`)}</p>`):'';
+  const mediaChip=md=>md?(md.thumbs&&md.thumbs.length?`<span class="aimq${md.thumbs.length>2?' many':''}">${md.thumbs.slice(0,4).map(u=>`<img src="${u}" alt="">`).join('')}${md.thumbs.length>4?`<b>+${md.thumbs.length-4}</b>`:''}</span>`:`<p class="aimchip">${md.video?KX('Video','동영상')+` ${Math.floor(md.video/60)}:${String(md.video%60).padStart(2,'0')}`:KX(`${md.photos} photos`,`사진 ${md.photos}장`)}</p>`):'';
   const msgs=AI.msgs.map((m,i)=>`<div class="msg me first"><div class="mrow"><div class="mb">${mediaChip(m.media)}${m.q?`<p>${esc(m.q)}</p>`:''}</div></div></div>
     <div class="msg them first"><span class="mav">${ava}</span><span class="mname">${KX('AI counselor','AI 상담사')}</span><div class="mrow"><div class="mb">${m.busy?`<p class="aitype"><i></i><i></i><i></i></p>`:`<div class="aians${m.err?' err':''}">${aiMd(m.a)}${(m.sources||[]).length?`<div class="aisrc">${m.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${ic('ext',12)}${esc(String(s.title||s.url).slice(0,50))}</a>`).join('')}</div>`:''}${m.err?'':`<button class="aiflag" data-act="aiFlag" data-v="${i}">${ic('flag',12)}${KX('Wrong answer?','답변 신고')}</button>`}</div>`}</div></div></div>`).join('');
   const sugg=empty?`<div class="aisugg">${AI_SUGGEST().map(s=>`<button class="chip sm" data-act="aiSuggest" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:'';
@@ -3310,7 +3310,7 @@ function rcSetup(){ const P=PLUG('Purchases'), st=AI.st; if(!P||!st||!st.rc) ret
 /* token store (screen 'store'): reset tokens are sold only through Apple / Google in-app purchase (RevenueCat) */
 const STORE={products:null,err:'',busy:false};
 const TOKEN_PRICE='₩900';  // shown on the web; the app shows the store's own price for the student's country
-const tokenBadge=(px=40)=>`<svg class="tokenb" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD54A"/><stop offset="1" stop-color="#F59E0B"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#tkg)"/><circle cx="32" cy="32" r="23.5" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5"/><path d="M40.6 26.4a10 10 0 1 0 1.3 9.2" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round"/><path d="M42.4 19.6v7.4H35" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const tokenBadge=(px=40)=>`<svg class="tokenb" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(-45 32 32)"><rect x="6" y="20" width="52" height="24" rx="12" fill="#fff" stroke="#2F6FED" stroke-width="3"/><path d="M18 20h14v24H18a12 12 0 0 1 0-24Z" fill="#2F6FED"/><path d="M32 20v24" stroke="#2F6FED" stroke-width="3"/><rect x="13" y="25" width="10" height="4" rx="2" fill="#fff" opacity=".55"/></g></svg>`;
 function openStore(){ go('store'); aiLoad(true); storeLoad() }
 async function storeLoad(){ const P=PLUG('Purchases'); if(!P){ STORE.products=[]; return }
   if(!AI.st) await new Promise(r=>{aiLoad(true); setTimeout(r,800)});
@@ -3562,9 +3562,8 @@ function meTab(){
       <button data-act="openLang">${ic('globe',20)}<span class="t">Language<br><small>${LANG==='ko'?'한국어':'English'}</small></span>${ic('chev',18)}</button>
       <button data-act="doc" data-v="privacy">${ic('shield',20)}<span class="t">Privacy Policy</span>${ic('chev',18)}</button>
       <button data-act="doc" data-v="terms">${ic('doc',20)}<span class="t">Terms of Service</span>${ic('chev',18)}</button>
-      ${AUTH.user?`<button data-act="emSheet">${ic('shield',20)}<span class="t" data-notr>${KX('Email for ID and password help','아이디·비밀번호 찾기용 이메일')}<br><small>${AUTH.user.email?esc(AUTH.user.email):KX('Not added · add one so you can recover your account','미등록 · 등록해 두면 잊어버려도 찾을 수 있어요')}</small></span>${AUTH.user.email?'':'<span class="pill warn" style="margin-left:auto">'+KX('Add','등록')+'</span>'}${ic('chev',18)}</button>`:''}
+      ${AUTH.user?`<button data-act="secSheet">${ic('shield',20)}<span class="t" data-notr>${KX('Email and password','이메일·비밀번호')}<br><small>${AUTH.user.email?esc(maskEmail(AUTH.user.email))+' · '+KX('change password here','비밀번호 변경은 여기서'):KX('Add an email · needed to change or recover your password','이메일 등록 필요 · 비밀번호 변경·찾기에 써요')}</small></span>${AUTH.user.email?'':'<span class="pill warn" style="margin-left:auto">'+KX('Add','등록')+'</span>'}${ic('chev',18)}</button>`:''}
       ${AUTH.user?`<button data-act="mktToggle">${ic('bell',20)}<span class="t" data-notr>${KX('Event and benefit news','이벤트·혜택 소식 받기')}<br><small>${AUTH.user.marketing?KX('Agreed','동의함'):KX('Not agreed','동의 안 함')}${AUTH.user.marketingAt?' · '+esc(fmtY(new Date(AUTH.user.marketingAt))):''}</small></span><span class="pill ${AUTH.user.marketing?'ok':'cat'}" style="margin-left:auto">${AUTH.user.marketing?'ON':'OFF'}</span></button>`:''}
-      ${AUTH.user?`<button data-act="pwSheet">${ic('shield',20)}<span class="t">Change password</span>${ic('chev',18)}</button>`:''}
       ${NATIVE?`<button data-act="noteToggle">${ic('bell',20)}<span class="t">Notifications<br><small>${NOTE.on()?'On · deadline reminders and review results':'Off'}</small></span>${ic('chev',18)}</button>`:''}
       ${AUTH.user?(aiLoad(),`<button data-act="aiOpen">${ic('spark',20)}<span class="t" data-notr>${KX('AI counselor','AI 상담사')}<br><small>${AI.st?KX(`Today’s limit ${aiPct()}% used · ${AI.st.tokens} tokens`,`오늘 한도 ${aiPct()}% 사용 · 토큰 ${AI.st.tokens}개`):KX('Free every day','매일 무료')}</small></span>${ic('chev',18)}</button>
       <button data-act="aiStore"><span class="mtk">${tokenBadge(22)}</span><span class="t" data-notr>${KX('Token store','토큰 스토어')}<br><small>${KX(`Reset token ${TOKEN_PRICE} · refills the AI limit`,`리셋 토큰 1개 900원 · AI 한도 다시 채우기`)}</small></span>${ic('chev',18)}</button>
@@ -3709,6 +3708,16 @@ function openEmailSheet(err){ const u=AUTH.user||{}, two=EM.step===2;
 // changing the password: a code goes to the account's email first (server/auth/password.js)
 const PW={sent:false};
 const maskEmail=e=>{const [u,d]=String(e||'').split('@'); return u&&d?u.slice(0,2)+'*'.repeat(Math.max(1,u.length-2))+'@'+d:''};
+// Me → 이메일·비밀번호: one place for the account email and the password
+function openSecSheet(){ const u=AUTH.user||{}, sheet=$('#sheet');
+  sheet.innerHTML=`<div class="grab"></div><div class="scroll" data-notr>
+    <h2 class="ob-title" style="font-size:22px;margin-top:6px">${KX('Email and password','이메일·비밀번호')}</h2>
+    <div class="menu" style="margin-top:14px">
+      <button data-act="emSheet">${ic('chat',20)}<span class="t">${KX('Email','이메일')}<br><small>${u.email?esc(u.email):KX('Not added','미등록')}</small></span><span class="pill ${u.email?'cat':'warn'}" style="margin-left:auto">${u.email?KX('Change','변경'):KX('Add','등록')}</span></button>
+      <button data-act="pwSheet">${ic('shield',20)}<span class="t">${KX('Password','비밀번호')}<br><small>${KX('Confirmed with a code sent to your email','이메일로 받은 코드로 확인 후 변경')}</small></span><span class="pill cat" style="margin-left:auto">${KX('Change','변경')}</span></button>
+    </div>
+    <p class="hint" style="margin-top:12px">${KX('This email is also used to find your ID or reset a forgotten password.','이 이메일로 아이디 찾기와 비밀번호 찾기도 할 수 있어요.')}</p></div>`;
+  sheet.classList.add('on'); $('#scrim').classList.add('on') }
 function openPwSheet(err){const sheet=$('#sheet'), em=AUTH.user&&AUTH.user.email;
   if(!em){ EM.step=1; EM.email=''; EM.must=true; return openEmailSheet(KX('Add and verify an email first. Password changes are confirmed by email.','먼저 이메일을 등록해 주세요. 비밀번호 변경은 이메일 인증 후에 할 수 있어요.')) }
   sheet.innerHTML=`<div class="grab"></div><div class="scroll" data-notr>
@@ -4206,6 +4215,7 @@ document.addEventListener('click',e=>{
     case 'resetDep': S.depOverride=null; S.retOverride=null; savePlan(); closeSheet(); render(true); toast('Using the suggested travel dates'); break;
     case 'bcat': S.bcat=S.bcat===v?'All':v; render(true); break;
     case 'changeProg': S.pick=host(); S.region=regGroup(host().region); go('school'); break;
+    case 'secSheet': openSecSheet(); break;
     case 'pwSheet': PW.sent=false; openPwSheet(); break;
     case 'pwCode': api('auth/password',{action:'code'}).then(()=>{PW.sent=true; openPwSheet()}).catch(e=>openPwSheet(trText(errMsg(e)))); break;
     case 'rcFindIdOpen': RC.email=''; openFindIdSheet(); break;
