@@ -509,6 +509,8 @@ p{margin:0}
 .vpost .ic,.vlink .ic{color:var(--ink-3);flex:none}
 .vsub{margin:16px 0 2px;font-size:12px;font-weight:700;color:var(--ink-2)}
 .vlink{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink-2);text-decoration:none;font-size:13px}.vlink .vt{flex:1;min-width:0;overflow-wrap:anywhere}
+.vhead{margin:14px 0 2px;font-size:14px;color:var(--ink-2)}.vhead b{color:var(--ink);font-size:16px}.vhead span{font-size:12px;color:var(--ink-3)}
+.vmiss{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface);font-size:13px;color:var(--ink-2)}
 .vnote{margin:12px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
 .chat-info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--primary-soft);font-size:13px;color:var(--ink-2);line-height:1.5;margin-bottom:6px}
 .chat-info b{color:var(--ink)}.chat-info .ic{color:var(--primary-ink);flex:none;margin-top:1px}
@@ -3024,85 +3026,106 @@ function openRealMentor(key){const m=(REALM.list||[]).find(x=>x.key===key); if(!
 const KX=(en,ko)=>LANG==='ko'?ko:en;
 
 /* ---------------- visa write-ups by region (home, below the checklist): real students' blog posts, opened in the original.
-   No summaries of our own. Every post was found on Naver blog search and opened on 2026-11-29; official sites follow for confirmation. ---------------- */
+   No summaries of our own. Every post was found on Naver blog search and opened on 2026-11-29; official sites follow for confirmation.
+   The daily link check (scripts/verify-data.mjs) opens each post too; a deleted or private post is hidden here automatically. ---------------- */
 const NB=p=>'https://blog.naver.com/'+p;
-const VISA_REG=[
-  {k:'us',n:['U.S.','미국'],posts:[
-    ['미국','미국 교환학생 비자 인터뷰 후기 - J-1 비자 꿀팁 공유, 질문리스트, Approved 기간','2026.07','ohnalog/224338513478'],
-    ['미국','[고려대학교 27-1 미국 교환학생] J-1 비자 발급 받기','2026.11','songsu094/224482809854'],
-    ['미국','[DWU_2027_교환학생] F-1 VISA 인터뷰 및 합격 (+여권 수령)','2026.11','choyjnatalie/224488360553'],
-    ['미국','[고려대 교환학생] 미국 교환학생 파견준비 - DS2019, SEVIS FEE (I-901), J1 비자 인터뷰','2026.10','jwk0302/224427949155'],
-    ['미국','[UMASS AMHERST 교환학생] J1 비자 발급 & 주한미국대사관 인터뷰','2026.07','litt0619/224338219149'],
-    ['미국','[미국 교환학생] 미국 비자 인터뷰 후기 / 2026 / J-1','2026.05','ifiwereyou0911/224285893652'],
-    ['미국','[교환학생] 드디어 미국 비자 인터뷰 하고옴! 후기&준비물 F-1 J-1','2025.07','wooooji_/223945631394'],
-    ['미국','[미국 교환학생 준비] F-1 비자 인터뷰 후기 | 미국 대사관','2025.05','oh-summersummer/223859640020'],
-    ['미국 · 서머스쿨','[단기파견 ep.1] UCLA Summer Session 출국 전 준비 과정','2026.07','suorsugxtie/224339465884']],
+const VISA_C=[
+  {cc:'US',n:'미국',posts:[
+    ['미국 교환학생 비자 인터뷰 후기 - J-1 비자 꿀팁 공유, 질문리스트, Approved 기간','2026.07','ohnalog/224338513478',''],
+    ['[고려대학교 27-1 미국 교환학생] J-1 비자 발급 받기','2026.11','songsu094/224482809854',''],
+    ['[DWU_2027_교환학생] F-1 VISA 인터뷰 및 합격 (+여권 수령)','2026.11','choyjnatalie/224488360553',''],
+    ['[고려대 교환학생] 미국 교환학생 파견준비 - DS2019, SEVIS FEE (I-901), J1 비자 인터뷰','2026.10','jwk0302/224427949155',''],
+    ['[UMASS AMHERST 교환학생] J1 비자 발급 & 주한미국대사관 인터뷰','2026.07','litt0619/224338219149',''],
+    ['[미국 교환학생] 미국 비자 인터뷰 후기 / 2026 / J-1','2026.05','ifiwereyou0911/224285893652',''],
+    ['[교환학생] 드디어 미국 비자 인터뷰 하고옴! 후기&준비물 F-1 J-1','2025.07','wooooji_/223945631394',''],
+    ['[미국 교환학생 준비] F-1 비자 인터뷰 후기 | 미국 대사관','2025.05','oh-summersummer/223859640020',''],
+    ['[단기파견 ep.1] UCLA Summer Session 출국 전 준비 과정','2026.07','suorsugxtie/224339465884','서머스쿨']],
    off:[['주한미국대사관 · 비자','https://kr.usembassy.gov/visas/'],['미 국무부 · 학생비자','https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html'],['SEVIS I-901 수수료','https://www.fmjfee.com/'],['ESTA 공식 신청','https://esta.cbp.dhs.gov/']]},
-  {k:'eu',n:['Europe','유럽'],posts:[
-    ['독일','독일 교환학생 비자 발급 및 수령 방법(2026 ver.)','2026.09','10hhe04/224423590706'],
-    ['독일','26-1 독일 교환학생 비자 (타임라인, 인터뷰 준비물, 후기 + 비자 수령)','2026.02','0210ymkim/224194126023'],
-    ['독일','독일 교환학생 합법체류자 되기 | 안멜둥, 현지 비자 발급, 베를린 테어민 예약','2026.11','yunlypoly/224486304138'],
-    ['독일','[독일 교환학생] 독일에서 거주 허가증 받기 (다름슈타트, 타임라인 공유)','2026.08','cooing_63/224382951748'],
-    ['프랑스','[27-1 프랑스 교환학생] 프랑스 대사관 비자과 서류 접수 | 면접 | 준비물','2026.11','rkdekdbs05/224488984484'],
-    ['프랑스','[프랑스 교환학생] 캠퍼스프랑스 면접 후기, 실제 질문부터 면접 분위기까지','2026.11','hereinyourorbit/224482513372'],
-    ['프랑스','[프랑스 교환학생-비자] 캠퍼스 프랑스 면접 후기','2026.11','kiytt_i/224476267753'],
-    ['프랑스','[프랑스 교환학생] #5 비자과 서류 준비 ✷ 1번 창구 면접 후기','2026.11','we_are_all_muse/224495194613'],
-    ['네덜란드','[네덜란드 교환학생] #3 비자 발급','2026.11','chechehome/224488619677'],
-    ['네덜란드','네덜란드 Fontys 예비 교환학생이라면 필독 [파견교 선택, 거주허가증 처리]','2026.02','0403elly/224168035233'],
-    ['네덜란드','[네덜란드 교환학생 준비] IND 거주허가증 발급~이미그레이션 과정 기록','2025.05','ashleyone/223870814898'],
-    ['스페인','2026 스페인 교환학생 비자 신청 후기 | SSU 단기 학생비자 준비 A to Z','2026.07','gardenpottt/224345664875'],
-    ['스페인','[스페인 교환학생] 스페인 대사관 비자 인터뷰 후기, 심사 소요 기간, 수령 방법','2026.07','jeesooe/224360503197'],
-    ['스페인','[스페인 교환학생 ubu] 스페인 비자 발급 (1) 비자인터뷰 예약','2026.11','kangyi999/224482010783'],
-    ['이탈리아','[이탈리아 교환학생] 학생비자 대사관 면접 후기 | 실제 질문·소요시간·비자 수령','2026.09','yens_zip/224403138596'],
-    ['이탈리아','[이탈리아 교환학생] 학생비자 서류 준비 방법 | 대사관 제출 서류 총정리','2026.09','yens_zip/224399187551'],
-    ['이탈리아','[이탈리아 교환학생] 이탈리아 대사관 비자 서류 준비 및 인터뷰 후기','2025.12','forsyoon/224117602433'],
-    ['스웨덴','[스웨덴교환학생 준비_03] 스웨덴 거주허가 카드 한국발급후기 및 최종타임라인','2026.08','ch_hope29/224388038232'],
-    ['스웨덴','스웨덴 대사관 비자 인터뷰, 거주허가결정문&거주허가증 수령, 입국심사 후기','2025.06','cellina99/223890639527'],
-    ['스웨덴','스웨덴 웁살라 대학교 교환학생 준비 - 스웨덴 거주허가증 신청 가이드','2025.05','luckybiteslog/223861482000']],
-   off:[['EU · 쉥겐 지역 안내','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en'],['주한독일대사관','https://seoul.diplo.de/'],['프랑스 · France-Visas','https://france-visas.gouv.fr/'],['캠퍼스프랑스 한국','https://www.coree.campusfrance.org/ko'],['네덜란드 · IND','https://ind.nl/en/residence-permits/study']]},
-  {k:'uk',n:['U.K.','영국'],posts:[
-    ['영국','교환일기 (6) : 비자 야호 - 영국 학생비자 발급 후기, 결핵검사, 잔고증명, 비자 센터 방문','2026.08','byunjjok/224371853674'],
-    ['영국','[영국 교환학생] 26-1 SOAS 교환학생 #4 │ 영국 비자·ETA 신청부터 e-gate 입국심사','2026.10','es_cho_/224457592271'],
-    ['영국','[영국 교환학생] ep4-2. 학생비자 신청_eVisa 활성화','2025.08','wlslog/223959000777'],
-    ['영국','[영국 교환학생 후기] University Of Sheffield 교환학생 후기/비자/기숙사/총비용','2024.12','wldb082512/223679991934'],
-    ['영국 · 단기','영국 ETA 신청방법 및 비용 총정리! (대행 사이트 주의 / 공식 GOV.UK)','2026.10','sjworld83/224451364389']],
+  {cc:'GB',n:'영국',posts:[
+    ['교환일기 (6) : 비자 야호 - 영국 학생비자 발급 후기, 결핵검사, 잔고증명, 비자 센터 방문','2026.08','byunjjok/224371853674',''],
+    ['[영국 교환학생] 26-1 SOAS 교환학생 #4 │ 영국 비자·ETA 신청부터 e-gate 입국심사','2026.10','es_cho_/224457592271',''],
+    ['[영국 교환학생] ep4-2. 학생비자 신청_eVisa 활성화','2025.08','wlslog/223959000777',''],
+    ['[영국 교환학생 후기] University Of Sheffield 교환학생 후기/비자/기숙사/총비용','2024.12','wldb082512/223679991934',''],
+    ['영국 ETA 신청방법 및 비용 총정리! (대행 사이트 주의 / 공식 GOV.UK)','2026.10','sjworld83/224451364389','단기']],
    off:[['GOV.UK · Student visa','https://www.gov.uk/student-visa'],['GOV.UK · Standard Visitor','https://www.gov.uk/standard-visitor'],['GOV.UK · ETA','https://www.gov.uk/eta'],['GOV.UK · eVisa','https://www.gov.uk/get-access-evisa']]},
-  {k:'ca',n:['Canada','캐나다'],posts:[
-    ['캐나다','[캐나다 교환학생] 교환 타임라인/기숙사/ETA 발급','2026.09','jjbang92/224400695372'],
-    ['캐나다','[캐나다 교환학생] 교환학생 준비하기｜출국 전 준비할 것｜비자, 은행, 카드 등','2026.08','huyc28/224377193287'],
-    ['캐나다','[캐나다] study permit 학생 비자 셀프 신청 방법 : 타임라인, 서류 리스트, 거절 후 재신청','2025.09','panoramainmylife/223996680421']],
+  {cc:'CA',n:'캐나다',posts:[
+    ['[캐나다 교환학생] 교환 타임라인/기숙사/ETA 발급','2026.09','jjbang92/224400695372',''],
+    ['[캐나다 교환학생] 교환학생 준비하기｜출국 전 준비할 것｜비자, 은행, 카드 등','2026.08','huyc28/224377193287',''],
+    ['[캐나다] study permit 학생 비자 셀프 신청 방법 : 타임라인, 서류 리스트, 거절 후 재신청','2025.09','panoramainmylife/223996680421','']],
    off:[['캐나다 정부 · 학업허가','https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html'],['캐나다 정부 · eTA','https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html']]},
-  {k:'asia',n:['Asia','아시아'],posts:[
-    ['일본','[일본 토요대] 교환학생 준비 과정 총정리(3) | COE 신청부터 학생비자까지','2026.09','yeongeog/224423694055'],
-    ['일본','[고베 교환학생] 일본 유학 e비자 발급 | 신청 방법, 필요 서류, 발급 기간','2026.09','2wentyfor_0/224406628914'],
-    ['일본','[26-2 일본 교환학생] 토요대학 - 입학허가서와 COE, 수강신청과 VISA까지','2026.09','hslee3625/224416312433'],
-    ['중국','교환학생 준비 step 1! 중국 X1, X2 비자발급 A-Z 총정리','2026.01','byejungna/224140220567'],
-    ['중국','[북경대 교환학생] 중국 X1, X2 비자 신청 방법','2026.08','catsmeow-/224383477293'],
-    ['중국','[중국 교환학생] X비자 신청 / X2 비자 거류증 받은 후기','2025.04','angela011403/223826544481'],
-    ['홍콩','홍콩대(HKU) | 노미네이션부터 비자까지(25-2 파견)','2025.07','joy1105hs/223935689845'],
-    ['홍콩','[홍콩 교환학생 준비하기] 세션 신청, 항공권 예매, 비자 서류까지','2025.09','happily-ever-after_-/223997548873'],
-    ['싱가포르','#3. 싱가포르 교환학생 체크리스트 - 비자 신청 및 발급 방법','2025.07','traders9430/223918107187'],
-    ['싱가포르','NUS 교환학생 생존일기 (2) - STP 발급날','2026.01','sayoon210/224163425530'],
-    ['싱가포르','싱가포르 교환학생 일기 2탄 (OT, 개강, STP 신청)','2025.09','03yunseo/224022844352'],
-    ['대만','대만 교환학생 #14 (대만에서 비자 연장하기)','2026.11','eventhoughiamworthit/224481585010'],
-    ['대만','[대만] 정치대 교환학생 정보','2026.08','weideuld/224377204503']],
-   off:[['Study in Japan · 입국 절차','https://www.studyinjapan.go.jp/ko/planning/immigration-procedures/'],['중국비자신청서비스센터','https://www.visaforchina.cn/'],['싱가포르 ICA · Student’s Pass','https://www.ica.gov.sg/reside/STP'],['홍콩 입경처 · 학업 비자','https://www.immd.gov.hk/eng/services/visas/study.html'],['대만 외교부 영사국','https://www.boca.gov.tw/']]},
-  {k:'oc',n:['Oceania','오세아니아'],posts:[
-    ['호주','호주 교환학생 #04 | 학생비자(Subclass 500) 발급','2026.06','skskdk41/224326063609'],
-    ['호주','호주 교환학생 준비 비자 발급 생체인식 후기','2026.06','lucy321224/224305804569'],
-    ['뉴질랜드','뉴질랜드 교환학생 | 2. 뉴질랜드 비자 발급','2025.05','nayun4893/223852403342']],
-   off:[['Study Australia · 학생비자 500','https://www.studyaustralia.gov.au/ko/plan-your-move/your-guide-to-visas/student-visa-subclass-500'],['호주 내무부 · Student visa 500','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500'],['뉴질랜드 이민성 · 비자','https://www.immigration.govt.nz/new-zealand-visas']]},
+  {cc:'DE',n:'독일',posts:[
+    ['독일 교환학생 비자 발급 및 수령 방법(2026 ver.)','2026.09','10hhe04/224423590706',''],
+    ['26-1 독일 교환학생 비자 (타임라인, 인터뷰 준비물, 후기 + 비자 수령)','2026.02','0210ymkim/224194126023',''],
+    ['독일 교환학생 합법체류자 되기 | 안멜둥, 현지 비자 발급, 베를린 테어민 예약','2026.11','yunlypoly/224486304138',''],
+    ['[독일 교환학생] 독일에서 거주 허가증 받기 (다름슈타트, 타임라인 공유)','2026.08','cooing_63/224382951748','']],
+   off:[['주한독일대사관','https://seoul.diplo.de/'],['Make it in Germany · 유학 비자','https://www.make-it-in-germany.com/en/visa-residence/types/studying'],['Study in Germany · 비자','https://www.study-in-germany.de/en/plan-your-studies/requirements/visa/']]},
+  {cc:'FR',n:'프랑스',posts:[
+    ['[27-1 프랑스 교환학생] 프랑스 대사관 비자과 서류 접수 | 면접 | 준비물','2026.11','rkdekdbs05/224488984484',''],
+    ['[프랑스 교환학생] 캠퍼스프랑스 면접 후기, 실제 질문부터 면접 분위기까지','2026.11','hereinyourorbit/224482513372',''],
+    ['[프랑스 교환학생-비자] 캠퍼스 프랑스 면접 후기','2026.11','kiytt_i/224476267753',''],
+    ['[프랑스 교환학생] #5 비자과 서류 준비 ✷ 1번 창구 면접 후기','2026.11','we_are_all_muse/224495194613','']],
+   off:[['France-Visas','https://france-visas.gouv.fr/'],['캠퍼스프랑스 한국','https://www.coree.campusfrance.org/ko']]},
+  {cc:'NL',n:'네덜란드',posts:[
+    ['[네덜란드 교환학생] #3 비자 발급','2026.11','chechehome/224488619677',''],
+    ['네덜란드 Fontys 예비 교환학생이라면 필독 [파견교 선택, 거주허가증 처리]','2026.02','0403elly/224168035233',''],
+    ['[네덜란드 교환학생 준비] IND 거주허가증 발급~이미그레이션 과정 기록','2025.05','ashleyone/223870814898','']],
+   off:[['IND · 학업 체류허가','https://ind.nl/en/residence-permits/study'],['Study in NL','https://www.studyinnl.org/']]},
+  {cc:'ES',n:'스페인',posts:[
+    ['2026 스페인 교환학생 비자 신청 후기 | SSU 단기 학생비자 준비 A to Z','2026.07','gardenpottt/224345664875',''],
+    ['[스페인 교환학생] 스페인 대사관 비자 인터뷰 후기, 심사 소요 기간, 수령 방법','2026.07','jeesooe/224360503197',''],
+    ['[스페인 교환학생 ubu] 스페인 비자 발급 (1) 비자인터뷰 예약','2026.11','kangyi999/224482010783','']],
+   off:[['스페인 외교부','https://www.exteriores.gob.es']]},
+  {cc:'IT',n:'이탈리아',posts:[
+    ['[이탈리아 교환학생] 학생비자 대사관 면접 후기 | 실제 질문·소요시간·비자 수령','2026.09','yens_zip/224403138596',''],
+    ['[이탈리아 교환학생] 학생비자 서류 준비 방법 | 대사관 제출 서류 총정리','2026.09','yens_zip/224399187551',''],
+    ['[이탈리아 교환학생] 이탈리아 대사관 비자 서류 준비 및 인터뷰 후기','2025.12','forsyoon/224117602433','']],
+   off:[['이탈리아 비자 포털 (Visto per l’Italia)','https://vistoperitalia.esteri.it']]},
+  {cc:'SE',n:'스웨덴',posts:[
+    ['[스웨덴교환학생 준비_03] 스웨덴 거주허가 카드 한국발급후기 및 최종타임라인','2026.08','ch_hope29/224388038232',''],
+    ['스웨덴 대사관 비자 인터뷰, 거주허가결정문&거주허가증 수령, 입국심사 후기','2025.06','cellina99/223890639527',''],
+    ['스웨덴 웁살라 대학교 교환학생 준비 - 스웨덴 거주허가증 신청 가이드','2025.05','luckybiteslog/223861482000','']],
+   off:[['스웨덴 이민청 (Migrationsverket)','https://www.migrationsverket.se/']]},
+  {cc:'JP',n:'일본',posts:[
+    ['[일본 토요대] 교환학생 준비 과정 총정리(3) | COE 신청부터 학생비자까지','2026.09','yeongeog/224423694055',''],
+    ['[고베 교환학생] 일본 유학 e비자 발급 | 신청 방법, 필요 서류, 발급 기간','2026.09','2wentyfor_0/224406628914',''],
+    ['[26-2 일본 교환학생] 토요대학 - 입학허가서와 COE, 수강신청과 VISA까지','2026.09','hslee3625/224416312433','']],
+   off:[['Study in Japan · 입국 절차','https://www.studyinjapan.go.jp/ko/planning/immigration-procedures/'],['주한일본대사관','https://www.kr.emb-japan.go.jp/']]},
+  {cc:'CN',n:'중국',posts:[
+    ['교환학생 준비 step 1! 중국 X1, X2 비자발급 A-Z 총정리','2026.01','byejungna/224140220567',''],
+    ['[북경대 교환학생] 중국 X1, X2 비자 신청 방법','2026.08','catsmeow-/224383477293',''],
+    ['[중국 교환학생] X비자 신청 / X2 비자 거류증 받은 후기','2025.04','angela011403/223826544481','']],
+   off:[['중국비자신청서비스센터','https://www.visaforchina.cn/']]},
+  {cc:'HK',n:'홍콩',posts:[
+    ['홍콩대(HKU) | 노미네이션부터 비자까지(25-2 파견)','2025.07','joy1105hs/223935689845',''],
+    ['[홍콩 교환학생 준비하기] 세션 신청, 항공권 예매, 비자 서류까지','2025.09','happily-ever-after_-/223997548873','']],
+   off:[['홍콩 입경처 · 학업 비자','https://www.immd.gov.hk/eng/services/visas/study.html']]},
+  {cc:'SG',n:'싱가포르',posts:[
+    ['#3. 싱가포르 교환학생 체크리스트 - 비자 신청 및 발급 방법','2025.07','traders9430/223918107187',''],
+    ['NUS 교환학생 생존일기 (2) - STP 발급날','2026.01','sayoon210/224163425530',''],
+    ['싱가포르 교환학생 일기 2탄 (OT, 개강, STP 신청)','2025.09','03yunseo/224022844352','']],
+   off:[['싱가포르 ICA · Student’s Pass','https://www.ica.gov.sg/reside/STP']]},
+  {cc:'TW',n:'대만',posts:[
+    ['대만 교환학생 #14 (대만에서 비자 연장하기)','2026.11','eventhoughiamworthit/224481585010',''],
+    ['[대만] 정치대 교환학생 정보','2026.08','weideuld/224377204503','']],
+   off:[['대만 외교부 영사국','https://www.boca.gov.tw/']]},
+  {cc:'AU',n:'호주',posts:[
+    ['호주 교환학생 #04 | 학생비자(Subclass 500) 발급','2026.06','skskdk41/224326063609',''],
+    ['호주 교환학생 준비 비자 발급 생체인식 후기','2026.06','lucy321224/224305804569','']],
+   off:[['Study Australia · 학생비자 500','https://www.studyaustralia.gov.au/ko/plan-your-move/your-guide-to-visas/student-visa-subclass-500'],['호주 내무부 · Student visa 500','https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500']]},
+  {cc:'NZ',n:'뉴질랜드',posts:[
+    ['뉴질랜드 교환학생 | 2. 뉴질랜드 비자 발급','2025.05','nayun4893/223852403342','']],
+   off:[['뉴질랜드 이민성 · 비자','https://www.immigration.govt.nz/new-zealand-visas']]}
 ];
-function visaRegOf(h){ if(!h) return 'us'; const c=h.cc;
-  if(c==='US') return 'us'; if(c==='GB') return 'uk'; if(c==='CA') return 'ca'; if(c==='AU'||c==='NZ'||h.region==='oceania') return 'oc';
-  if(h.region==='europe') return 'eu'; return 'asia' }
-function visaHTML(){ const k=S.visaReg||visaRegOf(host()), R=VISA_REG.find(r=>r.k===k)||VISA_REG[0];
-  const post=([where,t,d,p])=>`<a class="vpost" href="${esc(NB(p))}" target="_blank" rel="noopener"><span class="vt"><b>${esc(t)}</b><small>${esc(where)} · ${KX('Naver blog','네이버 블로그')} · ${esc(d)}</small></span>${ic('ext',14)}</a>`;
+function visaHTML(){ const h=host(), mine=h&&VISA_C.find(c=>c.cc===h.cc), C=VISA_C.find(c=>c.cc===S.visaCC)||mine||VISA_C[0];
+  const post=([t,d,p,note])=>`<a class="vpost" href="${esc(NB(p))}" target="_blank" rel="noopener"><span class="vt"><b>${esc(t)}</b><small>${note?esc(note)+' · ':''}${KX('Naver blog','네이버 블로그')} · ${esc(d)}</small></span>${ic('ext',14)}</a>`;
   const off=([t,u])=>`<a class="vlink" href="${esc(u)}" target="_blank" rel="noopener"><span class="vt">${esc(t)}</span>${ic('ext',14)}</a>`;
+  const offs=[...C.off,...(SCHENGEN.has(C.cc)?[['EU · 쉥겐 지역 안내','https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en']]:[])];
+  const miss=h&&!mine?`<p class="vmiss">${KX(`No student posts for ${esc(place(h.country))} yet. Check the embassy of ${esc(place(h.country))}.`,`${esc(place(h.country))} 후기는 아직 없어요. ${esc(place(h.country))} 대사관 공식 안내를 확인하세요.`)}</p>`:'';
   return `<div class="list-head" style="margin-top:26px"><h3>${KX('Visa write-ups','비자 정보 모음')}</h3><span>${KX('Real student posts','실제 후기 원문')}</span></div>
-  <div class="hscroll filters" data-notr>${VISA_REG.map(r=>`<button class="chip sm${r.k===k?' on':''}" data-act="visaReg" data-v="${r.k}">${KX(r.n[0],r.n[1])}</button>`).join('')}</div>
-  <div class="vcard" data-notr><div class="vposts">${R.posts.map(post).join('')}</div>
-    <p class="vsub">${KX('Official sites','공식 사이트')}</p><div class="vlinks">${R.off.map(off).join('')}</div>
+  <div class="hscroll filters" data-notr>${(mine?[mine,...VISA_C.filter(c=>c!==mine)]:VISA_C).map(c=>`<button class="chip sm${c.cc===C.cc?' on':''}" data-act="visaCC" data-v="${c.cc}">${c===mine?'📍 ':''}${esc(c.n)}</button>`).join('')}</div>
+  <div class="vcard" data-notr>${miss}<p class="vhead"><b>${esc(C.n)}</b> ${KX('student visa write-ups','학생비자 후기')} <span>${C.posts.length}</span></p>
+    <div class="vposts">${C.posts.filter(x=>linkState(NB(x[2]))!=='broken').map(post).join('')}</div>
+    <p class="vsub">${esc(C.n)} ${KX('official sites','공식 사이트')}</p><div class="vlinks">${offs.map(off).join('')}</div>
     <p class="vnote">${KX('Posts are each writer’s own experience at the time. Rules change, so check the official site before you apply.','후기는 작성자 개인의 경험이고 작성 당시 기준이에요. 규정은 바뀔 수 있으니 신청 전에 공식 사이트에서 확인하세요.')}</p></div>` }
 
 /* ---------------- AI counselor (api/ai.js · Claude Haiku 5.5) ----------------
@@ -3877,7 +3900,7 @@ document.addEventListener('click',e=>{
   if(act.startsWith('go:')) return go(act.slice(3));
   switch(act){
     case 'back': navBack(); break;
-    case 'visaReg': S.visaReg=v; render(true); break;
+    case 'visaCC': S.visaCC=v; render(true); break;
     case 'aiOpen': go('ai'); aiLoad(true); break;
     case 'aiSend': aiSend(); break;
     case 'aiSuggest': aiAsk(v); break;

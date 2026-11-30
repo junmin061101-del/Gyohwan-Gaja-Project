@@ -1,4 +1,4 @@
-// Daily accuracy check. Opens every official link in index.html and every
+// Daily accuracy check. Opens every official link and student blog post in index.html and every
 // English-requirement source page, then writes data/status.json, which the
 // app reads to hide dead links and flag scores that no longer match.
 // Usage: node scripts/verify-data.mjs
@@ -108,11 +108,22 @@ await pool(Object.entries(ENGLISH).flatMap(([uni, v]) => Object.entries(v).map((
   english[id] = missing.length ? { s: 'changed', missing } : { s: 'ok' };
 });
 
+// ---- 4. student blog posts in the visa section (built from 'blogId/logNo' in VISA_REG):
+// a deleted or private Naver post still answers on its normal address, so open the post view itself and look for the body
+const posts = [...new Set([...html.matchAll(/'(\d{4}\.\d{2})','([\w-]+)\/(\d{9,})'/g)].map(m => m[2] + '/' + m[3]))];
+await pool(posts, 6, async p => {
+  const [id, no] = p.split('/'), url = 'https://blog.naver.com/' + p;
+  const r = await get(`https://blog.naver.com/PostView.naver?blogId=${id}&logNo=${no}`, true);
+  const s = r.code === 404 ? 'broken' : !r.code || r.code >= 500 ? 'down' : r.code >= 400 ? 'blocked' : /se-main-container|se_component|post-view/.test(r.text) ? 'ok' : 'broken';
+  const old = prev.links?.[url];
+  links[url] = { s, code: r.code || r.error, since: old && old.s === s ? old.since : today };
+});
+
 const sorted = o => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a < b ? -1 : 1));
 await writeFile(OUT, JSON.stringify({ checkedAt: new Date().toISOString(), links: sorted(links), english: sorted(english) }, null, 1) + '\n');
 
 const count = (o, s) => Object.values(o).filter(x => x.s === s).length;
-console.log(`links: ${urls.length} checked · ok ${count(links, 'ok')} · blocked ${count(links, 'blocked')} · down ${count(links, 'down')} · moved ${count(links, 'moved')} · broken ${count(links, 'broken')}`);
+console.log(`links: ${urls.length + posts.length} checked (${posts.length} blog posts) · ok ${count(links, 'ok')} · blocked ${count(links, 'blocked')} · down ${count(links, 'down')} · moved ${count(links, 'moved')} · broken ${count(links, 'broken')}`);
 for (const [u, x] of Object.entries(links)) if (x.s === 'broken' || x.s === 'moved') console.log('  ' + x.s.toUpperCase(), x.code, u, x.final ? '-> ' + x.final : '');
 console.log(`english: ok ${count(english, 'ok')} · changed ${count(english, 'changed')} · unchecked ${count(english, 'unchecked')}`);
 for (const [id, x] of Object.entries(english)) if (x.s !== 'ok') console.log('  ', x.s.toUpperCase(), id, x.missing?.join(', ') || x.why);
