@@ -207,6 +207,6 @@ Contact: gyohwan.info@gmail.com
 | Google Play | 서명된 앱 번들 `gyohwan-gaja-1.0.0.aab` | `mobile/release/` |
 | Google Play | 아이콘 512×512 `play-icon-512.png` | `mobile/release/screens/` |
 | Google Play | 그래픽 이미지 1024×500 `play-feature-graphic-1024x500.png` | `mobile/release/screens/` |
-| Google Play | 휴대전화 스크린샷 1080×1920 `android-1~5-*.png` | `mobile/release/screens/` |
-| App Store | iPhone 6.9" 스크린샷 1320×2868 `iphone-1~5-*.png` | `mobile/release/screens/` |
+| Google Play | 휴대전화 스크린샷 1080×1920 `android-1~7-*.png` (홈, AI 상담, 비자 후기, 단계별 안내, 어학 기준, 커뮤니티, 멘토) | `mobile/release/screens/` |
+| App Store | iPhone 6.9" 스크린샷 1320×2868 `iphone-1~7-*.png` (같은 7장) | `mobile/release/screens/` |
 | App Store | 앱 빌드 | Mac의 Xcode에서 Archive → 업로드 |
