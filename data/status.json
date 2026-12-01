@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-11-30T02:36:56.790Z",
+ "checkedAt": "2026-12-01T09:55:47.788Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -113,6 +113,271 @@
    "code": 200,
    "final": "https://section.blog.naver.com/BlogHome.naver",
    "since": "2026-11-30"
+  },
+  "https://blog.naver.com/0210ymkim/224194126023": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/03yunseo/224022844352": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/0403elly/224168035233": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/10hhe04/224423590706": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/2wentyfor_0/224406628914": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/angela011403/223826544481": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/ashleyone/223870814898": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/byejungna/224140220567": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/byunjjok/224371853674": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/catsmeow-/224383477293": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/cellina99/223890639527": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/ch_hope29/224388038232": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/chechehome/224488619677": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/choyjnatalie/224488360553": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/cooing_63/224382951748": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/es_cho_/224457592271": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/eventhoughiamworthit/224481585010": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/forsyoon/224117602433": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/gardenpottt/224345664875": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/happily-ever-after_-/223997548873": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/hereinyourorbit/224482513372": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/hslee3625/224416312433": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/huyc28/224377193287": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/ifiwereyou0911/224285893652": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/jeesooe/224360503197": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/jjbang92/224400695372": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/joy1105hs/223935689845": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/jwk0302/224427949155": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/kangyi999/224482010783": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/kiytt_i/224476267753": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/litt0619/224338219149": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/luckybiteslog/223861482000": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/lucy321224/224305804569": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/nayun4893/223852403342": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/oh-summersummer/223859640020": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/ohnalog/224338513478": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/panoramainmylife/223996680421": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/rkdekdbs05/224488984484": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/sayoon210/224163425530": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/sjworld83/224451364389": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/skskdk41/224326063609": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/songsu094/224482809854": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/suorsugxtie/224339465884": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/traders9430/223918107187": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/we_are_all_muse/224495194613": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/weideuld/224377204503": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/wldb082512/223679991934": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/wlslog/223959000777": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/wooooji_/223945631394": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/yens_zip/224399187551": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/yens_zip/224403138596": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/yeongeog/224423694055": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
+  "https://blog.naver.com/yunlypoly/224486304138": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
   },
   "https://cahss.ed.ac.uk/international-and-study-abroad/visiting-student-office/your-studies-in-edinburgh/enrol-on-courses/eligibility-enrolment": {
    "s": "ok",
@@ -1245,19 +1510,19 @@
    "since": "2026-11-26"
   },
   "https://student.kedge.edu/about-kedge/international/partner-universities": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-26"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-01"
   },
   "https://student.kedge.edu/exchange-students": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-26"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-01"
   },
   "https://student.kedge.edu/programmes/summer-schools/summer-schools-in-paris": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-26"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-01"
   },
   "https://studentaffairs.temple.edu/housing": {
    "s": "ok",
@@ -1357,9 +1622,9 @@
    "since": "2026-11-26"
   },
   "https://studyabroad.unc.edu/incoming-exchange/how-to-apply/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-11-29"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
   },
   "https://studyabroad.wisc.edu/exchange/application-process/": {
    "s": "ok",
@@ -2078,9 +2343,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "down",
-   "code": 500,
-   "since": "2026-11-30"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2213,10 +2478,10 @@
    "since": "2026-11-19"
   },
   "https://www.irishimmigration.ie": {
-   "s": "ok",
-   "code": 200,
+   "s": "blocked",
+   "code": 403,
    "final": "https://www.irishimmigration.ie/",
-   "since": "2026-11-19"
+   "since": "2026-12-01"
   },
   "https://www.isd.pku.edu.cn/": {
    "s": "ok",
@@ -2496,6 +2761,11 @@
    "code": 200,
    "since": "2026-11-19"
   },
+  "https://www.make-it-in-germany.com/en/visa-residence/types/studying": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
+  },
   "https://www.manchester.ac.uk/study/accommodation/": {
    "s": "ok",
    "code": 200,
@@ -2560,6 +2830,11 @@
    "s": "ok",
    "code": 200,
    "since": "2026-11-19"
+  },
+  "https://www.migrationsverket.se/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
   },
   "https://www.migrationsverket.se/English": {
    "s": "ok",
@@ -2912,6 +3187,11 @@
    "code": 200,
    "since": "2026-11-24"
   },
+  "https://www.study-in-germany.de/en/plan-your-studies/requirements/visa/": {
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-01"
+  },
   "https://www.studyaustralia.gov.au/ko/plan-your-move/your-guide-to-visas/student-visa-subclass-500": {
    "s": "ok",
    "code": 200,
@@ -2921,6 +3201,11 @@
    "s": "ok",
    "code": 200,
    "since": "2026-11-30"
+  },
+  "https://www.studyinnl.org/": {
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-01"
   },
   "https://www.stw-ma.de/en/housing/": {
    "s": "ok",
@@ -3268,9 +3553,9 @@
    "since": "2026-11-19"
   },
   "https://www.unii.ac.jp/e/exchange/information/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-01"
   },
   "https://www.unilu.ch/en/international/mobility/student-mobility/incoming-students/": {
    "s": "ok",
@@ -3569,7 +3854,8 @@
    "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "Chung Yuan Christian University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Chuo University|ex": {
    "s": "unchecked",
@@ -3710,7 +3996,8 @@
    "s": "ok"
   },
   "KEDGE Business School|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page TimeoutError"
   },
   "KU Leuven|ex": {
    "s": "unchecked",
@@ -3916,11 +4203,8 @@
    "why": "page 200"
   },
   "Shanghai Jiao Tong University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 90",
-    "IELTS 6.5"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shenzhen University|ex": {
    "s": "unchecked",
@@ -4217,7 +4501,8 @@
    "s": "ok"
   },
   "University of Niigata Prefecture|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page TimeoutError"
   },
   "University of North Carolina at Chapel Hill|ex": {
    "s": "ok"
