@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-02T16:49:30.238Z",
+ "checkedAt": "2026-12-03T21:02:25.660Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -33,9 +33,9 @@
    "since": "2026-11-25"
   },
   "https://admission.stanford.edu/apply/international/index.html": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://admission.whu.edu.cn/": {
    "s": "ok",
@@ -894,9 +894,9 @@
    "since": "2026-11-24"
   },
   "https://international.gsu.edu/students/visiting-students/fall-spring-international-programs/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://international.hit-u.ac.jp/en/": {
    "s": "ok",
@@ -1038,9 +1038,9 @@
    "since": "2026-11-25"
   },
   "https://isd.pku.edu.cn/en/further_detail.php?tag=general_visiting_program": {
-   "s": "down",
-   "code": "EAI_AGAIN",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://iseo.ucsd.edu/student-services/index.html": {
    "s": "ok",
@@ -1511,7 +1511,7 @@
   },
   "https://student.kedge.edu/about-kedge/international/partner-universities": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/exchange-students": {
@@ -1914,9 +1914,9 @@
    "since": "2026-11-25"
   },
   "https://vancouver.housing.ubc.ca/": {
-   "s": "down",
-   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-   "since": "2026-11-24"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://visa.vfsglobal.com/kor/en/can": {
    "s": "ok",
@@ -2343,9 +2343,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-01"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-03"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2484,9 +2484,10 @@
    "since": "2026-12-01"
   },
   "https://www.isd.pku.edu.cn/": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "final": "https://www.isd.pku.edu.cn/cn/",
+   "since": "2026-12-03"
   },
   "https://www.isic.org/": {
    "s": "ok",
@@ -2951,9 +2952,9 @@
    "since": "2026-11-19"
   },
   "https://www.oir.pku.edu.cn/summerschool/Application/Application_Procedure.htm": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://www.otemon.ac.jp/english/international/academics/program.html": {
    "s": "ok",
@@ -3659,19 +3660,19 @@
    "since": "2026-11-24"
   },
   "https://www.uu.se/en/study/exchange-studies/application": {
-   "s": "down",
-   "code": "TypeError",
-   "since": "2026-12-02"
+   "s": "broken",
+   "code": 404,
+   "since": "2026-12-03"
   },
   "https://www.uu.se/en/study/exchange-studies/faq": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://www.uu.se/en/study/exchange-studies/living-in-sweden/housing": {
-   "s": "down",
-   "code": "TypeError",
-   "since": "2026-12-02"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-03"
   },
   "https://www.uva.nl/en/education/exchange/global-exchange-programme/entry-requirements-and-course-selection/entry-requirements-and-course-selection.html": {
    "s": "ok",
@@ -3840,7 +3841,7 @@
   },
   "California State University, Monterey Bay|ex": {
    "s": "unchecked",
-   "why": "page TimeoutError"
+   "why": "page TypeError"
   },
   "Central Queensland University|ex": {
    "s": "ok"
@@ -3943,16 +3944,14 @@
    "s": "ok"
   },
   "Georgia State University|ex": {
-   "s": "unchecked",
-   "why": "page TimeoutError"
+   "s": "ok"
   },
   "Griffith University|ex": {
    "s": "unchecked",
    "why": "page 403"
   },
   "Harbin Institute of Technology|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Harvard University|ex": {
    "s": "changed",
@@ -4075,8 +4074,7 @@
    "s": "ok"
   },
   "Missouri Southern State College|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Momoyama Gakuin University|ex": {
    "s": "ok"
@@ -4095,10 +4093,8 @@
    "s": "ok"
   },
   "Nanjing University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 70–78"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Nanyang Technological University|ex": {
    "s": "unchecked",
@@ -4111,7 +4107,8 @@
    "s": "ok"
   },
   "National Taipei University of Business|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "National Taiwan Normal University|ex": {
    "s": "ok"
@@ -4126,8 +4123,7 @@
    "s": "ok"
   },
   "New Jersey Institute of Technology|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "New Mexico State University|ex": {
    "s": "unchecked",
@@ -4160,8 +4156,7 @@
    "why": "page 403"
   },
   "Peking University|ex": {
-   "s": "unchecked",
-   "why": "page EAI_AGAIN"
+   "s": "ok"
   },
   "Pennsylvania State University|ex": {
    "s": "ok"
@@ -4204,7 +4199,8 @@
    "s": "ok"
   },
   "Shandong University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shanghai Jiao Tong University|ex": {
    "s": "changed",
@@ -4214,7 +4210,8 @@
    ]
   },
   "Shenzhen University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shimane University|ex": {
    "s": "ok"
@@ -4239,8 +4236,7 @@
    "s": "ok"
   },
   "Stanford University|ex": {
-   "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "s": "ok"
   },
   "Stanford University|ss": {
    "s": "ok"
@@ -4319,7 +4315,8 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4622,8 +4619,7 @@
    "s": "ok"
   },
   "Uppsala University|ex": {
-   "s": "unchecked",
-   "why": "page TimeoutError"
+   "s": "ok"
   },
   "Utrecht University|ex": {
    "s": "changed",
@@ -4648,7 +4644,7 @@
   },
   "Wuhan University|ex": {
    "s": "unchecked",
-   "why": "scores not in page text"
+   "why": "page 200"
   },
   "Yale University|ex": {
    "s": "ok"
