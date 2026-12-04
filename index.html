@@ -522,6 +522,7 @@ p{margin:0}
 .vmiss{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--surface);font-size:13px;color:var(--ink-2)}
 .vnote{margin:12px 0 0;font-size:12px;color:var(--ink-3);line-height:1.5}
 .inrow{display:flex;gap:8px}.inrow .input{flex:1;min-width:0}.inrow .btn{flex:none;white-space:nowrap}
+g-nw{white-space:nowrap}
 .forgot{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px;color:var(--ink-3)}.forgot .linkbtn{width:auto;padding:6px 2px;font-size:14px;color:var(--ink-2)}
 .chat-info{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--primary-soft);font-size:13px;color:var(--ink-2);line-height:1.5;margin-bottom:6px}
 .chat-info b{color:var(--ink)}.chat-info .ic{color:var(--primary-ink);flex:none;margin-top:1px}
@@ -920,7 +921,15 @@ function trCore(k){
   return undefined;
 }
 function trCore1(k){ if(KO[k]!==undefined) return KO[k]; for(const [re,f] of KO_RE){ const m=k.match(re); if(m) return f(...m) } return undefined }
-function translate(root){
+// "1:1" must never split across lines ("1:" / "1로"); a no-wrap element is honored by every browser, including iPhone Safari.
+// Custom tags (g-t, g-nw) so no existing span style touches them.
+function keep11(root){ if(!root) return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/1:\u2060?1/.test(n.nodeValue)&&!n.parentElement.closest('g-nw,input,textarea,script,style')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT});
+  const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
+  nodes.forEach(n=>{ const f=document.createDocumentFragment(); n.nodeValue.split(/(1:\u2060?1)/).forEach((part,i)=>{ if(!part) return; if(i%2){const sp=document.createElement('g-nw'); sp.textContent='1:1'; f.appendChild(sp)} else f.appendChild(document.createTextNode(part)) });
+    const box=document.createElement('g-t'); box.appendChild(f); n.replaceWith(box) }) }  // one inline box, so flex rows with gaps still see one piece of text
+function translate(root){ if(!root) return; trKo(root); keep11(root) }
+function trKo(root){
   if(LANG!=='ko'||!root) return;
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('[data-notr],script,style,mark')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   const nodes=[]; while(w.nextNode()) nodes.push(w.currentNode);
