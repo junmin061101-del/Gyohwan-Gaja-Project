@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-06T02:18:51.638Z",
+ "checkedAt": "2026-12-07T02:27:23.406Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -544,9 +544,10 @@
    "since": "2026-11-25"
   },
   "https://eng.kuleuven.be/en/study/prospective-students/non-degree-seeking-students/exchange-procedure/prerequisites-for-exchange-students": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "final": "https://idp.kuleuven.be/idp/profile/SAML2/Redirect/SSO?execution=e1s1",
+   "since": "2026-12-07"
   },
   "https://english.rikkyo.ac.jp/exchange/dn4ddm0000000nfw-att/2017_SIS_Handbook.pdf": {
    "s": "ok",
@@ -654,9 +655,9 @@
    "since": "2026-11-24"
   },
   "https://global.undergrad.columbia.edu/content/incoming-exchange": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-07"
   },
   "https://global.upenn.edu/isss": {
    "s": "blocked",
@@ -1078,7 +1079,7 @@
   },
   "https://iss.wisc.edu/": {
    "s": "ok",
-   "code": 200,
+   "code": 202,
    "since": "2026-11-19"
   },
   "https://issc.asu.edu/": {
@@ -1179,7 +1180,7 @@
   },
   "https://liuxue.ybu.edu.cn/sy_yw_.htm": {
    "s": "down",
-   "code": "ETIMEDOUT",
+   "code": "TimeoutError",
    "since": "2026-11-25"
   },
   "https://liveon.msu.edu/": {
@@ -1330,7 +1331,7 @@
   },
   "https://oima.pccu.edu.tw/wp-content/uploads/CCU-Factsheet-2025-2026-3.pdf": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
    "since": "2026-11-25"
   },
   "https://ois.usc.edu/": {
@@ -1510,7 +1511,7 @@
   },
   "https://student.kedge.edu/about-kedge/international/partner-universities": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/exchange-students": {
@@ -1520,7 +1521,7 @@
   },
   "https://student.kedge.edu/programmes/summer-schools/summer-schools-in-paris": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://studentaffairs.temple.edu/housing": {
@@ -1616,9 +1617,9 @@
    "since": "2026-11-24"
   },
   "https://studyabroad.unc.edu/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://studyabroad.unc.edu/incoming-exchange/how-to-apply/": {
    "s": "ok",
@@ -1631,9 +1632,9 @@
    "since": "2026-11-24"
   },
   "https://studyaway.uga.edu/index.cfm?FuseAction=Abroad.ViewLink&Link_ID=92F6628F-5056-BA1F-74E1A144EF51733C&Parent_ID=919B0C6F-5056-BA1F-74627E63B46F723C": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-07"
   },
   "https://studyinthestates.dhs.gov/": {
    "s": "ok",
@@ -1918,9 +1919,9 @@
    "since": "2026-12-03"
   },
   "https://visa.vfsglobal.com/kor/en/can": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://visiting-students.duke.edu/admissions/": {
    "s": "ok",
@@ -2111,14 +2112,14 @@
    "since": "2026-11-19"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit.html": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/eta.html": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.cbs.dk/en/study-programmes/international-students": {
    "s": "ok",
@@ -2453,6 +2454,7 @@
   "https://www.immigration.govt.nz/new-zealand-visas": {
    "s": "ok",
    "code": 200,
+   "final": "https://www.immigration.govt.nz/visas/",
    "since": "2026-11-30"
   },
   "https://www.imperial.ac.uk/media/study---restricted-images/apply/visiting-students/Guidance-for-prospective-exchange-students-applying-for-admission-in-2026-27.pdf": {
@@ -2583,24 +2585,24 @@
    "since": "2026-11-25"
   },
   "https://www.kuleuven.be/english/apply/application-instructions/instructions-exchange": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.kuleuven.be/english/life-at-ku-leuven/housing": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.kuleuven.be/english/summer-schools": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.kuleuven.be/global/going-abroad/incomingstudentmobility": {
-   "s": "down",
-   "code": "ETIMEDOUT",
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.kyoto-u.ac.jp/en/education-campus/education-and-admissions/non-degree-programs/exchange-students": {
    "s": "ok",
@@ -2866,9 +2868,9 @@
    "since": "2026-11-26"
   },
   "https://www.mq.edu.au/__data/assets/pdf_file/0016/1310623/MQ-Exchange-Fact-Sheet-2025-B2-Letter.pdf": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-06"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-07"
   },
   "https://www.nhh.no/en/for-students/international-opportunities/exchange/how-to-apply-for-exchange/": {
    "s": "ok",
@@ -2916,28 +2918,24 @@
    "since": "2026-11-19"
   },
   "https://www.nyu.edu/admissions/visiting-students/apply.html": {
-   "s": "ok",
-   "code": 202,
-   "final": "https://www.nyu.edu/admissions/visiting-students/apply.html?challenge=d06e90d7-4d8f-4b88-9d8c-10b73beb60f1",
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 405,
+   "since": "2026-12-07"
   },
   "https://www.nyu.edu/students/student-information-and-resources/housing-and-dining.html": {
-   "s": "ok",
-   "code": 202,
-   "final": "https://www.nyu.edu/students/student-information-and-resources/housing-and-dining.html?challenge=d06e90d7-4d8f-4b88-9d8c-10b73beb60f1",
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 405,
+   "since": "2026-12-07"
   },
   "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration.html": {
-   "s": "ok",
-   "code": 202,
-   "final": "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration.html?challenge=d06e90d7-4d8f-4b88-9d8c-10b73beb60f1",
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 405,
+   "since": "2026-12-07"
   },
   "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration/newly-admitted/short-term-international-student-FAQ.html": {
-   "s": "ok",
-   "code": 202,
-   "final": "https://www.nyu.edu/students/student-information-and-resources/student-visa-and-immigration/newly-admitted/short-term-international-student-FAQ.html?challenge=d06e90d7-4d8f-4b88-9d8c-10b73beb60f1",
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 405,
+   "since": "2026-12-07"
   },
   "https://www.oalglobal.cuhk.edu.hk/": {
    "s": "down",
@@ -3056,9 +3054,10 @@
    "since": "2026-11-25"
   },
   "https://www.roc-taiwan.org/kr_en/": {
-   "s": "broken",
-   "code": 404,
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 200,
+   "final": "https://www.roc-taiwan.org/Embassy_Error/error-vpn_data_url.html",
+   "since": "2026-12-07"
   },
   "https://www.rotterdamuas.com/study-information/faq-exchange/incoming-exchange-students/application-process/": {
    "s": "ok",
@@ -3146,9 +3145,9 @@
    "since": "2026-11-25"
   },
   "https://www.soka.ac.jp/en/admissions/exchange/factsheet/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-07"
   },
   "https://www.southampton.ac.uk/international/english-language-requirements/test-band-scores": {
    "s": "ok",
@@ -3201,9 +3200,9 @@
    "since": "2026-11-24"
   },
   "https://www.study-in-germany.de/en/plan-your-studies/requirements/visa/": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-07"
   },
   "https://www.studyaustralia.gov.au/ko/plan-your-move/your-guide-to-visas/student-visa-subclass-500": {
    "s": "ok",
@@ -3837,7 +3836,7 @@
   },
   "Beijing Foreign Studies University|ex": {
    "s": "unchecked",
-   "why": "scores not in page text"
+   "why": "page 200"
   },
   "Beijing Normal University|ex": {
    "s": "unchecked",
@@ -3867,23 +3866,22 @@
    "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "Chung Yuan Christian University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Chuo University|ex": {
    "s": "unchecked",
    "why": "page ENOTFOUND"
   },
   "City University of Hong Kong|ex": {
-   "s": "unchecked",
-   "why": "scores not in page text"
+   "s": "ok"
   },
   "City University of Hong Kong|ss": {
-   "s": "unchecked",
-   "why": "scores not in page text"
+   "s": "ok"
   },
   "Columbia University|ex": {
    "s": "unchecked",
-   "why": "page 503"
+   "why": "page 403"
   },
   "Columbia University|ss": {
    "s": "ok"
@@ -4015,7 +4013,7 @@
   },
   "KU Leuven|ex": {
    "s": "unchecked",
-   "why": "page ETIMEDOUT"
+   "why": "scores not in page text"
   },
   "Kagawa University|ex": {
    "s": "ok"
@@ -4070,8 +4068,7 @@
    "why": "scores not in page text"
   },
   "Macquarie University|ex": {
-   "s": "unchecked",
-   "why": "page 403"
+   "s": "ok"
   },
   "Massachusetts Institute of Technology|ex": {
    "s": "unchecked",
@@ -4109,10 +4106,8 @@
    "s": "ok"
   },
   "Nanjing University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 70–78"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Nanyang Technological University|ex": {
    "s": "unchecked",
@@ -4151,7 +4146,7 @@
   },
   "New York University|ss": {
    "s": "unchecked",
-   "why": "page 202"
+   "why": "page 405"
   },
   "Northern Michigan University|ex": {
    "s": "ok"
@@ -4216,7 +4211,8 @@
    "s": "ok"
   },
   "Shandong University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shanghai Jiao Tong University|ex": {
    "s": "changed",
@@ -4226,7 +4222,8 @@
    ]
   },
   "Shenzhen University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shimane University|ex": {
    "s": "ok"
@@ -4244,7 +4241,8 @@
    "s": "ok"
   },
   "Soka University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 403"
   },
   "Sophia University|ex": {
    "s": "ok"
@@ -4286,7 +4284,8 @@
    "s": "ok"
   },
   "Thammasat University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "The Chinese University of Hong Kong|ex": {
    "s": "unchecked",
@@ -4329,7 +4328,8 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4456,10 +4456,8 @@
    "s": "ok"
   },
   "University of Georgia|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 80"
-   ]
+   "s": "unchecked",
+   "why": "page 403"
   },
   "University of Groningen|ex": {
    "s": "ok"
@@ -4659,7 +4657,7 @@
   },
   "Wuhan University|ex": {
    "s": "unchecked",
-   "why": "scores not in page text"
+   "why": "page 200"
   },
   "Yale University|ex": {
    "s": "ok"
