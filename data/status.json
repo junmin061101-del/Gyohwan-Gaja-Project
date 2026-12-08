@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-07T02:27:23.406Z",
+ "checkedAt": "2026-12-08T07:08:26.338Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -484,7 +484,7 @@
   "https://dofi.ibz.be": {
    "s": "ok",
    "code": 200,
-   "final": "https://dofi.ibz.be/",
+   "final": "https://dofi.ibz.be/language_selection_page?destination=/node/1",
    "since": "2026-11-26"
   },
   "https://eap.ucsb.edu/students/reciprocity-students": {
@@ -1180,7 +1180,7 @@
   },
   "https://liuxue.ybu.edu.cn/sy_yw_.htm": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "ETIMEDOUT",
    "since": "2026-11-25"
   },
   "https://liveon.msu.edu/": {
@@ -1919,9 +1919,9 @@
    "since": "2026-12-03"
   },
   "https://visa.vfsglobal.com/kor/en/can": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-07"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-08"
   },
   "https://visiting-students.duke.edu/admissions/": {
    "s": "ok",
@@ -2863,9 +2863,9 @@
    "since": "2026-11-25"
   },
   "https://www.mondragon.edu/en/movilidad-internacional/estudiantes-intercambio/ingenieria/academic-information": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-26"
+   "s": "down",
+   "code": 503,
+   "since": "2026-12-08"
   },
   "https://www.mq.edu.au/__data/assets/pdf_file/0016/1310623/MQ-Exchange-Fact-Sheet-2025-B2-Letter.pdf": {
    "s": "ok",
@@ -3866,8 +3866,7 @@
    "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "Chung Yuan Christian University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Chuo University|ex": {
    "s": "unchecked",
@@ -3964,7 +3963,8 @@
    "why": "page 403"
   },
   "Harbin Institute of Technology|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Harvard University|ex": {
    "s": "changed",
@@ -4009,7 +4009,7 @@
   },
   "KEDGE Business School|ex": {
    "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "why": "page TimeoutError"
   },
   "KU Leuven|ex": {
    "s": "unchecked",
@@ -4097,7 +4097,8 @@
    "why": "page 403"
   },
   "Mondragon Univertsitatea|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 503"
   },
   "NEOMA Business School|ex": {
    "s": "ok"
@@ -4215,11 +4216,8 @@
    "why": "page 200"
   },
   "Shanghai Jiao Tong University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 90",
-    "IELTS 6.5"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shenzhen University|ex": {
    "s": "unchecked",
@@ -4284,8 +4282,7 @@
    "s": "ok"
   },
   "Thammasat University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "The Chinese University of Hong Kong|ex": {
    "s": "unchecked",
@@ -4328,8 +4325,7 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
