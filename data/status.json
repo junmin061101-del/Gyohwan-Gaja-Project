@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-09T05:34:19.470Z",
+ "checkedAt": "2026-12-10T09:25:22.145Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -484,7 +484,7 @@
   "https://dofi.ibz.be": {
    "s": "ok",
    "code": 200,
-   "final": "https://dofi.ibz.be/",
+   "final": "https://dofi.ibz.be/language_selection_page?destination=/node/1",
    "since": "2026-11-26"
   },
   "https://eap.ucsb.edu/students/reciprocity-students": {
@@ -757,9 +757,9 @@
    "since": "2026-11-19"
   },
   "https://hilo.hawaii.edu/admissions/international_instructions.php": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en": {
    "s": "ok",
@@ -1180,7 +1180,7 @@
   },
   "https://liuxue.ybu.edu.cn/sy_yw_.htm": {
    "s": "down",
-   "code": "ETIMEDOUT",
+   "code": "TimeoutError",
    "since": "2026-11-25"
   },
   "https://liveon.msu.edu/": {
@@ -1194,24 +1194,24 @@
    "since": "2026-11-24"
   },
   "https://manoa.hawaii.edu/housing/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://manoa.hawaii.edu/mix/": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://manoa.hawaii.edu/mix/inbound/english-language-requirements/": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://manoa.hawaii.edu/mix/inbound/how-to-apply-undergraduate-students/": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://migri.fi/en": {
    "s": "blocked",
@@ -1331,7 +1331,7 @@
   },
   "https://oima.pccu.edu.tw/wp-content/uploads/CCU-Factsheet-2025-2026-3.pdf": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
    "since": "2026-11-25"
   },
   "https://ois.usc.edu/": {
@@ -1390,39 +1390,39 @@
    "since": "2026-11-19"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/after-you-apply/faqs": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/after-you-apply/timeline": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/after-you-apply/visa-resources": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/before-you-arrive/campus-specific-instructions/preparing-uc-berkeley": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/before-you-arrive/campus-specific-instructions/preparing-uc-los-angeles": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/before-you-arrive/campus-specific-instructions/preparing-uc-san-diego": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://reciprocity.uceap.universityofcalifornia.edu/before-you-arrive/campus-specific-instructions/preparing-uc-santa-barbara": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "down",
+   "code": 500,
+   "since": "2026-12-10"
   },
   "https://registry.hkust.edu.hk/": {
    "s": "ok",
@@ -1511,7 +1511,7 @@
   },
   "https://student.kedge.edu/about-kedge/international/partner-universities": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/exchange-students": {
@@ -1919,9 +1919,9 @@
    "since": "2026-12-03"
   },
   "https://visa.vfsglobal.com/kor/en/can": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-09"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-10"
   },
   "https://visiting-students.duke.edu/admissions/": {
    "s": "ok",
@@ -2343,9 +2343,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2863,9 +2863,9 @@
    "since": "2026-11-25"
   },
   "https://www.mondragon.edu/en/movilidad-internacional/estudiantes-intercambio/ingenieria/academic-information": {
-   "s": "down",
-   "code": 503,
-   "since": "2026-12-08"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://www.mq.edu.au/__data/assets/pdf_file/0016/1310623/MQ-Exchange-Fact-Sheet-2025-B2-Letter.pdf": {
    "s": "ok",
@@ -2913,9 +2913,9 @@
    "since": "2026-11-19"
   },
   "https://www.nyidanmark.dk/en-GB": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-19"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-10"
   },
   "https://www.nyu.edu/admissions/visiting-students/apply.html": {
    "s": "blocked",
@@ -2968,9 +2968,9 @@
    "since": "2026-11-25"
   },
   "https://www.outreach.hawaii.edu/summer/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-09"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-10"
   },
   "https://www.ox.ac.uk/admissions/international-students": {
    "s": "blocked",
@@ -3586,16 +3586,14 @@
    "since": "2026-11-25"
   },
   "https://www.universiteitleiden.nl/en/education/admission-and-application/exchange/admission-requirements": {
-   "s": "moved",
+   "s": "ok",
    "code": 200,
-   "final": "https://storing.leidenuniv.nl/",
-   "since": "2026-12-09"
+   "since": "2026-12-10"
   },
   "https://www.universiteitleiden.nl/en/education/admission-and-application/exchange/application-procedure": {
-   "s": "moved",
+   "s": "ok",
    "code": 200,
-   "final": "https://storing.leidenuniv.nl/",
-   "since": "2026-12-09"
+   "since": "2026-12-10"
   },
   "https://www.unlv.edu/admissions/international/undergraduate/english-proficiency": {
    "s": "ok",
@@ -3786,9 +3784,9 @@
    "since": "2026-11-24"
   },
   "https://www.zhaw.ch/storage/engineering/studium/internationales-studium/vom-ausland-in-die-schweiz/ZHAW_School_of_Engineering_Factsheet_-_Incoming_Exchange.pdf": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-10"
   },
   "https://www.zju.edu.cn/english/19598/list.htm": {
    "s": "ok",
@@ -4021,8 +4019,7 @@
    "s": "ok"
   },
   "Kagoshima University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Kansai University|ex": {
    "s": "ok"
@@ -4100,21 +4097,17 @@
    "why": "page 403"
   },
   "Mondragon Univertsitatea|ex": {
-   "s": "unchecked",
-   "why": "page 503"
+   "s": "ok"
   },
   "NEOMA Business School|ex": {
    "s": "ok"
   },
   "Nagoya Institute of Technology|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Nanjing University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 70–78"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Nanyang Technological University|ex": {
    "s": "unchecked",
@@ -4142,7 +4135,11 @@
    "s": "ok"
   },
   "New Jersey Institute of Technology|ex": {
-   "s": "ok"
+   "s": "changed",
+   "missing": [
+    "IELTS 6.5",
+    "DET 120"
+   ]
   },
   "New Mexico State University|ex": {
    "s": "unchecked",
@@ -4222,18 +4219,21 @@
    "why": "page 200"
   },
   "Shanghai Jiao Tong University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "changed",
+   "missing": [
+    "TOEFL iBT 90",
+    "IELTS 6.5"
+   ]
   },
   "Shenzhen University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Shimane University|ex": {
    "s": "ok"
   },
   "Shinshu University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Singapore Management University|ex": {
    "s": "ok"
@@ -4331,7 +4331,8 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4465,12 +4466,10 @@
    "s": "ok"
   },
   "University of Hawaii at Hilo|ex": {
-   "s": "unchecked",
-   "why": "page TimeoutError"
+   "s": "ok"
   },
   "University of Hawaii at Manoa|ex": {
-   "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "s": "ok"
   },
   "University of Helsinki|ex": {
    "s": "ok"
@@ -4670,8 +4669,7 @@
    "s": "ok"
   },
   "Yamaguchi University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Yanbian University|ex": {
    "s": "unchecked",
@@ -4681,10 +4679,12 @@
    "s": "ok"
   },
   "Zhejiang University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Zurich University of Applied Sciences Winterthur|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page UND_ERR_CONNECT_TIMEOUT"
   }
  }
 }
