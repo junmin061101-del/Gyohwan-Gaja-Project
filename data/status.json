@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-11T10:59:23.422Z",
+ "checkedAt": "2026-12-12T11:03:17.734Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -814,9 +814,9 @@
    "since": "2026-11-26"
   },
   "https://housing.unc.edu/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-06"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-12"
   },
   "https://housing.usc.edu/": {
    "s": "ok",
@@ -993,9 +993,9 @@
    "since": "2026-11-26"
   },
   "https://intl.utsunomiya-u.ac.jp/en/university/university01-02.php": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-11"
+   "s": "broken",
+   "code": "ENOTFOUND",
+   "since": "2026-12-12"
   },
   "https://intlaffairs.hku.hk/": {
    "s": "ok",
@@ -1516,7 +1516,7 @@
   },
   "https://student.kedge.edu/exchange-students": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/programmes/summer-schools/summer-schools-in-paris": {
@@ -1617,9 +1617,9 @@
    "since": "2026-11-24"
   },
   "https://studyabroad.unc.edu/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-07"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-12"
   },
   "https://studyabroad.unc.edu/incoming-exchange/how-to-apply/": {
    "s": "ok",
@@ -3278,7 +3278,7 @@
   "https://www.thaievisa.go.th": {
    "s": "ok",
    "code": 200,
-   "final": "https://www.thaievisa.go.th/",
+   "final": "http://www.thaievisa.go.th/website_maintenance",
    "since": "2026-11-19"
   },
   "https://www.thuas.com/programmes/exchange-programmes-other-courses/exchange-programmes": {
@@ -3703,9 +3703,9 @@
    "since": "2026-11-24"
   },
   "https://www.vdu.lt/en/international-cooperation/for-students/vmu-bilateral-exchange-studies/incoming-exchange-students/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-11"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-12"
   },
   "https://www.visaforchina.cn/": {
    "s": "ok",
@@ -3964,7 +3964,8 @@
    "why": "page 403"
   },
   "Harbin Institute of Technology|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Harvard University|ex": {
    "s": "changed",
@@ -4106,10 +4107,8 @@
    "s": "ok"
   },
   "Nanjing University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 70–78"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Nanyang Technological University|ex": {
    "s": "unchecked",
@@ -4217,8 +4216,7 @@
    "s": "ok"
   },
   "Shandong University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Shanghai Jiao Tong University|ex": {
    "s": "unchecked",
@@ -4330,7 +4328,8 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4359,8 +4358,7 @@
    "why": "scores not in page text"
   },
   "Universiti Kebangsaan Malaysia|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Universiti Malaya|ex": {
    "s": "ok"
@@ -4648,8 +4646,7 @@
    "why": "page ENOTFOUND"
   },
   "Vytautas Magnus University|ex": {
-   "s": "unchecked",
-   "why": "page TimeoutError"
+   "s": "ok"
   },
   "Waseda University|ex": {
    "s": "unchecked",
