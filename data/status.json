@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-14T09:35:01.963Z",
+ "checkedAt": "2026-12-15T15:27:11.386Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -17,9 +17,9 @@
    "since": "2026-11-25"
   },
   "https://accommodation.leeds.ac.uk/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://administration-etrangers-en-france.interieur.gouv.fr/": {
    "s": "ok",
@@ -33,9 +33,9 @@
    "since": "2026-11-25"
   },
   "https://admission.stanford.edu/apply/international/index.html": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-14"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-15"
   },
   "https://admission.whu.edu.cn/": {
    "s": "ok",
@@ -482,9 +482,10 @@
    "since": "2026-11-19"
   },
   "https://dofi.ibz.be": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-14"
+   "s": "ok",
+   "code": 200,
+   "final": "https://dofi.ibz.be/",
+   "since": "2026-12-15"
   },
   "https://eap.ucsb.edu/students/reciprocity-students": {
    "s": "ok",
@@ -813,9 +814,9 @@
    "since": "2026-11-26"
   },
   "https://housing.unc.edu/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-13"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://housing.usc.edu/": {
    "s": "ok",
@@ -1032,9 +1033,9 @@
    "since": "2026-11-19"
   },
   "https://iscoie.fju.edu.tw/teachingServicesEN.jsp?labelID=17": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "down",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "since": "2026-12-15"
   },
   "https://isd.pku.edu.cn/en/further_detail.php?tag=general_visiting_program": {
    "s": "ok",
@@ -1319,9 +1320,9 @@
    "since": "2026-11-19"
   },
   "https://oiec1.bnu.edu.cn/en/study-abroad/how-to-apply/": {
-   "s": "down",
-   "code": "TimeoutError",
-   "since": "2026-12-14"
+   "s": "broken",
+   "code": "ENOTFOUND",
+   "since": "2026-12-15"
   },
   "https://oil.up.edu.ph/guidelines/student-exchange-guidelines/inbound/": {
    "s": "ok",
@@ -1459,10 +1460,9 @@
    "since": "2026-11-24"
   },
   "https://seoul.diplo.de/": {
-   "s": "blocked",
-   "code": 400,
-   "final": "https://seoul.diplo.de/.enodia/challenge?redirect=%2F",
-   "since": "2026-12-13"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-15"
   },
   "https://sheffield.ac.uk/accommodation": {
    "s": "ok",
@@ -1516,12 +1516,12 @@
   },
   "https://student.kedge.edu/exchange-students": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/programmes/summer-schools/summer-schools-in-paris": {
    "s": "down",
-   "code": "TimeoutError",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
    "since": "2026-12-01"
   },
   "https://studentaffairs.temple.edu/housing": {
@@ -1617,9 +1617,9 @@
    "since": "2026-11-24"
   },
   "https://studyabroad.unc.edu/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-13"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://studyabroad.unc.edu/incoming-exchange/how-to-apply/": {
    "s": "ok",
@@ -1899,9 +1899,10 @@
    "since": "2026-11-25"
   },
   "https://ucalgary.ca/international/study-abroad/incoming-exchange/FAQ": {
-   "s": "ok",
+   "s": "moved",
    "code": 200,
-   "since": "2026-11-24"
+   "final": "https://coldsite-ucalgary.azurewebsites.net/",
+   "since": "2026-12-15"
   },
   "https://utrechtsummerschool.nl/": {
    "s": "ok",
@@ -2104,6 +2105,7 @@
   "https://www.bu.edu/summer/international-college-students/how-to-register/": {
    "s": "ok",
    "code": 200,
+   "final": "https://www.bu.edu/summer/international-college-students/how-to-apply/",
    "since": "2026-11-24"
   },
   "https://www.bu.edu/summer/international-college-students/toefl/": {
@@ -2478,10 +2480,10 @@
    "since": "2026-11-19"
   },
   "https://www.irishimmigration.ie": {
-   "s": "ok",
-   "code": 200,
+   "s": "blocked",
+   "code": 403,
    "final": "https://www.irishimmigration.ie/",
-   "since": "2026-12-09"
+   "since": "2026-12-15"
   },
   "https://www.isd.pku.edu.cn/": {
    "s": "ok",
@@ -2615,39 +2617,39 @@
    "since": "2026-11-24"
   },
   "https://www.leeds.ac.uk/international": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad-applying-modules/doc/applying": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad/doc/can-i-study": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad/doc/language-requirements": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/leeds-international-summer-school": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.leeds.ac.uk/summerapply": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-15"
   },
   "https://www.letu.edu/global-initiatives/exchange-process.html": {
    "s": "ok",
@@ -3165,9 +3167,10 @@
    "since": "2026-11-25"
   },
   "https://www.stonybrook.edu/commcms/studyabroad/incoming/semester-program.php": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-24"
+   "s": "broken",
+   "code": 404,
+   "final": "https://www.stonybrook.edu/studyabroad/incoming/semester-program.php",
+   "since": "2026-12-15"
   },
   "https://www.stonybrook.edu/res/": {
    "s": "ok",
@@ -3348,9 +3351,10 @@
    "since": "2026-11-24"
   },
   "https://www.ucalgary.ca/ancillary/residence": {
-   "s": "ok",
+   "s": "moved",
    "code": 200,
-   "since": "2026-11-24"
+   "final": "https://coldsite-ucalgary.azurewebsites.net/",
+   "since": "2026-12-15"
   },
   "https://www.ucalgary.ca/student-services/iss/iss": {
    "s": "ok",
@@ -3784,9 +3788,9 @@
    "since": "2026-11-24"
   },
   "https://www.zhaw.ch/storage/engineering/studium/internationales-studium/vom-ausland-in-die-schweiz/ZHAW_School_of_Engineering_Factsheet_-_Incoming_Exchange.pdf": {
-   "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
-   "since": "2026-12-10"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-15"
   },
   "https://www.zju.edu.cn/english/19598/list.htm": {
    "s": "ok",
@@ -3866,7 +3870,8 @@
    "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "Chung Yuan Christian University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Chuo University|ex": {
    "s": "unchecked",
@@ -3944,7 +3949,8 @@
    "s": "ok"
   },
   "Fu Jen Catholic University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "George Washington University|ex": {
    "s": "ok"
@@ -3963,8 +3969,7 @@
    "why": "page 403"
   },
   "Harbin Institute of Technology|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Harvard University|ex": {
    "s": "changed",
@@ -4009,7 +4014,7 @@
   },
   "KEDGE Business School|ex": {
    "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "why": "page TimeoutError"
   },
   "KU Leuven|ex": {
    "s": "unchecked",
@@ -4106,10 +4111,8 @@
    "s": "ok"
   },
   "Nanjing University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 70–78"
-   ]
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Nanyang Technological University|ex": {
    "s": "unchecked",
@@ -4145,7 +4148,7 @@
   },
   "New Mexico State University|ex": {
    "s": "unchecked",
-   "why": "page TimeoutError"
+   "why": "page ENOTFOUND"
   },
   "New York University|ex": {
    "s": "ok"
@@ -4251,8 +4254,7 @@
    "s": "ok"
   },
   "Stanford University|ex": {
-   "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "s": "ok"
   },
   "Stanford University|ss": {
    "s": "ok"
@@ -4267,7 +4269,8 @@
    "s": "ok"
   },
   "State University of New York at Stony Brook|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 404"
   },
   "Tallinn University|ex": {
    "s": "ok"
@@ -4331,8 +4334,7 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4485,10 +4487,12 @@
    "s": "ok"
   },
   "University of Leeds|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 403"
   },
   "University of Leeds|ss": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 403"
   },
   "University of Ljubljana|ex": {
    "s": "ok"
@@ -4660,7 +4664,7 @@
   },
   "Wuhan University|ex": {
    "s": "unchecked",
-   "why": "page 200"
+   "why": "scores not in page text"
   },
   "Yale University|ex": {
    "s": "ok"
@@ -4679,11 +4683,11 @@
    "s": "ok"
   },
   "Zhejiang University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Zurich University of Applied Sciences Winterthur|ex": {
-   "s": "unchecked",
-   "why": "page UND_ERR_CONNECT_TIMEOUT"
+   "s": "ok"
   }
  }
 }
