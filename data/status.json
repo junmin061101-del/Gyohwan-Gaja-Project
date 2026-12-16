@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-15T15:27:11.386Z",
+ "checkedAt": "2026-12-16T09:41:50.129Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -17,9 +17,9 @@
    "since": "2026-11-25"
   },
   "https://accommodation.leeds.ac.uk/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://administration-etrangers-en-france.interieur.gouv.fr/": {
    "s": "ok",
@@ -448,7 +448,7 @@
   },
   "https://csumb.edu/international/exchange/admissions/": {
    "s": "down",
-   "code": "TypeError",
+   "code": "TimeoutError",
    "since": "2026-11-25"
   },
   "https://cuni.cz/UKEN-2387.html": {
@@ -757,9 +757,9 @@
    "since": "2026-11-19"
   },
   "https://hilo.hawaii.edu/admissions/international_instructions.php": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/schengen-area_en": {
    "s": "ok",
@@ -814,9 +814,9 @@
    "since": "2026-11-26"
   },
   "https://housing.unc.edu/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://housing.usc.edu/": {
    "s": "ok",
@@ -1194,24 +1194,24 @@
    "since": "2026-11-24"
   },
   "https://manoa.hawaii.edu/housing/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://manoa.hawaii.edu/mix/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-16"
   },
   "https://manoa.hawaii.edu/mix/inbound/english-language-requirements/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://manoa.hawaii.edu/mix/inbound/how-to-apply-undergraduate-students/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-16"
   },
   "https://migri.fi/en": {
    "s": "blocked",
@@ -1511,17 +1511,17 @@
   },
   "https://student.kedge.edu/about-kedge/international/partner-universities": {
    "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "code": "TimeoutError",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/exchange-students": {
    "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "code": "TimeoutError",
    "since": "2026-12-01"
   },
   "https://student.kedge.edu/programmes/summer-schools/summer-schools-in-paris": {
    "s": "down",
-   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "code": "TimeoutError",
    "since": "2026-12-01"
   },
   "https://studentaffairs.temple.edu/housing": {
@@ -1617,9 +1617,9 @@
    "since": "2026-11-24"
   },
   "https://studyabroad.unc.edu/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://studyabroad.unc.edu/incoming-exchange/how-to-apply/": {
    "s": "ok",
@@ -1861,9 +1861,9 @@
    "since": "2026-11-25"
   },
   "https://th-deg.de/exchange-students": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-16"
   },
   "https://travel-europe.europa.eu/ees_en": {
    "s": "ok",
@@ -1899,10 +1899,9 @@
    "since": "2026-11-25"
   },
   "https://ucalgary.ca/international/study-abroad/incoming-exchange/FAQ": {
-   "s": "moved",
+   "s": "ok",
    "code": 200,
-   "final": "https://coldsite-ucalgary.azurewebsites.net/",
-   "since": "2026-12-15"
+   "since": "2026-12-16"
   },
   "https://utrechtsummerschool.nl/": {
    "s": "ok",
@@ -2191,9 +2190,9 @@
    "since": "2026-11-26"
   },
   "https://www.cqu.edu.au/study/international/global-inbound-study-abroad-exchange/programs": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-16"
   },
   "https://www.directdb.co.kr/": {
    "s": "ok",
@@ -2238,7 +2237,7 @@
   "https://www.exteriores.gob.es": {
    "s": "ok",
    "code": 200,
-   "final": "https://www.exteriores.gob.es/en/Paginas/index.aspx",
+   "final": "https://www.exteriores.gob.es/es/Paginas/index.aspx",
    "since": "2026-11-24"
   },
   "https://www.fmjfee.com/": {
@@ -2345,9 +2344,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2617,39 +2616,39 @@
    "since": "2026-11-24"
   },
   "https://www.leeds.ac.uk/international": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad-applying-modules/doc/applying": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad/doc/can-i-study": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/international-exchange-and-study-abroad/doc/language-requirements": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/leeds-international-summer-school": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.leeds.ac.uk/summerapply": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-16"
   },
   "https://www.letu.edu/global-initiatives/exchange-process.html": {
    "s": "ok",
@@ -2834,14 +2833,14 @@
    "since": "2026-11-19"
   },
   "https://www.migrationsverket.se/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-01"
+   "s": "down",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "since": "2026-12-16"
   },
   "https://www.migrationsverket.se/English": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-19"
+   "s": "down",
+   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
+   "since": "2026-12-16"
   },
   "https://www.mma.go.kr": {
    "s": "ok",
@@ -2915,9 +2914,9 @@
    "since": "2026-11-19"
   },
   "https://www.nyidanmark.dk/en-GB": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-14"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://www.nyu.edu/admissions/visiting-students/apply.html": {
    "s": "blocked",
@@ -2970,9 +2969,9 @@
    "since": "2026-11-25"
   },
   "https://www.outreach.hawaii.edu/summer/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-10"
+   "s": "down",
+   "code": "UND_ERR_CONNECT_TIMEOUT",
+   "since": "2026-12-16"
   },
   "https://www.ox.ac.uk/admissions/international-students": {
    "s": "blocked",
@@ -3351,10 +3350,9 @@
    "since": "2026-11-24"
   },
   "https://www.ucalgary.ca/ancillary/residence": {
-   "s": "moved",
+   "s": "ok",
    "code": 200,
-   "final": "https://coldsite-ucalgary.azurewebsites.net/",
-   "since": "2026-12-15"
+   "since": "2026-12-16"
   },
   "https://www.ucalgary.ca/student-services/iss/iss": {
    "s": "ok",
@@ -3707,9 +3705,9 @@
    "since": "2026-11-24"
   },
   "https://www.vdu.lt/en/international-cooperation/for-students/vmu-bilateral-exchange-studies/incoming-exchange-students/": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-12-12"
+   "s": "down",
+   "code": "TimeoutError",
+   "since": "2026-12-16"
   },
   "https://www.visaforchina.cn/": {
    "s": "ok",
@@ -3870,8 +3868,7 @@
    "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
   },
   "Chung Yuan Christian University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Chuo University|ex": {
    "s": "unchecked",
@@ -3969,7 +3966,8 @@
    "why": "page 403"
   },
   "Harbin Institute of Technology|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Harvard University|ex": {
    "s": "changed",
@@ -4010,7 +4008,8 @@
    "s": "ok"
   },
   "Josai International University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "KEDGE Business School|ex": {
    "s": "unchecked",
@@ -4039,7 +4038,8 @@
    "s": "ok"
   },
   "Kyoto University of Foreign Studies|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Kyoto University|ex": {
    "s": "ok"
@@ -4167,7 +4167,8 @@
    "s": "ok"
   },
   "Obirin University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Otemon Gakuin University|ex": {
    "s": "ok"
@@ -4276,7 +4277,8 @@
    "s": "ok"
   },
   "Technische Hochschule Deggendorf|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page UND_ERR_CONNECT_TIMEOUT"
   },
   "Technische Universität Dresden|ex": {
    "s": "ok"
@@ -4334,7 +4336,8 @@
    "s": "ok"
   },
   "Tsinghua University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page 200"
   },
   "Universidad Autónoma de Madrid|ex": {
    "s": "ok"
@@ -4468,10 +4471,12 @@
    "s": "ok"
   },
   "University of Hawaii at Hilo|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page TimeoutError"
   },
   "University of Hawaii at Manoa|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page UND_ERR_CONNECT_TIMEOUT"
   },
   "University of Helsinki|ex": {
    "s": "ok"
@@ -4487,12 +4492,10 @@
    "s": "ok"
   },
   "University of Leeds|ex": {
-   "s": "unchecked",
-   "why": "page 403"
+   "s": "ok"
   },
   "University of Leeds|ss": {
-   "s": "unchecked",
-   "why": "page 403"
+   "s": "ok"
   },
   "University of Ljubljana|ex": {
    "s": "ok"
@@ -4653,7 +4656,8 @@
    "why": "page ENOTFOUND"
   },
   "Vytautas Magnus University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page TimeoutError"
   },
   "Waseda University|ex": {
    "s": "unchecked",
@@ -4664,7 +4668,7 @@
   },
   "Wuhan University|ex": {
    "s": "unchecked",
-   "why": "scores not in page text"
+   "why": "page 200"
   },
   "Yale University|ex": {
    "s": "ok"
@@ -4683,8 +4687,7 @@
    "s": "ok"
   },
   "Zhejiang University|ex": {
-   "s": "unchecked",
-   "why": "page 200"
+   "s": "ok"
   },
   "Zurich University of Applied Sciences Winterthur|ex": {
    "s": "ok"
