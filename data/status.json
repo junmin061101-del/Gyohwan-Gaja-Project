@@ -1,5 +1,5 @@
 {
- "checkedAt": "2026-12-18T00:24:09.285Z",
+ "checkedAt": "2026-12-19T00:17:01.753Z",
  "links": {
   "http://intl.ryukoku.ac.jp/zx_documents/application_Form/guide_eng.pdf": {
    "s": "ok",
@@ -859,9 +859,9 @@
    "since": "2026-11-24"
   },
   "https://ieo.ucla.edu/wp-content/uploads/2023/03/UCLAFactSheet2023.pdf": {
-   "s": "ok",
-   "code": 200,
-   "since": "2026-11-25"
+   "s": "down",
+   "code": 502,
+   "since": "2026-12-19"
   },
   "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/electronic-travel-authority-601": {
    "s": "ok",
@@ -927,9 +927,9 @@
    "since": "2026-11-24"
   },
   "https://international.umontreal.ca/english/international-students/student-exchange-program/": {
-   "s": "blocked",
-   "code": 403,
-   "since": "2026-12-17"
+   "s": "broken",
+   "code": 404,
+   "since": "2026-12-19"
   },
   "https://international.umontreal.ca/english/international-students/study-at-udem-in-an-exchange-program/language/": {
    "s": "broken",
@@ -1032,9 +1032,9 @@
    "since": "2026-11-19"
   },
   "https://iscoie.fju.edu.tw/teachingServicesEN.jsp?labelID=17": {
-   "s": "down",
-   "code": "UNABLE_TO_VERIFY_LEAF_SIGNATURE",
-   "since": "2026-12-15"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-19"
   },
   "https://isd.pku.edu.cn/en/further_detail.php?tag=general_visiting_program": {
    "s": "ok",
@@ -1866,10 +1866,10 @@
    "since": "2026-12-16"
   },
   "https://travel-europe.europa.eu/ees_en": {
-   "s": "ok",
-   "code": 200,
+   "s": "blocked",
+   "code": 426,
    "final": "https://travel-europe.europa.eu/en/ees",
-   "since": "2026-11-19"
+   "since": "2026-12-19"
   },
   "https://travel-europe.europa.eu/etias_en": {
    "s": "ok",
@@ -2293,6 +2293,7 @@
   "https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=14600000398": {
    "s": "ok",
    "code": 200,
+   "final": "http://gov.kr/mntnce_notice.html",
    "since": "2026-11-19"
   },
   "https://www.gov.uk/eta": {
@@ -2348,9 +2349,9 @@
    "since": "2026-11-19"
   },
   "https://www.hawaii.edu/issmanoa/": {
-   "s": "down",
-   "code": 500,
-   "since": "2026-12-18"
+   "s": "ok",
+   "code": 200,
+   "since": "2026-12-19"
   },
   "https://www.helsinki.fi/en/admissions-and-education/apply-exchange-and-visiting-studies": {
    "s": "ok",
@@ -2446,10 +2447,9 @@
    "since": "2026-11-19"
   },
   "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/how-apply-international-undergraduate-students/international-visiting-and-exchange-students": {
-   "s": "ok",
-   "code": 200,
-   "final": "https://www.iit.edu/admissions-aid/undergraduate-admission/international-undergraduate-students/international-undergraduate-students-how-apply/international-visiting-and-exchange-students",
-   "since": "2026-11-25"
+   "s": "blocked",
+   "code": 403,
+   "since": "2026-12-19"
   },
   "https://www.immd.gov.hk/eng/services/visas/study.html": {
    "s": "ok",
@@ -2731,10 +2731,9 @@
    "since": "2026-11-19"
   },
   "https://www.lunduniversity.lu.se/study/exchange-and-study-abroad/exchange-studies/exchange-application-and-acceptance/application-guide-incoming-exchange-students": {
-   "s": "ok",
-   "code": 200,
-   "final": "https://www.lunduniversity.lu.se/study/study-opportunities-lund-university/exchange-and-study-abroad/exchange-studies/exchange-application-and-acceptance/application-guide-incoming-exchange-students",
-   "since": "2026-11-19"
+   "s": "down",
+   "code": "ETIMEDOUT",
+   "since": "2026-12-19"
   },
   "https://www.lunduniversity.lu.se/study/study-opportunities-lund-university/exchange-and-study-abroad/exchange-studies/admission-requirements-exchange-courses": {
    "s": "ok",
@@ -3842,7 +3841,7 @@
   },
   "Beijing Foreign Studies University|ex": {
    "s": "unchecked",
-   "why": "scores not in page text"
+   "why": "page 200"
   },
   "Beijing Normal University|ex": {
    "s": "unchecked",
@@ -3859,7 +3858,7 @@
   },
   "California State University, Monterey Bay|ex": {
    "s": "unchecked",
-   "why": "page TypeError"
+   "why": "page TimeoutError"
   },
   "Central Queensland University|ex": {
    "s": "ok"
@@ -3950,8 +3949,7 @@
    "s": "ok"
   },
   "Fu Jen Catholic University|ex": {
-   "s": "unchecked",
-   "why": "page UNABLE_TO_VERIFY_LEAF_SIGNATURE"
+   "s": "ok"
   },
   "George Washington University|ex": {
    "s": "ok"
@@ -3992,12 +3990,8 @@
    "s": "ok"
   },
   "Illinois Institute of Technology|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 80",
-    "IELTS 6.5",
-    "DET 115"
-   ]
+   "s": "unchecked",
+   "why": "page 403"
   },
   "Imperial College London|ex": {
    "s": "ok"
@@ -4064,7 +4058,8 @@
    "s": "ok"
   },
   "Lund University|ex": {
-   "s": "ok"
+   "s": "unchecked",
+   "why": "page ECONNRESET"
   },
   "Lyon College|ex": {
    "s": "ok"
@@ -4221,18 +4216,15 @@
    "s": "ok"
   },
   "Shandong University|ex": {
-   "s": "ok"
-  },
-  "Shanghai Jiao Tong University|ex": {
-   "s": "changed",
-   "missing": [
-    "TOEFL iBT 90",
-    "IELTS 6.5"
-   ]
-  },
-  "Shenzhen University|ex": {
    "s": "unchecked",
    "why": "page 200"
+  },
+  "Shanghai Jiao Tong University|ex": {
+   "s": "unchecked",
+   "why": "page 200"
+  },
+  "Shenzhen University|ex": {
+   "s": "ok"
   },
   "Shimane University|ex": {
    "s": "ok"
@@ -4670,7 +4662,7 @@
   },
   "Wuhan University|ex": {
    "s": "unchecked",
-   "why": "page 200"
+   "why": "scores not in page text"
   },
   "Yale University|ex": {
    "s": "ok"
